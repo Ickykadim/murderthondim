@@ -518,11 +518,11 @@
     }
 
     .side-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
+      letter-spacing: 0.75px;
+      color: #a6acb8;
       padding: 6px 10px;
     }
     .side-list { display: flex; flex-direction: column; gap: 4px; }
@@ -784,16 +784,16 @@
 
     .char-title {
       margin: 0;
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -0.35px;
       color: #f3f4f6;
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .char-title .ru { color: var(--muted); font-weight: 400; font-size: 18px; }
+    .char-title .ru { color: var(--muted); font-weight: 450; font-size: 19px; }
     .fav-btn {
       width: 30px;
       height: 30px;
@@ -861,12 +861,12 @@
     }
     .qb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
     .qb-label {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin-right: 2px;
+      letter-spacing: 0.65px;
+      color: #d6dae3;
+      margin-right: 3px;
     }
     .qb-chip {
       padding: 3px 8px;
@@ -920,8 +920,8 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .kit-name { font-size: 15.5px; font-weight: 700; color: #f3f4f6; }
-    .kit-name span { color: var(--muted); font-weight: 400; }
+    .kit-name { font-size: 18px; font-weight: 750; letter-spacing: -0.2px; color: #f3f4f6; }
+    .kit-name span { color: var(--muted); font-weight: 450; font-size: 15px; }
     .kit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .kit-chip {
       font-size: 12px;
@@ -944,14 +944,14 @@
       border-top: 1px solid var(--border-soft);
     }
     .k-label {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      margin-bottom: 5px;
+      letter-spacing: 0.65px;
+      color: #c8cdd8;
+      margin-bottom: 6px;
     }
-    .k-label strong { color: #e5e7eb; text-transform: none; letter-spacing: 0; font-size: 13px; margin-left: 6px; }
+    .k-label strong { color: #f3f4f6; text-transform: none; letter-spacing: 0; font-size: 15.5px; margin-left: 6px; }
     .k-text { margin: 0; color: var(--text-body); }
 
     /* 4 Airy Slot Blocks */
@@ -967,16 +967,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 16px;
-      background: rgba(255, 255, 255, 0.028);
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.036);
       border-bottom: 1px solid var(--border-soft);
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 13.8px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
+      letter-spacing: 0.7px;
+      color: #dce0e8;
     }
-    .slot-block.sig-block .slot-head { color: #d8b4fe; }
+    .slot-head > span:last-child { font-size: 11.8px; color: var(--muted); }
+    .slot-block.sig-block .slot-head { color: #e2c5ff; }
 
     .t-row {
       display: grid;
@@ -1035,8 +1036,8 @@
     }
     .t-lv { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
     .t-name-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .t-name { font-weight: 650; color: #f3f4f6; line-height: 1.32; }
-    .t-ru { font-size: 11.8px; color: var(--muted); line-height: 1.25; font-weight: 450; }
+    .t-name { font-size: 15.8px; font-weight: 700; color: #f3f4f6; line-height: 1.3; }
+    .t-ru { font-size: 12.6px; color: var(--muted); line-height: 1.28; font-weight: 450; }
     .t-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
     .t-cat {
       display: inline-flex;
@@ -1134,14 +1135,15 @@
     .g-col.sig-col { border-color: rgba(233, 213, 255, 0.18); }
     .g-head {
       text-align: center;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      padding-bottom: 6px;
+      letter-spacing: 0.7px;
+      color: #dce0e8;
+      padding: 2px 0 8px;
       border-bottom: 1px solid var(--border-soft);
     }
+    .g-col.sig-col .g-head { color: #e2c5ff; }
     .g-card {
       padding: 11px 12px;
       border-radius: 10px;
@@ -1179,7 +1181,7 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .advice-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; color: #f3f4f6; }
+    .advice-head h3 { margin: 0; font-size: 18px; font-weight: 750; letter-spacing: -0.2px; color: #f3f4f6; }
 
     .preset-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .p-btn {
@@ -1244,14 +1246,14 @@
     }
     .upgrade-box strong { color: #e6e7eb; }
 
-    .tactic-stack { display: flex; flex-direction: column; gap: 12px; }
+    .tactic-stack { display: flex; flex-direction: column; gap: 14px; }
     .t-sec-title {
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      margin-bottom: 3px;
-      color: var(--muted);
+      letter-spacing: 0.55px;
+      margin-bottom: 5px;
+      color: #c8cdd8;
     }
     .t-sec-title.ok { color: var(--good); }
     .t-sec-title.no { color: var(--danger); }
@@ -1288,12 +1290,12 @@
     /* Glossary (?) Modal Content */
     .glossary-panel { max-width: 560px; }
     .gloss-sec {
-      font-size: 11.2px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.75px;
-      color: var(--muted);
-      margin: 14px 0 8px;
+      letter-spacing: 0.65px;
+      color: #dce0e8;
+      margin: 16px 0 9px;
     }
     .gloss-sec:first-of-type { margin-top: 4px; }
     .gloss-nums {
@@ -1325,11 +1327,11 @@
     /* Statuses & Patch */
     .single-col { max-width: 960px; margin: 0 auto; }
     .se-sec {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      margin: 18px 0 10px;
+      letter-spacing: 0.75px;
+      margin: 22px 0 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1343,14 +1345,15 @@
     }
     .se-card h4 {
       margin: 0 0 6px;
-      font-size: 14.5px;
+      font-size: 16.5px;
+      font-weight: 700;
       color: #f3f4f6;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
     }
-    .se-card h4 span { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .se-card h4 span { font-size: 12.8px; color: var(--muted); font-weight: 450; }
     .se-card p { margin: 0; font-size: 13.5px; color: var(--text-body); }
     .owner-row {
       margin-top: 10px;
@@ -1880,15 +1883,16 @@
       .char-header { gap: 12px; margin-bottom: 14px; }
       .char-id-wrap { gap: 12px; flex: 1 1 100%; }
       .char-sticker-box, .char-sticker-img { width: 70px; height: 70px; }
-      .char-title { font-size: 20.5px; gap: 7px; }
-      .char-title .ru { font-size: 15px; }
-      .char-role { font-size: 13.5px; margin-top: 4px; }
+      .char-title { font-size: 24px; gap: 7px; }
+      .char-title .ru { font-size: 16.5px; }
+      .char-role { font-size: 13.8px; margin-top: 4px; }
       .view-toggle { width: 100%; }
       .vt-btn { flex: 1; padding: 7px 10px; text-align: center; }
 
-      .kit-box { padding: 13px 14px; margin-bottom: 16px; }
+      .kit-box { padding: 14px; margin-bottom: 16px; }
+      .kit-name { font-size: 17.5px; }
       .kit-bullets { padding-left: 17px; font-size: 13.8px; }
-      .slot-head { padding: 8px 13px; }
+      .slot-head { padding: 10px 13px; font-size: 13.8px; }
 
       /* Clean stacked mobile talent card rows */
       .t-row {
@@ -1917,8 +1921,8 @@
         line-height: 1.56;
       }
 
-      .advice-card { padding: 14px 15px; }
-      .advice-head h3 { font-size: 15px; }
+      .advice-card { padding: 15px; }
+      .advice-head h3 { font-size: 17.5px; }
       .se-grid { grid-template-columns: 1fr; }
       .patch-grid { grid-template-columns: 1fr; }
 
@@ -2183,7 +2187,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.4.0";
+    const APP_VERSION = "1.4.1";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -2902,7 +2906,7 @@
                 return `
                   <div class="g-card ${sel ? "selected" : ""} ${hit ? "g-hit" : ""} ${dim ? "g-dim" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
                     <div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">
-                      <span class="t-name" style="font-size:13.5px">${markPlain(t.name, q)}</span>
+                      <span class="t-name" style="font-size:15px">${markPlain(t.name, q)}</span>
                       <span class="t-lv">Lv ${t.lv}</span>
                     </div>
                     ${t.ru ? `<div class="t-ru" style="margin-top:2px">${markPlain(t.ru, q)}</div>` : ""}
