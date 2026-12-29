@@ -1,5 +1,5 @@
 /* Murderthon Codex Service Worker — Instant-Boot Cache-First + Background Updates */
-const APP_VERSION = "1.4.1";
+const APP_VERSION = "1.4.2";
 const CACHE_PREFIX = "murderthon-codex-";
 const CACHE_NAME = CACHE_PREFIX + "v" + APP_VERSION;
 

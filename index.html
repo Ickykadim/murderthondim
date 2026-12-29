@@ -68,6 +68,21 @@
 
     html {
       overflow-x: clip;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border: 2px solid transparent;
+      background-clip: content-box;
     }
 
     body {
@@ -80,8 +95,27 @@
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: clip;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
+
+    /* Ultra-thin GPU reading progress indicator at very top edge */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 90;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--progress-accent, #a1a1aa), rgba(255, 255, 255, 0.55));
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      will-change: transform;
+    }
+    .read-progress.visible { opacity: 0.78; }
 
     /* GPU-cached ambient backdrop layers (zero repaint on scroll) */
     .bg-layer {
@@ -856,8 +890,9 @@
       padding: 10px 14px;
       margin-bottom: 14px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.032);
+      background: rgba(255, 255, 255, 0.034);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.085);
     }
     .qb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
     .qb-label {
@@ -911,6 +946,7 @@
       border-radius: var(--radius-sm);
       padding: 16px 20px;
       margin-bottom: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.085);
     }
     .kit-top {
       display: flex;
@@ -920,8 +956,25 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .kit-name { font-size: 18px; font-weight: 750; letter-spacing: -0.2px; color: #f3f4f6; }
+    .kit-name {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.2px;
+      color: #f3f4f6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .kit-name span { color: var(--muted); font-weight: 450; font-size: 15px; }
+    .h-ic {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.92;
+      vertical-align: -2px;
+    }
+    .h-ic.sm { width: 14px; height: 14px; }
     .kit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .kit-chip {
       font-size: 12px;
@@ -960,9 +1013,10 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: rgba(20, 22, 26, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
       overflow: hidden;
     }
-    .slot-block.sig-block { border-color: rgba(233, 213, 255, 0.16); }
+    .slot-block.sig-block { border-color: rgba(233, 213, 255, 0.18); }
     .slot-head {
       display: flex;
       justify-content: space-between;
@@ -976,6 +1030,7 @@
       letter-spacing: 0.7px;
       color: #dce0e8;
     }
+    .slot-head > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
     .slot-head > span:last-child { font-size: 11.8px; color: var(--muted); }
     .slot-block.sig-block .slot-head { color: #e2c5ff; }
 
@@ -1010,7 +1065,10 @@
       .picked-chip:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.24); }
     }
     .t-row:active { background-color: rgba(255, 255, 255, 0.075); }
-    .t-row.selected { background-color: rgba(255, 255, 255, 0.068); }
+    .t-row.selected {
+      background-color: rgba(255, 255, 255, 0.072);
+      background-image: linear-gradient(90deg, color-mix(in srgb, var(--char-accent, #e4e4e7) 13%, transparent) 0%, rgba(255, 255, 255, 0.028) 58%, transparent 100%);
+    }
     .t-row.selected::before { opacity: 1; transform: scaleY(1); }
     .t-row.just-picked .radio-mark { animation: radioPop 0.34s var(--ease-spring); }
 
@@ -1025,13 +1083,14 @@
       font-size: 10px;
       color: transparent;
       transform: translateY(2px) scale(0.95);
-      transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.16s ease, transform 0.28s var(--ease-spring);
+      transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.16s ease, transform 0.28s var(--ease-spring), box-shadow 0.24s ease;
     }
     .t-row.selected .radio-mark {
       background: var(--char-accent, #e4e4e7);
       border-color: var(--char-accent, #e4e4e7);
       color: #151619;
       font-weight: 900;
+      box-shadow: 0 0 11px color-mix(in srgb, var(--char-accent, #e4e4e7) 44%, transparent);
       transform: translateY(2px) scale(1.06);
     }
     .t-lv { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -1155,7 +1214,8 @@
     .g-card:active { transform: scale(0.98); }
     .g-card.selected {
       background: rgba(255, 255, 255, 0.088);
-      border-color: var(--char-accent, rgba(255, 255, 255, 0.34));
+      background-image: linear-gradient(155deg, color-mix(in srgb, var(--char-accent, #e4e4e7) 14%, transparent) 0%, rgba(255, 255, 255, 0.035) 68%);
+      border-color: color-mix(in srgb, var(--char-accent, #e4e4e7) 58%, transparent);
     }
     .g-card.g-dim { opacity: 0.34; filter: saturate(0.6); }
     .g-card.g-hit {
@@ -1172,6 +1232,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 18px 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.085);
     }
     .advice-head {
       display: flex;
@@ -1181,7 +1242,16 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .advice-head h3 { margin: 0; font-size: 18px; font-weight: 750; letter-spacing: -0.2px; color: #f3f4f6; }
+    .advice-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.2px;
+      color: #f3f4f6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .preset-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .p-btn {
@@ -1254,6 +1324,9 @@
       letter-spacing: 0.55px;
       margin-bottom: 5px;
       color: #c8cdd8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .t-sec-title.ok { color: var(--good); }
     .t-sec-title.no { color: var(--danger); }
@@ -1287,42 +1360,60 @@
       line-height: 1.52;
     }
 
-    /* Glossary (?) Modal Content */
-    .glossary-panel { max-width: 560px; }
+    /* Glossary (?) Modal Content — crisp, prominent headings above explanations */
+    .glossary-panel { max-width: 580px; }
     .gloss-sec {
-      font-size: 13.5px;
+      font-size: 15.5px;
       font-weight: 750;
-      text-transform: uppercase;
-      letter-spacing: 0.65px;
-      color: #dce0e8;
-      margin: 16px 0 9px;
+      letter-spacing: -0.1px;
+      color: #f3f4f6;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
     .gloss-sec:first-of-type { margin-top: 4px; }
     .gloss-nums {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 9px;
     }
     @media (max-width: 520px) { .gloss-nums { grid-template-columns: 1fr; } }
     .gloss-num-card {
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-soft);
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.042);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
     }
-    .gloss-num-card small { display: block; font-size: 11.2px; color: var(--muted); margin-bottom: 2px; }
-    .gloss-num-card div { font-size: 12.8px; color: var(--text); line-height: 1.45; }
-    .gloss-terms { display: flex; flex-direction: column; gap: 7px; }
+    .gloss-num-card small {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #f3f4f6;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .gloss-num-card div { font-size: 13.2px; color: var(--text-body); line-height: 1.48; }
+    .gloss-terms { display: flex; flex-direction: column; gap: 8px; }
     .gloss-term {
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.032);
-      border: 1px solid var(--border-soft);
-      font-size: 13.2px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.036);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      font-size: 13.4px;
       color: var(--text-body);
-      line-height: 1.5;
+      line-height: 1.52;
     }
-    .gloss-term strong { color: #f3f4f6; margin-right: 6px; }
+    .gloss-term strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f3f4f6;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
 
     /* Statuses & Patch */
     .single-col { max-width: 960px; margin: 0 auto; }
@@ -1342,18 +1433,33 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
     }
     .se-card h4 {
-      margin: 0 0 6px;
+      margin: 0 0 7px;
       font-size: 16.5px;
       font-weight: 700;
       color: #f3f4f6;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
     }
-    .se-card h4 span { font-size: 12.8px; color: var(--muted); font-weight: 450; }
+    .se-h-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .se-ic {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--sec-c, #e5e7eb);
+    }
+    .se-ic svg { width: 13.5px; height: 13.5px; }
+    .se-card h4 span.se-ru { font-size: 12.8px; color: var(--muted); font-weight: 450; text-align: right; }
     .se-card p { margin: 0; font-size: 13.5px; color: var(--text-body); }
     .owner-row {
       margin-top: 10px;
@@ -1575,8 +1681,17 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .sheet-title { margin: 0; font-size: 18px; font-weight: 700; color: #f3f4f6; }
-    .sheet-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .sheet-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.25px;
+      color: #f3f4f6;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .sheet-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
     .sheet-badge {
       font-size: 11px;
       font-weight: 700;
@@ -1850,10 +1965,12 @@
         max-width: 100%;
         overflow-x: auto;
         gap: 7px;
-        padding: 2px 1px 3px;
+        padding: 2px 22px 3px 2px;
         scroll-snap-type: x proximity;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
       }
       .side-scroll-row::-webkit-scrollbar { display: none; }
       .side-list { display: contents; }
@@ -1985,6 +2102,7 @@
   </style>
 </head>
 <body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <div class="bg-layer"></div>
   <div class="bg-layer-masks"></div>
   <div class="bg-layer-accent" id="bgAccent"></div>
@@ -2187,7 +2305,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.4.1";
+    const APP_VERSION = "1.4.2";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -2572,28 +2690,100 @@
       return markQueryInHtml(safe, query);
     }
 
-    // Dynamic ambient top spotlight color matching active character
+    // Dynamic ambient top spotlight + reading progress accent matching active character
     const bgAccentEl = document.getElementById("bgAccent");
+    const readProgressEl = document.getElementById("readProgress");
+    let readProgRaf = 0;
+
+    function updateReadProgress() {
+      if (!readProgressEl) return;
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (max < 120) {
+        readProgressEl.classList.remove("visible");
+        readProgressEl.style.transform = "scaleX(0)";
+        return;
+      }
+      const ratio = Math.max(0, Math.min(1, window.scrollY / max));
+      readProgressEl.classList.toggle("visible", window.scrollY > 18);
+      readProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (readProgRaf) return;
+      readProgRaf = requestAnimationFrame(() => {
+        readProgRaf = 0;
+        updateReadProgress();
+      });
+    }, { passive: true });
+
     function updateAmbientAccent() {
       if (!bgAccentEl) return;
       const q = state.search.trim();
+      let accentColor = "#d4d4d8";
+      let opacityVal = "0.03";
       if (state.tab === "survivors" && !state.showAllSurvivors && !q) {
         const c = allCharsMap.get(state.selectedSurvivor);
-        if (c) {
-          bgAccentEl.style.setProperty("--ambient-accent", c.accent);
-          bgAccentEl.style.setProperty("--ambient-opacity", "0.068");
-          return;
-        }
+        if (c) { accentColor = c.accent; opacityVal = "0.068"; }
       } else if (state.tab === "masks" && !state.showAllMasks && !q) {
         const c = allCharsMap.get(state.selectedMask);
-        if (c) {
-          bgAccentEl.style.setProperty("--ambient-accent", c.accent);
-          bgAccentEl.style.setProperty("--ambient-opacity", "0.072");
-          return;
-        }
+        if (c) { accentColor = c.accent; opacityVal = "0.072"; }
       }
-      bgAccentEl.style.setProperty("--ambient-accent", "#d4d4d8");
-      bgAccentEl.style.setProperty("--ambient-opacity", "0.03");
+      bgAccentEl.style.setProperty("--ambient-accent", accentColor);
+      bgAccentEl.style.setProperty("--ambient-opacity", opacityVal);
+      if (readProgressEl) readProgressEl.style.setProperty("--progress-accent", accentColor);
+    }
+
+    // Minimalist SVG micro-icons for section headings & all 21 status effects
+    const SEC_ICONS = {
+      gadget:  "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z",
+      ability: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z",
+      sig:     "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z",
+      build:   "M12 2 2 7l10 5 10-5-10-5Z M2 17l10 5 10-5 M2 12l10 5 10-5",
+      tactics: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z",
+      play:    "M5 3l14 9-14 9V3Z",
+      counter: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z",
+      synergy: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
+      matchup: "M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01",
+      warn:    "M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z M12 9v4 M12 17h.01",
+      sliders: "M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6",
+      gauge:   "M12 14l4-4 M3.34 19a10 10 0 1 1 17.32 0",
+      book:    "M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"
+    };
+
+    function secIcon(name, sm = false, color = "") {
+      const d = SEC_ICONS[name];
+      if (!d) return "";
+      const st = color ? ` style="color:${color}"` : "";
+      return `<svg class="h-ic${sm ? " sm" : ""}"${st} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    }
+
+    const STATUS_ICONS = {
+      bloodlust:      "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z",
+      endurance:      "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z M9 12l2 2 4-4",
+      haste:          "M13 2 3 14h9l-1 8 10-12h-9l1-8Z",
+      undetectable:   "M12 2a8 8 0 0 0-8 8v10l3-2 2.5 2 2.5-2 2.5 2 2.5-2 3 2V10a8 8 0 0 0-8-8Z M9 10h.01 M15 10h.01",
+      hindered:       "M12 5v14 M5 12l7 7 7-7",
+      exhaustion:     "M6 2h12 M6 22h12 M7 2v4a5 5 0 0 0 10 0V2 M7 22v-4a5 5 0 0 1 10 0v4",
+      broken:         "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z M12 7l-2 4h4l-2 4",
+      blindness:      "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94 M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19 M1 1l22 22",
+      claustrophobic: "M5 3h14v18H5Z M12 3v18 M9 12h.01 M15 12h.01 M3 3l18 18",
+      dread:          "M5 11h14v10H5Z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2",
+      hemorrhage:     "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z",
+      incapacitated:  "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M4.93 4.93l14.14 14.14",
+      mangled:        "M12 5v14 M5 12h14 M4 4l16 16",
+      oblivious:      "M11 5 6 9H2v6h4l5 4V5Z M22 9l-6 6 M16 9l6 6",
+      paranoid:       "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+      vulnerable:     "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
+      cuffed:         "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71",
+      lingered:       "M4 8h16 M4 12h16 M4 16h16 M2 5h20v14H2Z",
+      madness:        "M12 3a9 9 0 1 0 9 9c0-3.5-2.5-6-5.5-6a4.5 4.5 0 0 0-4.5 4.5c0 1.8 1.4 3 3 3 1.2 0 2-.8 2-2",
+      "wire-frame":   "M23 7l-7 5 7 5V7Z M1 5h15v14H1Z",
+      overtime:       "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 6v6l4 2"
+    };
+
+    function statusIconHtml(key, color) {
+      const d = STATUS_ICONS[key] || SEC_ICONS.ability;
+      return `<span class="se-ic" style="--sec-c:${color};border-color:${color}44;background:${color}14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></span>`;
     }
 
     function getStartBuildIds(item) {
@@ -2692,7 +2882,7 @@
 
       return `
         <div class="advice-head">
-          <h3>${heading}</h3>
+          <h3>${secIcon("build", false, "var(--char-accent)")}${heading}</h3>
           <div class="preset-switch">
             <button class="p-btn ${isBest ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','best')">Лучший</button>
             <button class="p-btn ${isAlt ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','alt')">Альт.</button>
@@ -2927,7 +3117,7 @@
         return `
           <div class="slot-block ${c === 4 ? "sig-block" : ""}">
             <div class="slot-head">
-              <span>${colNamesTable[c - 1]}</span>
+              <span>${c === 4 ? secIcon("sig", true, "#d8b4fe") : ""}${colNamesTable[c - 1]}</span>
               <span style="font-weight:500;text-transform:none;letter-spacing:0">выбирается 1 из 3</span>
             </div>
             ${group.map(t => {
@@ -2967,7 +3157,7 @@
       const kitHtml = isMask
         ? `<div class="kit-box">
              <div class="kit-top">
-               <div class="kit-name">${markPlain(item.kit.abilityName || "Способности", query)}</div>
+               <div class="kit-name">${secIcon("ability", false, item.accent)}${markPlain(item.kit.abilityName || "Способности", query)}</div>
                ${item.kit.stats ? `<div class="kit-chips">${item.kit.stats.map(st => `<span class="kit-chip">${hl(st, query)}</span>`).join("")}</div>` : ""}
              </div>
              ${item.kit.bullets
@@ -2980,7 +3170,7 @@
            </div>`
         : `<div class="kit-box">
              <div class="kit-top">
-               <div class="kit-name">${markPlain(item.gadget.name, query)} <span>· ${markPlain(item.gadget.ru, query)}</span></div>
+               <div class="kit-name">${secIcon("gadget", false, item.accent)}${markPlain(item.gadget.name, query)} <span>· ${markPlain(item.gadget.ru, query)}</span></div>
                <div class="kit-chips">${item.gadget.stats.map(st => `<span class="kit-chip">${hl(st, query)}</span>`).join("")}</div>
              </div>
              <ul class="kit-bullets">${item.gadget.bullets.map(b => `<li>${hl(b, query)}</li>`).join("")}</ul>
@@ -2988,12 +3178,12 @@
 
       const extraTacticHtml = isMask && item.analysis.counterplay
         ? `<div class="counter-box">
-             <div class="t-sec-title info">Как играть против (за Выжившего)</div>
+             <div class="t-sec-title info">${secIcon("counter", true)}Как играть против (за Выжившего)</div>
              <div class="t-sec-body">${hl(item.analysis.counterplay, query)}</div>
            </div>`
         : (!isMask && item.analysis.synergy
             ? `<div>
-                 <div class="t-sec-title info">Лучшие напарники</div>
+                 <div class="t-sec-title info">${secIcon("synergy", true)}Лучшие напарники</div>
                  <div class="t-sec-body">${hl(item.analysis.synergy, query)}</div>
                </div>`
             : "");
@@ -3039,19 +3229,19 @@
             <div class="advice-card js-build-slot">${buildSummaryHtml(item)}</div>
 
             <div class="advice-card">
-              <div class="advice-head"><h3>Тактика и разбор</h3></div>
+              <div class="advice-head"><h3>${secIcon("tactics", false, "#9ec5e8")}Тактика и разбор</h3></div>
               <div class="tactic-stack">
                 <div>
-                  <div class="t-sec-title ok">Как играть</div>
+                  <div class="t-sec-title ok">${secIcon("play", true)}Как играть</div>
                   <div class="t-sec-body">${hl(item.analysis.playstyle, query)}</div>
                 </div>
                 ${extraTacticHtml}
                 <div>
-                  <div class="t-sec-title">Матчапы и контрпики</div>
+                  <div class="t-sec-title">${secIcon("matchup", true)}Матчапы и контрпики</div>
                   <div class="t-sec-body">${hl(item.analysis.matchups, query)}</div>
                 </div>
                 <div>
-                  <div class="t-sec-title no">Главная ошибка</div>
+                  <div class="t-sec-title no">${secIcon("warn", true)}Главная ошибка</div>
                   <div class="t-sec-body">${hl(item.analysis.mistake, query)}</div>
                 </div>
               </div>
@@ -3401,7 +3591,7 @@
                     const ownersHtml = renderOwnerChips(key);
                     return `
                       <div class="se-card" style="border-left: 2px solid ${sec.color}">
-                        <h4>${markPlain(s.name, q)} <span>${markPlain(s.ru, q)}</span></h4>
+                        <h4><span class="se-h-left">${statusIconHtml(key, sec.color)}<span>${markPlain(s.name, q)}</span></span><span class="se-ru">${markPlain(s.ru, q)}</span></h4>
                         <p>${hl(s.desc, q)}</p>
                         ${ownersHtml ? `<div class="owner-row"><span class="owner-row-label">У кого:</span>${ownersHtml}</div>` : ""}
                       </div>`;
@@ -3504,6 +3694,7 @@
       requestAnimationFrame(() => {
         updateSideGlider(true);
         centerActiveMobilePill(true);
+        updateReadProgress();
       });
     }
 
@@ -3762,7 +3953,7 @@
           const info = statusLookup[key];
           if (!info) return;
           activeStatusKey = key;
-          tipEl.innerHTML = `<div class="st-head"><span>${info.name} (${info.ru})</span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${hl(info.desc)}</div>`;
+          tipEl.innerHTML = `<div class="st-head"><span style="display:inline-flex;align-items:center;gap:6px">${statusIconHtml(key, info.color)}<span>${info.name} (${info.ru})</span></span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${hl(info.desc)}</div>`;
         }
         if (wasHidden) {
           tipCx = tipTx;
@@ -3788,7 +3979,7 @@
       closeGlossaryModal();
       activeStatusKey = null;
       tipEl.classList.remove("show");
-      sheetTitle.textContent = info.name;
+      sheetTitle.innerHTML = `${statusIconHtml(key, info.color)}<span>${info.name}</span>`;
       sheetSub.textContent = info.ru;
       sheetKind.textContent = info.kind;
       sheetKind.style.color = info.color;
@@ -3871,7 +4062,7 @@
       closeGlossaryModal();
       activeStatusKey = null;
       tipEl.classList.remove("show");
-      sheetTitle.textContent = st.title;
+      sheetTitle.innerHTML = `${statusIconHtml("overtime", "#9ec5e8")}<span>${st.title}</span>`;
       sheetSub.textContent = st.sub;
       sheetKind.textContent = "Дистанция";
       sheetKind.style.color = "#9ec5e8";
@@ -3941,13 +4132,13 @@
       if (!glossaryRendered && D.glossary) {
         glossaryRendered = true;
         glossaryBody.innerHTML = `
-          <div class="gloss-sec">Настройки чтения</div>
+          <div class="gloss-sec">${secIcon("sliders", true, "#8fd1b4")}Настройки чтения</div>
           <div class="gloss-prefs">
             <button class="gloss-pref-btn" id="glossSizeBtn" type="button" onclick="toggleLargeText()"></button>
             <button class="gloss-pref-btn" id="glossRuBtn" type="button" onclick="toggleRuStatuses()"></button>
             <button class="gloss-pref-btn" id="glossSnowBtn" type="button" onclick="toggleSnowMode()"></button>
           </div>
-          <div class="gloss-sec">Цифры матча (патч 26.12)</div>
+          <div class="gloss-sec">${secIcon("gauge", true, "#9ec5e8")}Цифры матча (патч 26.12)</div>
           <div class="gloss-nums">
             ${D.glossary.numbers.map(n => `
               <div class="gloss-num-card">
@@ -3955,10 +4146,10 @@
                 <div>${hl(n.value)}</div>
               </div>`).join("")}
           </div>
-          <div class="gloss-sec">Словарь игровых терминов</div>
+          <div class="gloss-sec">${secIcon("book", true, "#e4c385")}Словарь игровых терминов</div>
           <div class="gloss-terms">
             ${D.glossary.terms.map(t => `
-              <div class="gloss-term"><strong>${t.term}:</strong>${hl(t.desc)}</div>`).join("")}
+              <div class="gloss-term"><strong>${t.term}</strong>${hl(t.desc)}</div>`).join("")}
           </div>`;
       }
       syncGlossaryPrefs();
