@@ -775,6 +775,11 @@
 
     .kit-mask-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
     @media (max-width: 720px) { .kit-mask-grid { grid-template-columns: 1fr; gap: 14px; } }
+    .kit-perk-row {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-soft);
+    }
     .k-label {
       font-size: 11px;
       font-weight: 700;
@@ -783,6 +788,7 @@
       color: var(--muted);
       margin-bottom: 5px;
     }
+    .k-label strong { color: #e5e7eb; text-transform: none; letter-spacing: 0; font-size: 13px; margin-left: 6px; }
     .k-text { margin: 0; color: var(--text-body); }
 
     /* 4 Airy Slot Blocks */
@@ -1025,6 +1031,17 @@
       color: var(--muted);
     }
     .alt-box strong { color: var(--text-body); }
+    .upgrade-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .upgrade-box strong { color: #e6e7eb; }
 
     .tactic-stack { display: flex; flex-direction: column; gap: 12px; }
     .t-sec-title {
@@ -1037,17 +1054,72 @@
     }
     .t-sec-title.ok { color: var(--good); }
     .t-sec-title.no { color: var(--danger); }
+    .t-sec-title.info { color: #9ec5e8; }
     .t-sec-body { color: var(--text-body); font-size: 13.8px; }
-
-    .warn-banner {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: rgba(252, 211, 77, 0.08);
-      border: 1px solid rgba(252, 211, 77, 0.25);
-      color: #fde68a;
-      font-size: 13.5px;
+    .counter-box {
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(158, 197, 232, 0.055);
+      border: 1px solid rgba(158, 197, 232, 0.18);
+      border-left: 2.5px solid #9ec5e8;
     }
+
+    .insights-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .warn-banner {
+      padding: 11px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(236, 208, 139, 0.08);
+      border: 1px solid rgba(236, 208, 139, 0.25);
+      color: #f3dfaa;
+      font-size: 13.4px;
+      line-height: 1.52;
+    }
+    .combo-banner {
+      padding: 11px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(143, 209, 180, 0.075);
+      border: 1px solid rgba(143, 209, 180, 0.24);
+      color: #c7e8d8;
+      font-size: 13.4px;
+      line-height: 1.52;
+    }
+
+    /* Glossary (?) Modal Content */
+    .glossary-panel { max-width: 560px; }
+    .gloss-sec {
+      font-size: 11.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+      color: var(--muted);
+      margin: 14px 0 8px;
+    }
+    .gloss-sec:first-of-type { margin-top: 4px; }
+    .gloss-nums {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) { .gloss-nums { grid-template-columns: 1fr; } }
+    .gloss-num-card {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+    }
+    .gloss-num-card small { display: block; font-size: 11.2px; color: var(--muted); margin-bottom: 2px; }
+    .gloss-num-card div { font-size: 12.8px; color: var(--text); line-height: 1.45; }
+    .gloss-terms { display: flex; flex-direction: column; gap: 7px; }
+    .gloss-term {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border-soft);
+      font-size: 13.2px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .gloss-term strong { color: #f3f4f6; margin-right: 6px; }
 
     /* Statuses & Patch */
     .single-col { max-width: 960px; margin: 0 auto; }
@@ -1496,8 +1568,8 @@
       }
       .top-tools .tool-btn {
         height: 32px;
-        min-width: 32px;
-        padding: 0 8px;
+        min-width: 30px;
+        padding: 0 7px;
       }
       .tool-btn .btn-label-hide-xs { display: none; }
       .top-tools .search-wrap {
@@ -1706,6 +1778,7 @@
         <button class="tool-btn mobile-search-toggle" id="mobileSearchBtn" type="button" title="Поиск" aria-label="Открыть поиск">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
+        <button class="tool-btn" id="glossaryBtn" type="button" title="Основы матча и термины (?)" aria-label="Основы матча и термины">?</button>
         <button class="tool-btn" id="sizeBtn" type="button" title="Крупнее шрифт для чтения">A+</button>
         <button class="tool-btn" id="shareBtn" type="button" title="Поделиться ссылкой" aria-label="Поделиться">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
@@ -1800,6 +1873,23 @@
     </div>
   </div>
 
+  <!-- Match Basics & Glossary Modal (?) -->
+  <div class="sheet-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-panel glossary-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <div>
+          <h3 class="sheet-title">Основы матча и термины</h3>
+          <div class="sheet-sub">Актуальные цифры патча Dead of Winter (26.12.2026)</div>
+        </div>
+      </div>
+      <div id="glossaryBody"></div>
+      <div class="sheet-actions">
+        <button class="sheet-btn" id="glossaryCloseBtn" type="button">Понятно</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Update Toast -->
   <div class="update-toast" id="updateToast" role="status" aria-live="polite">
     <div class="update-toast-text">
@@ -1814,7 +1904,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.2.0";
+    const APP_VERSION = "1.3.0";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -2064,7 +2154,16 @@
         units.push((item.gadget.stats || []).join(" ") + " " + (item.gadget.bullets || []).join(" "));
       }
       if (item.kit) {
-        units.push((item.kit.ability || "") + " " + (item.kit.perk || ""));
+        const k = item.kit;
+        const txt = [
+          k.abilityName || "",
+          ...(k.stats || []),
+          ...(k.bullets || []),
+          k.ability || "",
+          k.perkName || "",
+          k.perk || ""
+        ].join(" ");
+        units.push(txt);
       }
       item.talents.forEach(t => {
         const flags = (t.flags || []).includes("exhaustion") ? " Exhaustion" : "";
@@ -2173,9 +2272,18 @@
       bgAccentEl.style.setProperty("--ambient-opacity", "0.03");
     }
 
-    function getWarnings(item, buildIds) {
+    function getStartBuildIds(item) {
+      return [1, 2, 3, 4]
+        .map(col => item.talents.find(t => t.col === col && t.row === 1))
+        .filter(Boolean)
+        .map(t => t.id);
+    }
+
+    function getBuildInsights(item, buildIds) {
       const picked = item.talents.filter(t => buildIds.includes(t.id));
       const warns = [];
+      const combos = [];
+
       const exh = picked.filter(t => (t.flags || []).includes("exhaustion"));
       if (exh.length > 1) {
         warns.push(`Конфликт Exhaustion: выбрано сразу ${exh.length} таланта с Усталостью (${exh.map(x => x.name).join(", ")}) — они будут блокировать друг друга.`);
@@ -2185,21 +2293,49 @@
       if (healthy.length && selfHurt) {
         warns.push(`Конфликт здоровья: I Felt That отнимает здоровье и выключает таланты «пока здоров» (${healthy.map(x => x.name).join(", ")}) до лечения.`);
       }
-      return warns;
+
+      const idSet = new Set(buildIds);
+      (D.buildInsights || []).forEach(rule => {
+        if (rule.char !== item.id) return;
+        if (rule.ids.every(tid => idSet.has(tid))) {
+          if (rule.type === "warn") warns.push(rule.text);
+          else combos.push(rule.text);
+        }
+      });
+
+      return { warns, combos };
+    }
+
+    function renderInsightsHtml(item, buildIds, animate = false) {
+      const { warns, combos } = getBuildInsights(item, buildIds);
+      if (!warns.length && !combos.length) return "";
+      const cls = animate ? " view-fade" : "";
+      return `<div class="insights-stack${cls}">
+        ${warns.map(w => `<div class="warn-banner">⚠️ ${hl(w)}</div>`).join("")}
+        ${combos.map(c => `<div class="combo-banner">✨ ${hl(c)}</div>`).join("")}
+      </div>`;
     }
 
     function buildSummaryHtml(item, popCol = 0) {
       const buildIds = state.builds[item.id];
+      const startIds = getStartBuildIds(item);
       const isBest = isSameBuild(buildIds, item.bestBuild.ids);
       const isAlt = isSameBuild(buildIds, item.bestBuild.altIds);
-      const isCustom = !isBest && !isAlt;
+      const isStart = !isBest && !isAlt && isSameBuild(buildIds, startIds);
+      const isCustom = !isBest && !isAlt && !isStart;
       const activeNames = [1, 2, 3, 4].map(c => {
         const f = item.talents.find(t => t.col === c && buildIds.includes(t.id));
         return f ? f.name : "—";
       });
-      const heading = isCustom
-        ? "Свой билд"
-        : (isAlt ? "Альтернатива: " + item.bestBuild.altTitle : "Лучший билд: " + item.bestBuild.title);
+      const heading = isStart
+        ? "Стартовый билд (Lv 1–4)"
+        : isCustom
+          ? "Свой билд"
+          : (isAlt ? "Альтернатива: " + item.bestBuild.altTitle : "Лучший билд: " + item.bestBuild.title);
+
+      const mainBody = isStart
+        ? (item.bestBuild.upgradePath || item.bestBuild.reason)
+        : (isAlt ? item.bestBuild.altReason : item.bestBuild.reason);
 
       return `
         <div class="advice-head">
@@ -2207,6 +2343,7 @@
           <div class="preset-switch">
             <button class="p-btn ${isBest ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','best')">Лучший</button>
             <button class="p-btn ${isAlt ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','alt')">Альт.</button>
+            <button class="p-btn ${isStart ? "active" : ""}" type="button" title="Сборка из первых талантов Lv 1–4" onclick="applyPreset('${item.id}','start')">Старт</button>
             ${isCustom ? `<span class="p-btn custom-pill">Свой</span>` : ""}
             <button class="p-btn copy-build-btn" type="button" title="Скопировать билд и ссылку для Discord/Telegram" onclick="copyBuildText('${item.id}')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -2221,7 +2358,8 @@
             return `<span class="picked-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${i === 3 ? "Sig" : "C" + (i + 1)}</em>${n}</span>`;
           }).join("")}
         </div>
-        <p class="advice-body">${hl(isAlt ? item.bestBuild.altReason : item.bestBuild.reason)}</p>
+        <p class="advice-body">${hl(mainBody)}</p>
+        ${!isStart && item.bestBuild.upgradePath ? `<div class="upgrade-box"><strong>Что качать первым:</strong> ${hl(item.bestBuild.upgradePath)}</div>` : ""}
         ${!isAlt ? `<div class="alt-box"><strong>Альтернатива (${item.bestBuild.altTitle}):</strong> ${hl(item.bestBuild.altReason)}</div>` : ""}
       `;
     }
@@ -2233,7 +2371,14 @@
       const buildIds = state.builds[charId];
       const isBest = isSameBuild(buildIds, item.bestBuild.ids);
       const isAlt = isSameBuild(buildIds, item.bestBuild.altIds);
-      const label = isBest ? `Лучший билд (${item.bestBuild.title})` : isAlt ? `Альтернатива (${item.bestBuild.altTitle})` : "Свой билд";
+      const isStart = !isBest && !isAlt && isSameBuild(buildIds, getStartBuildIds(item));
+      const label = isBest
+        ? `Лучший билд (${item.bestBuild.title})`
+        : isAlt
+          ? `Альтернатива (${item.bestBuild.altTitle})`
+          : isStart
+            ? "Стартовый билд (Lv 1–4)"
+            : "Свой билд";
       const slots = ["Core 1", "Core 2", "Core 3", "Signature"];
       const lines = [
         `${item.name} (${item.ru}) — ${label}`,
@@ -2281,8 +2426,7 @@
       });
 
       const warnEl = card.querySelector(".js-warn-slot");
-      const warns = getWarnings(item, state.builds[charId]);
-      warnEl.innerHTML = warns.length ? `<div class="warn-banner view-fade">⚠️ ${warns.join("<br/>⚠️ ")}</div>` : "";
+      warnEl.innerHTML = renderInsightsHtml(item, state.builds[charId], true);
 
       const buildEl = card.querySelector(".js-build-slot");
       buildEl.innerHTML = buildSummaryHtml(item, popCol);
@@ -2305,7 +2449,9 @@
 
     function applyPreset(charId, mode) {
       const item = allCharsMap.get(charId);
-      state.builds[charId] = mode === "alt" ? [...item.bestBuild.altIds] : [...item.bestBuild.ids];
+      if (mode === "alt") state.builds[charId] = [...item.bestBuild.altIds];
+      else if (mode === "start") state.builds[charId] = getStartBuildIds(item);
+      else state.builds[charId] = [...item.bestBuild.ids];
       saveBuilds();
       syncUrlHash();
       patchCardSelection(charId, null, -1);
@@ -2446,7 +2592,7 @@
     }
 
     function renderCharacterCard(item, isMask, query, animate, dir = 0) {
-      const warns = getWarnings(item, state.builds[item.id]);
+      const insightsHtml = renderInsightsHtml(item, state.builds[item.id], false);
       const fav = isFav(isMask, item.id);
       const animClass = animate
         ? (dir > 0 ? "animate-next cascade-card" : dir < 0 ? "animate-prev cascade-card" : "animate-in cascade-card")
@@ -2462,15 +2608,16 @@
 
       const kitHtml = isMask
         ? `<div class="kit-box">
-             <div class="kit-mask-grid">
-               <div>
-                 <div class="k-label">Способности</div>
-                 <p class="k-text">${hl(item.kit.ability, query)}</p>
-               </div>
-               <div>
-                 <div class="k-label">Пассивный перк</div>
-                 <p class="k-text">${hl(item.kit.perk, query)}</p>
-               </div>
+             <div class="kit-top">
+               <div class="kit-name">${markPlain(item.kit.abilityName || "Способности", query)}</div>
+               ${item.kit.stats ? `<div class="kit-chips">${item.kit.stats.map(st => `<span class="kit-chip">${hl(st, query)}</span>`).join("")}</div>` : ""}
+             </div>
+             ${item.kit.bullets
+               ? `<ul class="kit-bullets">${item.kit.bullets.map(b => `<li>${hl(b, query)}</li>`).join("")}</ul>`
+               : `<p class="k-text">${hl(item.kit.ability, query)}</p>`}
+             <div class="kit-perk-row">
+               <div class="k-label">Пассивный перк${item.kit.perkName ? `<strong>${markPlain(item.kit.perkName, query)}</strong>` : ""}</div>
+               <p class="k-text">${hl(item.kit.perk, query)}</p>
              </div>
            </div>`
         : `<div class="kit-box">
@@ -2480,6 +2627,18 @@
              </div>
              <ul class="kit-bullets">${item.gadget.bullets.map(b => `<li>${hl(b, query)}</li>`).join("")}</ul>
            </div>`;
+
+      const extraTacticHtml = isMask && item.analysis.counterplay
+        ? `<div class="counter-box">
+             <div class="t-sec-title info">Как играть против (за Выжившего)</div>
+             <div class="t-sec-body">${hl(item.analysis.counterplay, query)}</div>
+           </div>`
+        : (!isMask && item.analysis.synergy
+            ? `<div>
+                 <div class="t-sec-title info">Лучшие напарники</div>
+                 <div class="t-sec-body">${hl(item.analysis.synergy, query)}</div>
+               </div>`
+            : "");
 
       return `
         <article class="char-card glass-surface ${animClass}" data-char="${item.id}" style="--char-accent:${item.accent}">
@@ -2514,7 +2673,7 @@
 
           <div class="js-talents-slot">${renderTalents(item, query)}</div>
 
-          <div class="js-warn-slot">${warns.length ? `<div class="warn-banner">⚠️ ${warns.join("<br/>⚠️ ")}</div>` : ""}</div>
+          <div class="js-warn-slot">${insightsHtml}</div>
 
           <div class="advice-wrap">
             <div class="advice-card js-build-slot">${buildSummaryHtml(item)}</div>
@@ -2526,6 +2685,7 @@
                   <div class="t-sec-title ok">Как играть</div>
                   <div class="t-sec-body">${hl(item.analysis.playstyle, query)}</div>
                 </div>
+                ${extraTacticHtml}
                 <div>
                   <div class="t-sec-title">Матчапы и контрпики</div>
                   <div class="t-sec-body">${hl(item.analysis.matchups, query)}</div>
@@ -2544,8 +2704,13 @@
       if (!q) return true;
       const base = (item.name + " " + item.ru + " " + item.role + " " + item.patchTag).toLowerCase();
       if (base.includes(q)) return true;
-      if (item.gadget && (item.gadget.name + " " + item.gadget.ru + " " + item.gadget.bullets.join(" ")).toLowerCase().includes(q)) return true;
-      if (item.kit && (item.kit.ability + " " + item.kit.perk).toLowerCase().includes(q)) return true;
+      if (item.gadget && (item.gadget.name + " " + item.gadget.ru + " " + (item.gadget.stats || []).join(" ") + " " + item.gadget.bullets.join(" ")).toLowerCase().includes(q)) return true;
+      if (item.kit) {
+        const k = item.kit;
+        const kitTxt = [k.abilityName || "", ...(k.stats || []), ...(k.bullets || []), k.ability || "", k.perkName || "", k.perk || ""].join(" ").toLowerCase();
+        if (kitTxt.includes(q)) return true;
+      }
+      if (item.analysis && ((item.analysis.counterplay || "") + " " + (item.analysis.synergy || "")).toLowerCase().includes(q)) return true;
       return item.talents.some(t => talentMatches(t, q));
     }
 
@@ -3235,6 +3400,7 @@
     function openStatusSheet(key) {
       const info = statusLookup[key];
       if (!info) return;
+      closeGlossaryModal();
       activeStatusKey = null;
       tipEl.classList.remove("show");
       sheetTitle.textContent = info.name;
@@ -3328,10 +3494,59 @@
       if (e.key === "Escape") {
         closeStatusSheet();
         closeInstallModal();
+        closeGlossaryModal();
       } else if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("hl-stat")) {
         e.preventDefault();
         openStatusSheet(e.target.dataset.status);
       }
+    });
+
+    // =========================================================================
+    // Match Basics & Glossary Modal (?)
+    // =========================================================================
+    const glossaryModal = document.getElementById("glossaryModal");
+    const glossaryBody = document.getElementById("glossaryBody");
+    let glossaryRendered = false;
+
+    function openGlossaryModal() {
+      if (!glossaryRendered && D.glossary) {
+        glossaryRendered = true;
+        glossaryBody.innerHTML = `
+          <div class="gloss-sec">Цифры матча (патч 26.12)</div>
+          <div class="gloss-nums">
+            ${D.glossary.numbers.map(n => `
+              <div class="gloss-num-card">
+                <small>${n.label}</small>
+                <div>${hl(n.value)}</div>
+              </div>`).join("")}
+          </div>
+          <div class="gloss-sec">Словарь игровых терминов</div>
+          <div class="gloss-terms">
+            ${D.glossary.terms.map(t => `
+              <div class="gloss-term"><strong>${t.term}:</strong>${hl(t.desc)}</div>`).join("")}
+          </div>`;
+      }
+      const panel = glossaryModal.querySelector(".sheet-panel");
+      if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
+      glossaryModal.style.opacity = "";
+      glossaryModal.classList.add("open");
+      glossaryModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeGlossaryModal() {
+      if (!glossaryModal) return;
+      const panel = glossaryModal.querySelector(".sheet-panel");
+      if (panel) panel.style.transform = "";
+      glossaryModal.style.opacity = "";
+      glossaryModal.classList.remove("open");
+      glossaryModal.setAttribute("aria-hidden", "true");
+    }
+
+    attachSheetSwipe(glossaryModal, closeGlossaryModal);
+    document.getElementById("glossaryBtn").addEventListener("click", openGlossaryModal);
+    document.getElementById("glossaryCloseBtn").addEventListener("click", closeGlossaryModal);
+    glossaryModal.addEventListener("click", e => {
+      if (e.target === glossaryModal) closeGlossaryModal();
     });
 
     document.getElementById("sheetCloseBtn").addEventListener("click", closeStatusSheet);
@@ -3660,7 +3875,13 @@
       if (e.altKey || e.metaKey) return;
       const tag = document.activeElement && document.activeElement.tagName;
       const typing = tag === "INPUT" || tag === "TEXTAREA";
-      const modalOpen = statusSheet.classList.contains("open") || installModal.classList.contains("open");
+      const modalOpen = statusSheet.classList.contains("open") || installModal.classList.contains("open") || glossaryModal.classList.contains("open");
+
+      if (!typing && !e.ctrlKey && e.key === "?" && !modalOpen) {
+        e.preventDefault();
+        openGlossaryModal();
+        return;
+      }
 
       if ((e.ctrlKey && e.code === "KeyK") || (!typing && !e.ctrlKey && e.key === "/")) {
         e.preventDefault();
