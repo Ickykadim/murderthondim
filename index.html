@@ -169,6 +169,132 @@
       transform: translateZ(0);
     }
 
+    /* Zero-load GPU New Year / Dead of Winter decor */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      contain: strict;
+    }
+    body.snow-off .snow-layer,
+    body.snow-off .ny-garland { display: none; }
+    body.snow-paused .sf,
+    body.snow-paused .ny-dot { animation-play-state: paused !important; }
+
+    @keyframes sfDrop {
+      0%   { transform: translate3d(0, -6vh, 0); }
+      50%  { transform: translate3d(var(--dx, 14px), 52vh, 0); }
+      100% { transform: translate3d(0, 108vh, 0); }
+    }
+    .sf {
+      position: absolute;
+      top: 0;
+      left: var(--x, 10%);
+      width: var(--sz, 3.5px);
+      height: var(--sz, 3.5px);
+      border-radius: 50%;
+      background: var(--c, rgba(226, 238, 255, 0.32));
+      animation: sfDrop var(--dur, 18s) linear var(--del, 0s) infinite;
+      will-change: transform;
+    }
+    @media (max-width: 920px) {
+      .sf.sf-desk { display: none; }
+    }
+
+    .ny-garland {
+      position: absolute;
+      top: -1px;
+      left: 20px;
+      right: 20px;
+      height: 5px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ny-garland::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(186, 224, 248, 0.22) 20%, rgba(242, 214, 148, 0.24) 50%, rgba(186, 224, 248, 0.22) 80%, transparent);
+    }
+    @keyframes nyGlow {
+      0%, 100% { opacity: 0.34; }
+      50%      { opacity: 0.92; }
+    }
+    .ny-dot {
+      position: relative;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--nc, #f2d694);
+      animation: nyGlow var(--nd, 4.8s) ease-in-out var(--ndl, 0s) infinite;
+      will-change: opacity;
+    }
+
+    .brand-snow-btn {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #b8dcf5;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0.9;
+      transition: color 0.2s ease, opacity 0.2s ease, transform 0.25s var(--ease-spring), background-color 0.16s ease;
+    }
+    .brand-snow-btn:hover { background: rgba(184, 220, 245, 0.12); opacity: 1; transform: rotate(30deg); }
+    .brand-snow-btn:active { transform: scale(0.88); }
+    body.snow-off .brand-snow-btn { color: var(--muted); opacity: 0.55; }
+
+    /* Dismissible New Year 2027 + Promo Strip */
+    .ny-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      margin: -10px 0 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(168, 212, 240, 0.065) 0%, rgba(242, 214, 148, 0.055) 55%, rgba(143, 209, 180, 0.055) 100%);
+      border: 1px solid rgba(186, 224, 248, 0.16);
+      color: var(--text-body);
+      font-size: 12.6px;
+      line-height: 1.45;
+    }
+    .ny-bar.hidden { display: none; }
+    .ny-bar:not(.hidden) + .hint-bar { margin-top: -4px; }
+    .ny-bar.closing { animation: hintFadeOut 0.20s var(--ease) forwards; }
+    .ny-bar-main { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+    .ny-bar strong { color: #f3f4f6; font-weight: 650; }
+    .ny-promo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(242, 214, 148, 0.34);
+      background: rgba(242, 214, 148, 0.11);
+      color: #f4dfab;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease);
+    }
+    .ny-promo-btn:hover { background: rgba(242, 214, 148, 0.19); border-color: rgba(242, 214, 148, 0.5); }
+    .ny-promo-btn:active { transform: scale(0.95); }
+
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 28px;
@@ -1593,6 +1719,9 @@
       .only-desk { display: none; }
       .only-mob { display: inline; }
       .hint-bar { margin: 0 0 10px; font-size: 12px; padding: 8px 11px; }
+      .ny-bar { margin: 0 0 10px; font-size: 12px; padding: 8px 11px; }
+      .ny-garland { left: 16px; right: 16px; }
+      .brand-snow-btn { width: 20px; height: 20px; }
       .update-toast {
         left: 12px;
         right: 12px;
@@ -1742,6 +1871,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .snow-layer { display: none !important; }
     }
   </style>
 </head>
@@ -1749,12 +1879,44 @@
   <div class="bg-layer"></div>
   <div class="bg-layer-masks"></div>
   <div class="bg-layer-accent" id="bgAccent"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true">
+    <i class="sf" style="--x:5%;--sz:3px;--dur:19s;--del:-4s;--dx:14px;--c:rgba(226,238,255,0.28)"></i>
+    <i class="sf sf-desk" style="--x:12%;--sz:4px;--dur:24s;--del:-15s;--dx:-12px;--c:rgba(242,214,148,0.24)"></i>
+    <i class="sf" style="--x:19%;--sz:3.5px;--dur:17s;--del:-9s;--dx:16px;--c:rgba(214,234,252,0.30)"></i>
+    <i class="sf" style="--x:27%;--sz:2.5px;--dur:22s;--del:-2s;--dx:-10px;--c:rgba(226,238,255,0.24)"></i>
+    <i class="sf sf-desk" style="--x:34%;--sz:4.5px;--dur:26s;--del:-18s;--dx:18px;--c:rgba(226,238,255,0.26)"></i>
+    <i class="sf" style="--x:42%;--sz:3px;--dur:18s;--del:-11s;--dx:-14px;--c:rgba(196,228,248,0.32)"></i>
+    <i class="sf sf-desk" style="--x:49%;--sz:3.5px;--dur:21s;--del:-6s;--dx:12px;--c:rgba(242,214,148,0.22)"></i>
+    <i class="sf" style="--x:56%;--sz:4px;--dur:25s;--del:-14s;--dx:-16px;--c:rgba(226,238,255,0.27)"></i>
+    <i class="sf" style="--x:63%;--sz:2.5px;--dur:16s;--del:-3s;--dx:11px;--c:rgba(214,234,252,0.26)"></i>
+    <i class="sf sf-desk" style="--x:70%;--sz:4.5px;--dur:27s;--del:-20s;--dx:-15px;--c:rgba(226,238,255,0.25)"></i>
+    <i class="sf" style="--x:77%;--sz:3px;--dur:20s;--del:-8s;--dx:14px;--c:rgba(196,228,248,0.30)"></i>
+    <i class="sf sf-desk" style="--x:83%;--sz:3.5px;--dur:23s;--del:-16s;--dx:-12px;--c:rgba(242,214,148,0.22)"></i>
+    <i class="sf" style="--x:89%;--sz:4px;--dur:19s;--del:-12s;--dx:15px;--c:rgba(226,238,255,0.29)"></i>
+    <i class="sf" style="--x:95%;--sz:3px;--dur:22s;--del:-5s;--dx:-13px;--c:rgba(214,234,252,0.27)"></i>
+    <i class="sf sf-desk" style="--x:46%;--sz:2.5px;--dur:15s;--del:-10s;--dx:10px;--c:rgba(226,238,255,0.24)"></i>
+    <i class="sf" style="--x:73%;--sz:3.5px;--dur:21s;--del:-1s;--dx:-11px;--c:rgba(226,238,255,0.28)"></i>
+  </div>
 
   <div class="shell">
     <header class="topbar glass-live" id="topbar">
+      <div class="ny-garland" aria-hidden="true">
+        <span class="ny-dot" style="--nc:#a8d4f0;--nd:4.6s;--ndl:0s"></span>
+        <span class="ny-dot" style="--nc:#f2d694;--nd:5.4s;--ndl:-1.2s"></span>
+        <span class="ny-dot" style="--nc:#8fd1b4;--nd:4.9s;--ndl:-2.5s"></span>
+        <span class="ny-dot" style="--nc:#d8a0be;--nd:5.8s;--ndl:-0.8s"></span>
+        <span class="ny-dot" style="--nc:#f2d694;--nd:4.4s;--ndl:-3.1s"></span>
+        <span class="ny-dot" style="--nc:#a8d4f0;--nd:5.2s;--ndl:-1.9s"></span>
+        <span class="ny-dot" style="--nc:#8fd1b4;--nd:6.0s;--ndl:-2.8s"></span>
+        <span class="ny-dot" style="--nc:#d8a0be;--nd:4.7s;--ndl:-0.4s"></span>
+        <span class="ny-dot" style="--nc:#a8d4f0;--nd:5.5s;--ndl:-2.1s"></span>
+      </div>
       <div class="brand">
         <img class="brand-icon" src="icons/icon-192.png" alt="Murderthon Codex" width="28" height="28" decoding="async" />
         <span class="brand-title">Murderthon Codex</span>
+        <button class="brand-snow-btn" id="snowToggleBtn" type="button" title="Новогодний режим (снег и огоньки)" aria-label="Переключить новогодний режим">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="m17 7-5 5-5-5"/><path d="m7 17 5-5 5 5"/><path d="M2 12h20"/><path d="m7 7 5 5-5 5"/><path d="m17 17-5-5 5-5"/></svg>
+        </button>
         <span class="brand-ver" id="meta-date"></span>
         <span class="offline-pill">Офлайн</span>
       </div>
@@ -1790,6 +1952,15 @@
       </div>
     </header>
 
+    <div class="ny-bar" id="nyBar">
+      <div class="ny-bar-main">
+        <span>🎄 <strong>С наступающим 2027!</strong> Зимний ивент Dead of Winter до 17 янв · Промокод:</span>
+        <button class="ny-promo-btn" id="nyPromoBtn" type="button" title="Скопировать промокод (+150 Amber)">SEALEDINAMBER</button>
+        <span style="color:var(--pos);font-weight:600">+150 Amber</span>
+      </div>
+      <button class="hint-close" id="nyCloseBtn" type="button" aria-label="Скрыть новогоднюю полоску" title="Скрыть">✕</button>
+    </div>
+
     <div class="hint-bar" id="hintBar">
       <div>
         <span class="only-desk">💡 Нажми на талант, чтобы примерить билд · Наведи/нажми на любой статус для пояснения · <span class="hint-kbd">Q</span> <span class="hint-kbd">E</span> или <span class="hint-kbd">←</span> <span class="hint-kbd">→</span> листают персонажей · <span class="hint-kbd">/</span> поиск · <strong>10 studs ≈ 3 шага</strong></span>
@@ -1804,6 +1975,7 @@
       <div>Murderthon Codex · 8 Выживших (96 талантов) · 10 Масок (120 талантов) · 21 статус-эффект</div>
       <div class="footer-ver">
         <span id="footerVer"></span>
+        <button class="footer-check-btn" id="snowFooterBtn" type="button">❄ Новый год: Вкл</button>
         <button class="footer-check-btn" id="checkUpdateBtn" type="button">Проверить обновления</button>
       </div>
     </footer>
@@ -1904,7 +2076,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.3.0";
+    const APP_VERSION = "1.3.1";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -3844,8 +4016,63 @@
     document.querySelectorAll(".m-tab").forEach(b => b.addEventListener("click", revealMobileNav));
 
     // =========================================================================
-    // One-Time Dismissible Legend Strip
+    // One-Time Dismissible Legend Strip + Zero-Load New Year 2027 Controls
     // =========================================================================
+    const nyBar = document.getElementById("nyBar");
+    const snowToggleBtn = document.getElementById("snowToggleBtn");
+    const snowFooterBtn = document.getElementById("snowFooterBtn");
+    let snowEnabled = true;
+
+    try {
+      if (localStorage.getItem("mc_ny_mode") === "0") snowEnabled = false;
+      if (localStorage.getItem("mc_ny2027_v1") === "1") nyBar.classList.add("hidden");
+    } catch (_) {}
+
+    function syncSnowUi() {
+      document.body.classList.toggle("snow-off", !snowEnabled);
+      if (snowFooterBtn) snowFooterBtn.textContent = snowEnabled ? "❄ Новый год: Вкл" : "❄ Новый год: Выкл";
+      if (snowToggleBtn) snowToggleBtn.title = snowEnabled ? "Выключить новогодний снег и огоньки" : "Включить новогодний снег и огоньки";
+    }
+    syncSnowUi();
+
+    function toggleSnowMode() {
+      snowEnabled = !snowEnabled;
+      syncSnowUi();
+      try { localStorage.setItem("mc_ny_mode", snowEnabled ? "1" : "0"); } catch (_) {}
+      showMiniToast(snowEnabled ? "❄ Новогодний режим включён" : "Новогодний режим выключен");
+    }
+
+    if (snowToggleBtn) snowToggleBtn.addEventListener("click", toggleSnowMode);
+    if (snowFooterBtn) snowFooterBtn.addEventListener("click", toggleSnowMode);
+
+    // Pause pure-CSS snowfall automatically when window/tab is in background (0% idle GPU)
+    document.addEventListener("visibilitychange", () => {
+      document.body.classList.toggle("snow-paused", document.hidden);
+    });
+
+    const nyCloseBtn = document.getElementById("nyCloseBtn");
+    if (nyCloseBtn) {
+      nyCloseBtn.addEventListener("click", () => {
+        nyBar.classList.add("closing");
+        setTimeout(() => nyBar.classList.add("hidden"), 200);
+        try { localStorage.setItem("mc_ny2027_v1", "1"); } catch (_) {}
+      });
+    }
+
+    const nyPromoBtn = document.getElementById("nyPromoBtn");
+    if (nyPromoBtn) {
+      nyPromoBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText("SEALEDINAMBER");
+            showMiniToast("Промокод SEALEDINAMBER скопирован (+150 Amber)");
+            return;
+          }
+        } catch (_) {}
+        showMiniToast("Промокод: SEALEDINAMBER");
+      });
+    }
+
     const hintBar = document.getElementById("hintBar");
     try {
       if (localStorage.getItem("mc_hint_v1") === "1") hintBar.classList.add("hidden");
