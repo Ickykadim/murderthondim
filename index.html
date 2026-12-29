@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Murderthon Codex — Справочник</title>
+  <meta name="description" content="Справочник по Murderthon (Roblox): 8 Выживших, 10 Масок, 21 статус-эффект, лучшие билды и патч Dead of Winter." />
+  <meta name="theme-color" content="#151619" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Murderthon" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Murderthon Codex — Справочник" />
+  <meta property="og:description" content="Все 8 Выживших (96 талантов), 10 Масок (120 талантов), 21 статус-эффект, лучшие билды и патч 26.12." />
+  <meta property="og:image" content="icons/icon-512.png" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+
+  <style>
+    :root {
+      --bg: #151619;
+      --glass-live: rgba(32, 34, 40, 0.74);
+      --glass-optical: linear-gradient(160deg, rgba(43, 46, 54, 0.76) 0%, rgba(30, 32, 38, 0.84) 100%);
+      --glass-sub: rgba(255, 255, 255, 0.033);
+      --glass-hover: rgba(255, 255, 255, 0.062);
+
+      --border: rgba(255, 255, 255, 0.085);
+      --border-soft: rgba(255, 255, 255, 0.055);
+      --border-hi: rgba(255, 255, 255, 0.17);
+
+      --text: #e6e7eb;
+      --text-body: #c9ccd4;
+      --muted: #8e939e;
+
+      --good: #6ee7b7;
+      --warn: #fcd34d;
+      --danger: #fca5a5;
+
+      --radius: 18px;
+      --radius-sm: 12px;
+      --fs-body: 14.5px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.large-text { --fs-body: 16px; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, .t-row, .g-card, .hl-stat {
+      touch-action: manipulation;
+    }
+
+    html {
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: var(--fs-body);
+      line-height: 1.62;
+      color: var(--text);
+      background-color: var(--bg);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* GPU-cached ambient backdrop layers (zero repaint on scroll) */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(920px 620px at 12% -6%, rgba(255, 255, 255, 0.062), transparent 62%),
+        radial-gradient(800px 540px at 88% 8%, rgba(212, 212, 216, 0.048), transparent 60%),
+        radial-gradient(720px 520px at 50% 100%, rgba(255, 255, 255, 0.03), transparent 65%);
+    }
+    .bg-layer-masks {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateZ(0);
+      transition: opacity 0.5s var(--ease);
+      will-change: opacity;
+      background-image:
+        radial-gradient(940px 620px at 12% -6%, rgba(248, 113, 113, 0.075), transparent 62%),
+        radial-gradient(760px 520px at 86% 12%, rgba(192, 132, 252, 0.036), transparent 60%);
+    }
+    body.mode-masks .bg-layer-masks { opacity: 1; }
+
+    /* Live frosted glass for sticky layers where scrolling content passes behind */
+    .glass-live {
+      background: var(--glass-live);
+      backdrop-filter: blur(18px) saturate(122%);
+      -webkit-backdrop-filter: blur(18px) saturate(122%);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.085);
+      contain: layout style;
+    }
+
+    /* Optical frosted glass for scrolling cards (identical frosted depth, zero per-frame GPU blur cost) */
+    .glass-surface {
+      background: var(--glass-optical);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      contain: layout style paint;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: calc(18px + var(--safe-top)) 22px 72px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      position: sticky;
+      top: calc(10px + var(--safe-top));
+      z-index: 40;
+      transform: translateZ(0);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+    .brand-title { font-size: 15.5px; font-weight: 700; letter-spacing: 0.25px; color: #f3f4f6; white-space: nowrap; }
+    .brand-ver {
+      font-size: 11.2px;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .offline-pill {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde68a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(252, 211, 77, 0.11);
+      border: 1px solid rgba(252, 211, 77, 0.28);
+      white-space: nowrap;
+    }
+    body.is-offline .offline-pill { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Tabs with GPU-sliding glass pill */
+    .tabs {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(18, 19, 23, 0.56);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+    .tab-glider {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      transition: transform 0.34s var(--ease), width 0.34s var(--ease), opacity 0.2s ease;
+      will-change: transform, width;
+    }
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.14s var(--ease);
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn:active { transform: scale(0.96); }
+    .tab-btn.active { color: #fff; }
+
+    .top-tools { display: flex; align-items: center; gap: 7px; flex: 0 1 350px; justify-content: flex-end; }
+    .search-wrap { position: relative; flex: 1; min-width: 150px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 30px 8px 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(18, 19, 23, 0.58);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap input:focus { border-color: var(--border-hi); background: rgba(18, 19, 23, 0.86); }
+    .search-wrap .ic {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      display: flex;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-body);
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-wrap.has-value .search-clear { display: inline-flex; }
+
+    .tool-btn {
+      padding: 7px 10px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.14s var(--ease);
+    }
+    .tool-btn:hover { color: #fff; border-color: var(--border-hi); background: rgba(255, 255, 255, 0.085); }
+    .tool-btn:active { transform: scale(0.94); }
+    .tool-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: var(--border-hi); }
+    .tool-btn.install-btn {
+      display: none;
+      color: #6ee7b7;
+      background: rgba(110, 231, 183, 0.09);
+      border-color: rgba(110, 231, 183, 0.28);
+    }
+    .tool-btn.install-btn.visible { display: inline-flex; }
+    .tool-btn.install-btn:hover { background: rgba(110, 231, 183, 0.16); color: #a7f3d0; }
+    .mobile-search-toggle { display: none; }
+
+    /* Two-column Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .layout > * { min-width: 0; max-width: 100%; }
+
+    .sidebar {
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      position: sticky;
+      top: calc(84px + var(--safe-top));
+      transform: translateZ(0);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .side-inner { position: relative; min-width: 0; max-width: 100%; }
+    .side-glider {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.095);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 3px 0 0 var(--glider-color, #d4d4d8);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.32s var(--ease), height 0.25s var(--ease), opacity 0.2s ease;
+      will-change: transform;
+    }
+
+    .side-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+    .side-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .side-item {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-body);
+      font-size: 13.8px;
+      font-weight: 550;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.16s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s var(--ease);
+    }
+    .side-item:hover { background: rgba(255, 255, 255, 0.045); color: #fff; }
+    .side-item:active { transform: scale(0.98); }
+    .side-item.active { color: #fff; font-weight: 650; }
+    .side-item.active:hover { background: transparent; }
+
+    .side-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .side-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; opacity: 0.92; }
+    .side-sticker {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
+      transition: transform 0.26s var(--ease-spring);
+      will-change: transform;
+    }
+    .side-item:hover .side-sticker { transform: scale(1.14) rotate(-5deg); }
+    .side-item.active .side-sticker { transform: scale(1.12) rotate(-3deg); }
+    .side-sub { font-size: 11.8px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+    .side-divider { height: 1px; background: var(--border-soft); margin: 10px 8px; }
+
+    .speed-row { display: flex; gap: 4px; padding: 0 4px 10px; }
+    .speed-chip {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s var(--ease);
+    }
+    .speed-chip:active { transform: scale(0.95); }
+    .speed-chip.active { background: rgba(255, 255, 255, 0.11); color: #fff; border-color: var(--border-hi); }
+
+    /* Silky Apple-curve entrance animation (GPU transform + opacity only) */
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.994); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .animate-in {
+      animation: panelEnter 0.32s var(--ease) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translate3d(0, 5px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .view-fade { animation: viewFade 0.24s var(--ease) both; }
+
+    /* Main Character Card */
+    .char-card {
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .multi-mode .char-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 1050px;
+    }
+    .char-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--char-accent, #a1a1aa), transparent 65%);
+      opacity: 0.75;
+    }
+
+    .char-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .char-id-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+    .char-sticker-box {
+      position: relative;
+      width: 94px;
+      height: 94px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .char-sticker-glow {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: var(--char-accent, #a1a1aa);
+      opacity: 0.16;
+      filter: blur(16px);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.3s var(--ease);
+    }
+    .char-sticker-img {
+      position: relative;
+      z-index: 1;
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      transform: rotate(-4deg);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
+      transition: transform 0.34s var(--ease-spring), filter 0.28s ease;
+      will-change: transform;
+    }
+    .char-sticker-box:hover .char-sticker-img {
+      transform: rotate(3deg) scale(1.1) translateY(-3px);
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.56));
+    }
+    .char-sticker-box:hover .char-sticker-glow {
+      opacity: 0.28;
+      transform: scale(1.12);
+    }
+    @keyframes stickerWiggle {
+      0%   { transform: rotate(-4deg) scale(1); }
+      30%  { transform: rotate(9deg) scale(1.15) translateY(-4px); }
+      65%  { transform: rotate(-7deg) scale(1.06); }
+      100% { transform: rotate(-4deg) scale(1); }
+    }
+    .char-sticker-img.pop { animation: stickerWiggle 0.44s var(--ease-spring); }
+
+    .char-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .char-title .ru { color: var(--muted); font-weight: 400; font-size: 18px; }
+    .char-role { margin-top: 6px; color: var(--text-body); }
+    .char-meta-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .meta-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+    }
+    .meta-tag.fast { color: #fca5a5; background: rgba(248, 113, 113, 0.09); border-color: rgba(248, 113, 113, 0.22); }
+    .meta-tag.patch { color: var(--muted); font-weight: 500; }
+
+    .view-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(18, 19, 23, 0.52);
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+    .vt-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s var(--ease);
+    }
+    .vt-btn:active { transform: scale(0.95); }
+    .vt-btn.active { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+    /* Gadget / Ability Box */
+    .kit-box {
+      background: var(--glass-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    .kit-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .kit-name { font-size: 15.5px; font-weight: 700; color: #f3f4f6; }
+    .kit-name span { color: var(--muted); font-weight: 400; }
+    .kit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kit-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+    }
+    .kit-bullets { margin: 0; padding-left: 19px; color: var(--text-body); }
+    .kit-bullets li { margin-bottom: 5px; }
+    .kit-bullets li:last-child { margin-bottom: 0; }
+
+    .kit-mask-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+    @media (max-width: 720px) { .kit-mask-grid { grid-template-columns: 1fr; gap: 14px; } }
+    .k-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .k-text { margin: 0; color: var(--text-body); }
+
+    /* 4 Airy Slot Blocks */
+    .slot-groups { display: flex; flex-direction: column; gap: 14px; }
+    .slot-block {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(20, 22, 26, 0.44);
+      overflow: hidden;
+    }
+    .slot-block.sig-block { border-color: rgba(233, 213, 255, 0.16); }
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.028);
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+    .slot-block.sig-block .slot-head { color: #d8b4fe; }
+
+    .t-row {
+      display: grid;
+      grid-template-columns: 28px 46px 225px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.2s var(--ease);
+    }
+    .t-row::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--char-accent, #e4e4e7);
+      opacity: 0;
+      transform: scaleY(0.35);
+      transition: opacity 0.24s var(--ease), transform 0.26s var(--ease);
+    }
+    .t-row:last-child { border-bottom: none; }
+    .t-row:hover { background-color: var(--glass-hover); }
+    .t-row.selected { background-color: rgba(255, 255, 255, 0.068); }
+    .t-row.selected::before { opacity: 1; transform: scaleY(1); }
+
+    .radio-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: transparent;
+      transform: translateY(2px) scale(0.95);
+      transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.16s ease, transform 0.28s var(--ease-spring);
+    }
+    .t-row.selected .radio-mark {
+      background: var(--char-accent, #e4e4e7);
+      border-color: var(--char-accent, #e4e4e7);
+      color: #151619;
+      font-weight: 900;
+      transform: translateY(2px) scale(1.06);
+    }
+    .t-lv { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .t-name-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .t-name { font-weight: 650; color: #f3f4f6; line-height: 1.35; }
+    .t-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .t-cat { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .t-exh {
+      font-size: 10.5px;
+      color: #fde68a;
+      background: rgba(252, 211, 77, 0.1);
+      padding: 0 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .t-desc { color: var(--text-body); }
+
+    .hl-num { color: #f3f4f6; font-weight: 600; }
+    .hl-stat {
+      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.075);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .hl-stat:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .hl-stat:active { transform: scale(0.96); }
+
+    /* 4x3 Grid View */
+    .grid-4x3 { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; }
+    @media (max-width: 980px) { .grid-4x3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid-4x3 { grid-template-columns: 1fr; } }
+    .g-col {
+      background: rgba(20, 22, 26, 0.44);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .g-col.sig-col { border-color: rgba(233, 213, 255, 0.18); }
+    .g-head {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .g-card {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.025);
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.16s var(--ease);
+    }
+    .g-card:hover { background: rgba(255, 255, 255, 0.058); transform: translateY(-1px); }
+    .g-card:active { transform: scale(0.985); }
+    .g-card.selected {
+      background: rgba(255, 255, 255, 0.088);
+      border-color: var(--char-accent, rgba(255, 255, 255, 0.34));
+    }
+    .g-card p { margin: 6px 0 0; font-size: 13px; color: var(--text-body); line-height: 1.5; }
+
+    /* Advice & Build Section */
+    .advice-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 22px; }
+    @media (max-width: 780px) { .advice-wrap { grid-template-columns: 1fr; } }
+    .advice-card {
+      background: var(--glass-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+    .advice-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .advice-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; color: #f3f4f6; }
+
+    .preset-switch { display: flex; gap: 5px; }
+    .p-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s var(--ease);
+    }
+    .p-btn:hover { color: #fff; }
+    .p-btn:active { transform: scale(0.95); }
+    .p-btn.active { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: var(--border-hi); }
+
+    .picked-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .picked-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f3f4f6;
+    }
+    .picked-chip em { font-style: normal; color: var(--muted); margin-right: 5px; font-weight: 500; }
+
+    .advice-body { margin: 0; color: var(--text-body); }
+    .alt-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .alt-box strong { color: var(--text-body); }
+
+    .tactic-stack { display: flex; flex-direction: column; gap: 12px; }
+    .t-sec-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 3px;
+      color: var(--muted);
+    }
+    .t-sec-title.ok { color: var(--good); }
+    .t-sec-title.no { color: var(--danger); }
+    .t-sec-body { color: var(--text-body); font-size: 13.8px; }
+
+    .warn-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(252, 211, 77, 0.08);
+      border: 1px solid rgba(252, 211, 77, 0.25);
+      color: #fde68a;
+      font-size: 13.5px;
+    }
+
+    /* Statuses & Patch */
+    .single-col { max-width: 960px; margin: 0 auto; }
+    .se-sec {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .se-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-bottom: 8px; }
+    .se-card {
+      background: var(--glass-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .se-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: #f3f4f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .se-card h4 span { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .se-card p { margin: 0; font-size: 13.5px; color: var(--text-body); }
+
+    .patch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .simple-table { width: 100%; border-collapse: collapse; }
+    .simple-table th, .simple-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    .simple-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .simple-table tr:last-child td { border-bottom: none; }
+
+    /* Desktop hover tooltip */
+    #statusTip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      max-width: 320px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(26, 28, 34, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.16s var(--ease);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-body);
+    }
+    #statusTip.show { opacity: 1; }
+    #statusTip .st-head {
+      font-weight: 700;
+      color: #f3f4f6;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #statusTip .st-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Mobile Bottom Tab Bar (hidden on desktop) */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 7px 10px calc(7px + var(--safe-bottom));
+      background: rgba(22, 24, 29, 0.86);
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.42);
+      transform: translateZ(0);
+    }
+    .mobile-nav-grid {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .m-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 6px 4px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.14s var(--ease);
+    }
+    .m-tab svg { width: 19px; height: 19px; stroke-width: 1.9; }
+    .m-tab:active { transform: scale(0.93); }
+    .m-tab.active {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    /* Bottom Sheet / Modals (Tap Status Effect + Install Guide) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 9, 12, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 14px calc(16px + var(--safe-bottom));
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet-panel {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      background: rgba(30, 32, 39, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      transform: translate3d(0, 26px, 0) scale(0.98);
+      transition: transform 0.28s var(--ease);
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translate3d(0, 0, 0) scale(1); }
+    @media (min-width: 720px) {
+      .sheet-backdrop { align-items: center; }
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 14px;
+    }
+    @media (min-width: 720px) { .sheet-handle { display: none; } }
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .sheet-title { margin: 0; font-size: 18px; font-weight: 700; color: #f3f4f6; }
+    .sheet-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .sheet-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sheet-desc { margin: 0; color: var(--text-body); font-size: 14.5px; line-height: 1.6; }
+    .sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .sheet-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet-btn.ghost { background: transparent; border-color: var(--border); color: var(--text-body); }
+    .install-steps { margin: 10px 0 0; padding-left: 20px; color: var(--text-body); font-size: 14px; }
+    .install-steps li { margin-bottom: 7px; }
+
+    /* PWA Live Update Toast */
+    .update-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 95;
+      max-width: 390px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: rgba(31, 34, 41, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(110, 231, 183, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.25s var(--ease), transform 0.28s var(--ease);
+    }
+    .update-toast.show { opacity: 1; pointer-events: auto; transform: translate3d(0, 0, 0); }
+    .update-toast-text { font-size: 13.2px; color: #f3f4f6; line-height: 1.38; flex: 1; }
+    .update-toast-text small { display: block; color: var(--muted); font-size: 11.8px; margin-top: 2px; }
+    .update-apply-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: none;
+      background: #6ee7b7;
+      color: #111317;
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .update-close-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Subtle Feedback Toast */
+    .mini-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 100;
+      transform: translate3d(-50%, 16px, 0);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(28, 30, 36, 0.94);
+      border: 1px solid var(--border-hi);
+      color: #f3f4f6;
+      font-size: 12.8px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.24s var(--ease);
+      white-space: nowrap;
+    }
+    .mini-toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 28px; padding: 0 8px; }
+    .footer-ver { margin-top: 6px; font-size: 11.5px; opacity: 0.78; }
+
+    /* =====================================================================
+       MOBILE & TABLET RESPONSIVE LAYOUT (<= 920px & <= 640px)
+       ===================================================================== */
+    @media (max-width: 920px) {
+      .shell {
+        padding: calc(10px + var(--safe-top)) 12px calc(88px + var(--safe-bottom));
+      }
+
+      .topbar {
+        top: calc(6px + var(--safe-top));
+        padding: 9px 12px;
+        gap: 8px;
+        margin-bottom: 12px;
+        border-radius: 15px;
+      }
+      .tabs { display: none; }
+      .brand-ver { display: none; }
+      .mobile-search-toggle { display: inline-flex; }
+
+      .top-tools {
+        flex: 0 0 auto;
+        gap: 6px;
+      }
+      .top-tools .search-wrap {
+        display: none;
+      }
+      .topbar.search-open .top-tools {
+        flex-basis: 100%;
+        order: 3;
+      }
+      .topbar.search-open .top-tools .search-wrap {
+        display: block;
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+      .topbar.search-open .tool-btn:not(.mobile-search-toggle) {
+        display: none;
+      }
+
+      .mobile-nav { display: block; }
+      .update-toast {
+        left: 12px;
+        right: 12px;
+        bottom: calc(74px + var(--safe-bottom));
+        max-width: none;
+      }
+      .mini-toast {
+        bottom: calc(76px + var(--safe-bottom));
+      }
+
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .sidebar {
+        position: static;
+        padding: 10px 10px 9px;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .side-glider, .side-label, .side-divider { display: none; }
+
+      .speed-row { padding: 0 0 8px; gap: 6px; }
+      .speed-chip { padding: 6px 8px; font-size: 12px; }
+
+      .side-scroll-row {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        gap: 7px;
+        padding: 2px 1px 3px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .side-scroll-row::-webkit-scrollbar { display: none; }
+      .side-list { display: contents; }
+
+      .side-item {
+        flex: 0 0 auto;
+        width: auto;
+        scroll-snap-align: center;
+        padding: 7px 11px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.038);
+        border: 1px solid var(--border-soft);
+        font-size: 13.2px;
+        gap: 6px;
+      }
+      .side-item.active {
+        background: rgba(255, 255, 255, 0.11);
+        border-color: var(--item-color, rgba(255, 255, 255, 0.25));
+        box-shadow: inset 0 -2px 0 var(--item-color, #d4d4d8);
+      }
+      .side-item.active:hover { background: rgba(255, 255, 255, 0.11); }
+      .side-sub.hide-mobile { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .char-card { padding: 16px 14px; border-radius: 16px; margin-bottom: 14px; }
+      .char-header { gap: 12px; margin-bottom: 14px; }
+      .char-id-wrap { gap: 12px; flex: 1 1 100%; }
+      .char-sticker-box, .char-sticker-img { width: 70px; height: 70px; }
+      .char-title { font-size: 20.5px; gap: 7px; }
+      .char-title .ru { font-size: 15px; }
+      .char-role { font-size: 13.5px; margin-top: 4px; }
+      .view-toggle { width: 100%; }
+      .vt-btn { flex: 1; padding: 7px 10px; text-align: center; }
+
+      .kit-box { padding: 13px 14px; margin-bottom: 16px; }
+      .kit-bullets { padding-left: 17px; font-size: 13.8px; }
+      .slot-head { padding: 8px 13px; }
+
+      /* Clean stacked mobile talent card rows */
+      .t-row {
+        grid-template-columns: 22px minmax(0, 1fr) auto;
+        gap: 4px 10px;
+        padding: 12px 13px;
+        align-items: start;
+      }
+      .t-row .radio-mark { grid-column: 1; grid-row: 1; margin-top: 2px; transform: none; }
+      .t-row.selected .radio-mark { transform: scale(1.06); }
+      .t-row .t-name-col { grid-column: 2; grid-row: 1; }
+      .t-row .t-lv {
+        grid-column: 3;
+        grid-row: 1;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.055);
+        font-size: 11.2px;
+      }
+      .t-row .t-desc {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding-left: 0;
+        margin-top: 5px;
+        font-size: 13.8px;
+        line-height: 1.56;
+      }
+
+      .advice-card { padding: 14px 15px; }
+      .advice-head h3 { font-size: 15px; }
+      .se-grid { grid-template-columns: 1fr; }
+      .patch-grid { grid-template-columns: 1fr; }
+
+      /* Responsive stacked patch balance table */
+      .simple-table thead { display: none; }
+      .simple-table, .simple-table tbody, .simple-table tr, .simple-table td { display: block; width: 100%; }
+      .simple-table tr { padding: 12px 14px; border-bottom: 1px solid var(--border-soft); }
+      .simple-table tr:last-child { border-bottom: none; }
+      .simple-table td { padding: 2px 0; border: none; }
+      .simple-table td:first-child { margin-bottom: 4px; }
+
+      .tool-btn .btn-label-hide-xs { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-layer-masks"></div>
+
+  <div class="shell">
+    <header class="topbar glass-live" id="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon-192.png" alt="Murderthon Codex" width="28" height="28" decoding="async" />
+        <span class="brand-title">Murderthon Codex</span>
+        <span class="brand-ver" id="meta-date"></span>
+        <span class="offline-pill">Офлайн</span>
+      </div>
+
+      <nav class="tabs" id="mainTabs" aria-label="Разделы">
+        <div class="tab-glider" id="tabGlider"></div>
+        <button class="tab-btn active" data-tab="survivors">Выжившие · 8</button>
+        <button class="tab-btn" data-tab="masks">Маски · 10</button>
+        <button class="tab-btn" data-tab="statuses">Статусы · 21</button>
+        <button class="tab-btn" data-tab="patch">Патч 26.12</button>
+      </nav>
+
+      <div class="top-tools">
+        <div class="search-wrap" id="searchWrap">
+          <span class="ic" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="Поиск таланта, класса..." />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск">✕</button>
+        </div>
+        <button class="tool-btn mobile-search-toggle" id="mobileSearchBtn" type="button" title="Поиск" aria-label="Открыть поиск">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="tool-btn" id="sizeBtn" type="button" title="Крупнее шрифт для чтения">A+</button>
+        <button class="tool-btn" id="shareBtn" type="button" title="Поделиться ссылкой" aria-label="Поделиться">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+        </button>
+        <button class="tool-btn install-btn" id="installBtn" type="button" title="Установить как приложение">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span class="btn-label-hide-xs">Установить</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer>
+      <div>Murderthon Codex · 8 Выживших (96 талантов) · 10 Масок (120 талантов) · 21 статус-эффект</div>
+      <div class="footer-ver" id="footerVer"></div>
+    </footer>
+  </div>
+
+  <!-- Native Mobile Bottom Tab Bar -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Навигация">
+    <div class="mobile-nav-grid">
+      <button class="m-tab active" data-tab="survivors" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        <span>Выжившие</span>
+      </button>
+      <button class="m-tab" data-tab="masks" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9 15c1.5 1 4.5 1 6 0"/></svg>
+        <span>Маски</span>
+      </button>
+      <button class="m-tab" data-tab="statuses" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+        <span>Статусы</span>
+      </button>
+      <button class="m-tab" data-tab="patch" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 7-5 5-5-5"/><path d="m7 17 5-5 5 5"/><path d="M2 12h20"/></svg>
+        <span>Патч 26.12</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Desktop Floating Status Tooltip -->
+  <div id="statusTip"></div>
+
+  <!-- Touch & Click Bottom Sheet for Status Effects -->
+  <div class="sheet-backdrop" id="statusSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <div>
+          <h3 class="sheet-title" id="sheetTitle"></h3>
+          <div class="sheet-sub" id="sheetSub"></div>
+        </div>
+        <span class="sheet-badge" id="sheetKind"></span>
+      </div>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <div class="sheet-actions">
+        <button class="sheet-btn ghost" id="sheetAllStatusesBtn" type="button">Все статусы</button>
+        <button class="sheet-btn" id="sheetCloseBtn" type="button">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal (iOS Safari / Manual Fallback) -->
+  <div class="sheet-backdrop" id="installModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <div>
+          <h3 class="sheet-title">Установить Murderthon Codex</h3>
+          <div class="sheet-sub" id="installModalSub">Работает как отдельное приложение и само обновляется</div>
+        </div>
+      </div>
+      <ol class="install-steps" id="installModalSteps"></ol>
+      <div class="sheet-actions">
+        <button class="sheet-btn" id="installModalClose" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Update Toast -->
+  <div class="update-toast" id="updateToast" role="status" aria-live="polite">
+    <div class="update-toast-text">
+      <strong>Доступно обновление Codex</strong>
+      <small id="updateToastSub">Загружены свежие данные и правки</small>
+    </div>
+    <button class="update-apply-btn" id="updateApplyBtn" type="button">Обновить</button>
+    <button class="update-close-btn" id="updateCloseBtn" type="button" aria-label="Скрыть">✕</button>
+  </div>
+
+  <div class="mini-toast" id="miniToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    const APP_VERSION = "1.0.0";
+    const D = window.MURDERTHON_DATA;
+
+    document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
+    document.getElementById("footerVer").textContent = `Версия приложения v${APP_VERSION} · Патч от ${D.meta.updatedAt} · Тапни или наведи на любой статус для пояснения`;
+
+    const allCharsMap = new Map();
+    const survivorIdSet = new Set(D.survivors.map(s => s.id));
+    const maskIdSet = new Set(D.masks.map(m => m.id));
+    [...D.survivors, ...D.masks].forEach(c => allCharsMap.set(c.id, c));
+
+    const state = {
+      tab: "survivors",
+      selectedSurvivor: "mechanic",
+      selectedMask: "ripe",
+      showAllSurvivors: false,
+      showAllMasks: false,
+      maskSpeedFilter: "all",
+      viewMode: "table",
+      search: "",
+      largeText: false,
+      builds: {}
+    };
+
+    try {
+      state.largeText = localStorage.getItem("mc_large_text") === "1";
+    } catch (_) {}
+
+    allCharsMap.forEach(c => { state.builds[c.id] = [...c.bestBuild.ids]; });
+
+    // Restore deep-link from URL hash (#survivors/mechanic, #masks/slasher, #statuses, #patch)
+    function applyHashFromUrl() {
+      const raw = (location.hash || "").replace(/^#\/?/, "").trim().toLowerCase();
+      if (!raw) return;
+      const parts = raw.split("/");
+      const tab = parts[0];
+      const id = parts[1];
+      if (["survivors", "masks", "statuses", "patch"].includes(tab)) {
+        state.tab = tab;
+        if (tab === "survivors" && id && survivorIdSet.has(id)) {
+          state.selectedSurvivor = id;
+          state.showAllSurvivors = false;
+        }
+        if (tab === "masks" && id && maskIdSet.has(id)) {
+          state.selectedMask = id;
+          state.showAllMasks = false;
+        }
+      }
+    }
+
+    function syncUrlHash() {
+      try {
+        let next = "#" + state.tab;
+        if (state.tab === "survivors" && !state.showAllSurvivors) next += "/" + state.selectedSurvivor;
+        else if (state.tab === "masks" && !state.showAllMasks) next += "/" + state.selectedMask;
+        if (location.hash !== next) history.replaceState(null, "", next);
+      } catch (_) {}
+    }
+
+    applyHashFromUrl();
+
+    const statusLookup = {};
+    [
+      ...D.statusEffects.buffs.map(x => ({ ...x, kind: "Бафф", color: "#6ee7b7" })),
+      ...D.statusEffects.debuffs.map(x => ({ ...x, kind: "Дебафф", color: "#fca5a5" })),
+      ...D.statusEffects.unique.map(x => ({ ...x, kind: "Уникальный", color: "#d8b4fe" }))
+    ].forEach(s => { statusLookup[s.name.toLowerCase()] = s; });
+
+    const hlCache = new Map();
+    function hl(text) {
+      if (hlCache.has(text)) return hlCache.get(text);
+      const out = text
+        .replace(/([+\-]?\d[\d,]*(?:\.\d+)?(?:%|с| studs\/s| studs|×|°)?)/g, '<span class="hl-num">$1</span>')
+        .replace(/\b(Vulnerable|Exhaustion|Broken|Hindered|Undetectable|Blindness|Endurance|Haste|Bloodlust|Oblivious|Paranoid|Mangled|Hemorrhage|Incapacitated|Claustrophobic|Wire-Frame|Overtime|Lingered|Cuffed|Madness|Dread)\b/g,
+          m => `<span class="hl-stat" data-status="${m.toLowerCase()}" role="button" tabindex="0">${m}</span>`);
+      hlCache.set(text, out);
+      return out;
+    }
+
+    function getWarnings(item, buildIds) {
+      const picked = item.talents.filter(t => buildIds.includes(t.id));
+      const warns = [];
+      const exh = picked.filter(t => (t.flags || []).includes("exhaustion"));
+      if (exh.length > 1) {
+        warns.push(`Конфликт Exhaustion: выбрано сразу ${exh.length} таланта с Усталостью (${exh.map(x => x.name).join(", ")}) — они будут блокировать друг друга.`);
+      }
+      const healthy = picked.filter(t => (t.flags || []).includes("healthy"));
+      const selfHurt = picked.some(t => (t.flags || []).includes("self_hurt"));
+      if (healthy.length && selfHurt) {
+        warns.push(`Конфликт здоровья: I Felt That отнимает здоровье и выключает таланты «пока здоров» (${healthy.map(x => x.name).join(", ")}) до лечения.`);
+      }
+      return warns;
+    }
+
+    function buildSummaryHtml(item) {
+      const buildIds = state.builds[item.id];
+      const isBest = JSON.stringify([...buildIds].sort()) === JSON.stringify([...item.bestBuild.ids].sort());
+      const isAlt = JSON.stringify([...buildIds].sort()) === JSON.stringify([...item.bestBuild.altIds].sort());
+      const activeNames = [1, 2, 3, 4].map(c => {
+        const f = item.talents.find(t => t.col === c && buildIds.includes(t.id));
+        return f ? f.name : "—";
+      });
+      return `
+        <div class="advice-head">
+          <h3>${isAlt ? "Альтернатива: " + item.bestBuild.altTitle : "Лучший билд: " + item.bestBuild.title}</h3>
+          <div class="preset-switch">
+            <button class="p-btn ${isBest ? "active" : ""}" onclick="applyPreset('${item.id}','best')">Лучший</button>
+            <button class="p-btn ${isAlt ? "active" : ""}" onclick="applyPreset('${item.id}','alt')">Альт.</button>
+          </div>
+        </div>
+        <div class="picked-list">
+          ${activeNames.map((n, i) => `<span class="picked-chip"><em>${i === 3 ? "Sig" : "C" + (i + 1)}</em>${n}</span>`).join("")}
+        </div>
+        <p class="advice-body">${hl(isAlt ? item.bestBuild.altReason : item.bestBuild.reason)}</p>
+        ${!isAlt ? `<div class="alt-box"><strong>Альтернатива (${item.bestBuild.altTitle}):</strong> ${hl(item.bestBuild.altReason)}</div>` : ""}
+      `;
+    }
+
+    function patchCardSelection(charId) {
+      const item = allCharsMap.get(charId);
+      const card = document.querySelector(`.char-card[data-char="${charId}"]`);
+      if (!card) { render(false); return; }
+      const buildSet = new Set(state.builds[charId]);
+
+      card.querySelectorAll("[data-tid]").forEach(el => {
+        el.classList.toggle("selected", buildSet.has(el.dataset.tid));
+      });
+
+      const warnEl = card.querySelector(".js-warn-slot");
+      const warns = getWarnings(item, state.builds[charId]);
+      warnEl.innerHTML = warns.length ? `<div class="warn-banner view-fade">⚠️ ${warns.join("<br/>⚠️ ")}</div>` : "";
+
+      const buildEl = card.querySelector(".js-build-slot");
+      buildEl.innerHTML = buildSummaryHtml(item);
+    }
+
+    function toggleTalent(charId, talentId) {
+      const item = allCharsMap.get(charId);
+      const t = item.talents.find(x => x.id === talentId);
+      const next = state.builds[charId].filter(id => {
+        const cur = item.talents.find(x => x.id === id);
+        return cur && cur.col !== t.col;
+      });
+      next.push(talentId);
+      state.builds[charId] = next;
+      patchCardSelection(charId);
+    }
+
+    function applyPreset(charId, mode) {
+      const item = allCharsMap.get(charId);
+      state.builds[charId] = mode === "alt" ? [...item.bestBuild.altIds] : [...item.bestBuild.ids];
+      patchCardSelection(charId);
+    }
+
+    function switchViewMode(mode) {
+      if (state.viewMode === mode) return;
+      state.viewMode = mode;
+      const q = state.search.trim().toLowerCase();
+      document.querySelectorAll(".char-card[data-char]").forEach(card => {
+        const item = allCharsMap.get(card.dataset.char);
+        const slot = card.querySelector(".js-talents-slot");
+        if (slot && item) {
+          slot.innerHTML = `<div class="view-fade">${renderTalents(item, q)}</div>`;
+        }
+        card.querySelectorAll(".vt-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.vm === mode);
+        });
+      });
+    }
+
+    function renderTalents(item, query) {
+      const buildIds = state.builds[item.id];
+      const q = (query || "").toLowerCase();
+      const colNames = ["Core 1", "Core 2", "Core 3", "Signature"];
+
+      if (state.viewMode === "grid") {
+        return `<div class="grid-4x3">` + [1, 2, 3, 4].map(c => {
+          const list = item.talents.filter(t => t.col === c);
+          return `
+            <div class="g-col ${c === 4 ? "sig-col" : ""}">
+              <div class="g-head">${colNames[c - 1]}</div>
+              ${list.map(t => {
+                const sel = buildIds.includes(t.id);
+                const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">Exh</span>` : "";
+                return `
+                  <div class="g-card ${sel ? "selected" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
+                    <div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">
+                      <span class="t-name" style="font-size:13.5px">${t.name}</span>
+                      <span class="t-lv">Lv ${t.lv}</span>
+                    </div>
+                    <div class="t-badges" style="margin-top:3px"><span class="t-cat">${t.tag}</span>${exh}</div>
+                    <p>${hl(t.desc)}</p>
+                  </div>`;
+              }).join("")}
+            </div>`;
+        }).join("") + `</div>`;
+      }
+
+      return `<div class="slot-groups">` + [1, 2, 3, 4].map(c => {
+        let group = item.talents.filter(t => t.col === c);
+        if (q && !(item.name + " " + item.ru).toLowerCase().includes(q)) {
+          group = group.filter(t => (t.name + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
+        }
+        if (!group.length) return "";
+        return `
+          <div class="slot-block ${c === 4 ? "sig-block" : ""}">
+            <div class="slot-head">
+              <span>${colNames[c - 1]}</span>
+              <span style="font-weight:500;text-transform:none;letter-spacing:0">выбирается 1 из 3</span>
+            </div>
+            ${group.map(t => {
+              const sel = buildIds.includes(t.id);
+              const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">Exhaustion</span>` : "";
+              return `
+                <div class="t-row ${sel ? "selected" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
+                  <span class="radio-mark">✓</span>
+                  <span class="t-lv">Lv ${t.lv}</span>
+                  <div class="t-name-col">
+                    <span class="t-name">${t.name}</span>
+                    <div class="t-badges"><span class="t-cat">${t.tag}</span>${exh}</div>
+                  </div>
+                  <div class="t-desc">${hl(t.desc)}</div>
+                </div>`;
+            }).join("")}
+          </div>`;
+      }).join("") + `</div>`;
+    }
+
+    function renderCharacterCard(item, isMask, query, animate) {
+      const warns = getWarnings(item, state.builds[item.id]);
+
+      const metaTags = isMask
+        ? `<span class="meta-tag ${item.speed === "115%" ? "fast" : ""}">Скорость ${item.speed}</span>
+           <span class="meta-tag">${item.cost}</span>
+           <span class="meta-tag">${item.diff}</span>
+           <span class="meta-tag patch">${item.patchTag}</span>`
+        : `<span class="meta-tag">${item.unlock}</span>
+           <span class="meta-tag patch">${item.patchTag}</span>`;
+
+      const kitHtml = isMask
+        ? `<div class="kit-box">
+             <div class="kit-mask-grid">
+               <div>
+                 <div class="k-label">Способности</div>
+                 <p class="k-text">${hl(item.kit.ability)}</p>
+               </div>
+               <div>
+                 <div class="k-label">Пассивный перк</div>
+                 <p class="k-text">${hl(item.kit.perk)}</p>
+               </div>
+             </div>
+           </div>`
+        : `<div class="kit-box">
+             <div class="kit-top">
+               <div class="kit-name">${item.gadget.name} <span>· ${item.gadget.ru}</span></div>
+               <div class="kit-chips">${item.gadget.stats.map(st => `<span class="kit-chip">${st}</span>`).join("")}</div>
+             </div>
+             <ul class="kit-bullets">${item.gadget.bullets.map(b => `<li>${hl(b)}</li>`).join("")}</ul>
+           </div>`;
+
+      return `
+        <article class="char-card glass-surface ${animate ? "animate-in" : ""}" data-char="${item.id}" style="--char-accent:${item.accent}">
+          <div class="char-header">
+            <div class="char-id-wrap">
+              <div class="char-sticker-box" title="Кликни на наклейку :)" onclick="popSticker(this)">
+                <div class="char-sticker-glow"></div>
+                <img class="char-sticker-img" src="stickers/${item.id}.png?v=2" alt="${item.name}" width="92" height="92" decoding="async" />
+              </div>
+              <div style="min-width:0">
+                <h2 class="char-title">
+                  <span>${item.favorite ? "★ " : ""}${item.name}</span>
+                  <span class="ru">${item.ru}</span>
+                </h2>
+                <div class="char-role">${item.role}</div>
+                <div class="char-meta-row">${metaTags}</div>
+              </div>
+            </div>
+            <div class="view-toggle">
+              <button class="vt-btn ${state.viewMode === "table" ? "active" : ""}" data-vm="table" onclick="switchViewMode('table')">Таблица</button>
+              <button class="vt-btn ${state.viewMode === "grid" ? "active" : ""}" data-vm="grid" onclick="switchViewMode('grid')">Сетка 4×3</button>
+            </div>
+          </div>
+
+          ${kitHtml}
+
+          <div class="js-talents-slot">${renderTalents(item, query)}</div>
+
+          <div class="js-warn-slot">${warns.length ? `<div class="warn-banner">⚠️ ${warns.join("<br/>⚠️ ")}</div>` : ""}</div>
+
+          <div class="advice-wrap">
+            <div class="advice-card js-build-slot">${buildSummaryHtml(item)}</div>
+
+            <div class="advice-card">
+              <div class="advice-head"><h3>Тактика и разбор</h3></div>
+              <div class="tactic-stack">
+                <div>
+                  <div class="t-sec-title ok">Как играть</div>
+                  <div class="t-sec-body">${hl(item.analysis.playstyle)}</div>
+                </div>
+                <div>
+                  <div class="t-sec-title">Матчапы и контрпики</div>
+                  <div class="t-sec-body">${hl(item.analysis.matchups)}</div>
+                </div>
+                <div>
+                  <div class="t-sec-title no">Главная ошибка</div>
+                  <div class="t-sec-body">${hl(item.analysis.mistake)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function matchesSearch(item, q) {
+      if (!q) return true;
+      const base = (item.name + " " + item.ru + " " + item.role + " " + item.patchTag).toLowerCase();
+      if (base.includes(q)) return true;
+      if (item.gadget && (item.gadget.name + " " + item.gadget.bullets.join(" ")).toLowerCase().includes(q)) return true;
+      if (item.kit && (item.kit.ability + " " + item.kit.perk).toLowerCase().includes(q)) return true;
+      return item.talents.some(t => (t.name + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
+    }
+
+    function centerActiveMobilePill(instant) {
+      if (window.innerWidth > 920) return;
+      const scroller = document.querySelector(".side-scroll-row");
+      const active = scroller && scroller.querySelector(".side-item.active");
+      if (scroller && active) {
+        const targetLeft = Math.max(0, active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2);
+        scroller.scrollTo({ left: targetLeft, behavior: instant ? "auto" : "smooth" });
+      }
+    }
+
+    function updateSideGlider(instant) {
+      const glider = document.getElementById("sideGlider");
+      const active = document.querySelector(".sidebar .side-item.active");
+      if (!glider) return;
+      if (!active || window.innerWidth <= 920) {
+        glider.style.opacity = "0";
+        return;
+      }
+      if (instant) glider.style.transition = "none";
+      glider.style.setProperty("--glider-color", active.style.getPropertyValue("--item-color") || "#d4d4d8");
+      glider.style.height = active.offsetHeight + "px";
+      glider.style.transform = `translate3d(0, ${active.offsetTop}px, 0)`;
+      glider.style.opacity = "1";
+      if (instant) {
+        glider.getBoundingClientRect();
+        glider.style.transition = "";
+      }
+    }
+
+    function selectChar(isMasks, id) {
+      const prevShowAll = isMasks ? state.showAllMasks : state.showAllSurvivors;
+      if (isMasks) { state.showAllMasks = false; state.selectedMask = id; }
+      else { state.showAllSurvivors = false; state.selectedSurvivor = id; }
+
+      if (state.search) {
+        state.search = "";
+        searchInput.value = "";
+        searchWrap.classList.remove("has-value");
+      }
+
+      syncUrlHash();
+
+      const contentEl = document.getElementById("rosterContent");
+      const layoutEl = document.getElementById("rosterLayout");
+      if (!contentEl || !layoutEl) { render(true); return; }
+
+      layoutEl.classList.remove("multi-mode");
+      document.querySelectorAll(".sidebar .side-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cid === id);
+      });
+      if (prevShowAll) {
+        const allBtn = document.getElementById("showAllBtn");
+        if (allBtn) {
+          allBtn.classList.remove("active");
+          allBtn.querySelector("span span").textContent = isMasks ? "Показать всех" : "Все (8)";
+        }
+      }
+      updateSideGlider(false);
+      centerActiveMobilePill(false);
+
+      const item = allCharsMap.get(id);
+      contentEl.innerHTML = renderCharacterCard(item, isMasks, "", true);
+      smoothScrollTo(0);
+    }
+
+    function popSticker(box) {
+      const img = box.querySelector(".char-sticker-img");
+      if (!img) return;
+      img.classList.remove("pop");
+      void img.offsetWidth;
+      img.classList.add("pop");
+    }
+
+    function toggleShowAll(isMasks) {
+      if (isMasks) state.showAllMasks = !state.showAllMasks;
+      else state.showAllSurvivors = !state.showAllSurvivors;
+      syncUrlHash();
+      render(true);
+    }
+
+    function renderRoster(isMasks, animate) {
+      const q = state.search.trim().toLowerCase();
+      let source = isMasks ? D.masks : D.survivors;
+      if (isMasks && state.maskSpeedFilter !== "all") {
+        source = source.filter(m => m.speed === state.maskSpeedFilter);
+      }
+
+      const selectedId = isMasks ? state.selectedMask : state.selectedSurvivor;
+      const showAll = isMasks ? state.showAllMasks : state.showAllSurvivors;
+
+      const makeItem = c => `
+        <button class="side-item ${!showAll && !q && selectedId === c.id ? "active" : ""}"
+          data-cid="${c.id}"
+          style="--item-color:${c.accent}"
+          onclick="selectChar(${isMasks},'${c.id}')">
+          <span class="side-left">
+            <img class="side-sticker" src="stickers/${c.id}.png?v=2" alt="" width="28" height="28" decoding="async" />
+            <span>${c.favorite && !isMasks ? "★ " : ""}${c.name.replace("Mask of ", "")}</span>
+          </span>
+          <span class="side-sub ${isMasks ? "" : "hide-mobile"}">${isMasks ? c.speed : c.ru}</span>
+        </button>`;
+
+      let sidebarContent = "";
+      if (!isMasks) {
+        const favs = source.filter(s => s.favorite);
+        const rest = source.filter(s => !s.favorite);
+        sidebarContent = `
+          <div class="side-inner">
+            <div class="side-glider" id="sideGlider"></div>
+            <div class="side-scroll-row">
+              <div class="side-label">★ Приоритетные</div>
+              <div class="side-list">${favs.map(makeItem).join("")}</div>
+              <div class="side-divider"></div>
+              <div class="side-label">Остальные классы</div>
+              <div class="side-list">${rest.map(makeItem).join("")}</div>
+              <div class="side-divider"></div>
+              <button id="showAllBtn" class="side-item ${showAll ? "active" : ""}" style="--item-color:#d4d4d8" onclick="toggleShowAll(false)">
+                <span class="side-left"><span>${showAll ? "По одному" : "Все (8)"}</span></span>
+              </button>
+            </div>
+          </div>`;
+      } else {
+        sidebarContent = `
+          <div class="side-inner">
+            <div class="side-glider" id="sideGlider"></div>
+            <div class="side-label">Скорость</div>
+            <div class="speed-row">
+              <button class="speed-chip ${state.maskSpeedFilter === "all" ? "active" : ""}" onclick="state.maskSpeedFilter='all';render(true)">Все · 10</button>
+              <button class="speed-chip ${state.maskSpeedFilter === "115%" ? "active" : ""}" onclick="state.maskSpeedFilter='115%';if(!D.masks.filter(m=>m.speed==='115%').some(m=>m.id===state.selectedMask))state.selectedMask='ripe';syncUrlHash();render(true)">115%</button>
+              <button class="speed-chip ${state.maskSpeedFilter === "110%" ? "active" : ""}" onclick="state.maskSpeedFilter='110%';if(!D.masks.filter(m=>m.speed==='110%').some(m=>m.id===state.selectedMask))state.selectedMask='slasher';syncUrlHash();render(true)">110%</button>
+            </div>
+            <div class="side-scroll-row">
+              <div class="side-label">Маски · ${source.length}</div>
+              <div class="side-list">${source.map(makeItem).join("")}</div>
+              <div class="side-divider"></div>
+              <button id="showAllBtn" class="side-item ${showAll ? "active" : ""}" style="--item-color:#d4d4d8" onclick="toggleShowAll(true)">
+                <span class="side-left"><span>${showAll ? "По одной" : "Показать всех"}</span></span>
+              </button>
+            </div>
+          </div>`;
+      }
+
+      let visible = source;
+      if (q) {
+        visible = source.filter(c => matchesSearch(c, q));
+      } else if (!showAll) {
+        visible = source.filter(c => c.id === selectedId);
+        if (!visible.length && source.length) visible = [source[0]];
+      }
+
+      const isMulti = visible.length > 1;
+      const content = visible.length
+        ? visible.map(c => renderCharacterCard(c, isMasks, q, animate && !isMulti)).join("")
+        : `<div class="char-card glass-surface">По запросу «${state.search}» ничего не найдено.</div>`;
+
+      return `
+        <div id="rosterLayout" class="layout ${isMulti ? "multi-mode" : ""}">
+          <aside class="sidebar glass-live">${sidebarContent}</aside>
+          <div id="rosterContent">${content}</div>
+        </div>`;
+    }
+
+    function renderStatuses(animate) {
+      const q = state.search.trim().toLowerCase();
+      const filterList = arr => q ? arr.filter(x => (x.name + " " + x.ru + " " + x.desc).toLowerCase().includes(q)) : arr;
+      const sections = [
+        { title: "Баффы (Buffs)", color: "#6ee7b7", items: filterList(D.statusEffects.buffs) },
+        { title: "Дебаффы (Debuffs)", color: "#fca5a5", items: filterList(D.statusEffects.debuffs) },
+        { title: "Уникальные эффекты Масок (Unique)", color: "#d8b4fe", items: filterList(D.statusEffects.unique) }
+      ];
+      return `
+        <div class="single-col">
+          <section class="char-card glass-surface ${animate ? "animate-in" : ""}" style="--char-accent:#d4d4d8">
+            <div class="char-header" style="margin-bottom:8px">
+              <div>
+                <h2 class="char-title">Статус-эффекты <span class="ru">21 эффект из клиента игры</span></h2>
+                <div class="char-role">Работают и как быстрые подсказки: наведи мышкой на ПК или тапни по выделенному статусу на телефоне.</div>
+              </div>
+            </div>
+            ${sections.map(sec => sec.items.length ? `
+              <div class="se-sec" style="color:${sec.color}">
+                <span class="side-dot" style="background:${sec.color}"></span>
+                ${sec.title} · ${sec.items.length}
+              </div>
+              <div class="se-grid">
+                ${sec.items.map(s => `
+                  <div class="se-card" style="border-left: 2px solid ${sec.color}">
+                    <h4>${s.name} <span>${s.ru}</span></h4>
+                    <p>${hl(s.desc)}</p>
+                  </div>`).join("")}
+              </div>` : "").join("")}
+          </section>
+        </div>`;
+    }
+
+    function renderPatch(animate) {
+      const p = D.patchNotes;
+      return `
+        <div class="single-col">
+          <section class="char-card glass-surface ${animate ? "animate-in" : ""}" style="--char-accent:#d4d4d8">
+            <div class="char-header">
+              <div>
+                <h2 class="char-title">❄️ ${p.title}</h2>
+                <div class="char-role">${p.subtitle}</div>
+                <div class="char-meta-row"><span class="meta-tag">🎁 ${D.meta.promo}</span></div>
+              </div>
+            </div>
+
+            <div class="patch-grid">
+              ${p.highlights.map(h => `
+                <div class="kit-box" style="margin-bottom:0">
+                  <div class="kit-top"><div class="kit-name">${h.title}</div></div>
+                  <ul class="kit-bullets">${h.items.map(i => `<li>${hl(i)}</li>`).join("")}</ul>
+                </div>`).join("")}
+            </div>
+
+            <div class="slot-block">
+              <table class="simple-table">
+                <thead><tr><th style="width:200px">Механика</th><th>Что изменилось 26.12.2026</th></tr></thead>
+                <tbody>
+                  ${p.balanceTable.map(r => `
+                    <tr>
+                      <td><strong style="color:#f3f4f6">${r.area}</strong></td>
+                      <td style="color:var(--text-body)">${hl(r.change)}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function syncActiveTabs() {
+      document.querySelectorAll(".tab-btn, .m-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === state.tab);
+      });
+    }
+
+    function switchTab(nextTab) {
+      if (state.tab === nextTab) {
+        smoothScrollTo(0);
+        return;
+      }
+      state.tab = nextTab;
+      syncActiveTabs();
+      updateTabGlider(false);
+      syncUrlHash();
+      render(true);
+      smoothScrollTo(0);
+    }
+
+    function render(animate = true) {
+      document.body.classList.toggle("mode-masks", state.tab === "masks");
+      document.body.classList.toggle("large-text", state.largeText);
+      sizeBtn.classList.toggle("active", state.largeText);
+      syncActiveTabs();
+      const app = document.getElementById("app");
+      if (state.tab === "survivors") app.innerHTML = renderRoster(false, animate);
+      else if (state.tab === "masks") app.innerHTML = renderRoster(true, animate);
+      else if (state.tab === "statuses") app.innerHTML = renderStatuses(animate);
+      else if (state.tab === "patch") app.innerHTML = renderPatch(animate);
+      requestAnimationFrame(() => {
+        updateSideGlider(true);
+        centerActiveMobilePill(true);
+      });
+    }
+
+    // Top tab glider positioning
+    const tabGlider = document.getElementById("tabGlider");
+    function updateTabGlider(instant) {
+      const active = document.querySelector("#mainTabs .tab-btn.active");
+      if (!active || !tabGlider || window.innerWidth <= 920) return;
+      if (instant) tabGlider.style.transition = "none";
+      tabGlider.style.width = active.offsetWidth + "px";
+      tabGlider.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+      if (instant) {
+        tabGlider.getBoundingClientRect();
+        tabGlider.style.transition = "";
+      }
+    }
+
+    document.querySelectorAll(".tab-btn, .m-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    window.addEventListener("hashchange", () => {
+      applyHashFromUrl();
+      render(true);
+      updateTabGlider(false);
+    });
+
+    window.addEventListener("resize", () => {
+      updateTabGlider(true);
+      updateSideGlider(true);
+    }, { passive: true });
+
+    // Search + Mobile collapsible search toggle
+    const topbar = document.getElementById("topbar");
+    const searchWrap = document.getElementById("searchWrap");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const mobileSearchBtn = document.getElementById("mobileSearchBtn");
+
+    let searchTimer = null;
+    searchInput.addEventListener("input", e => {
+      const val = e.target.value;
+      searchWrap.classList.toggle("has-value", val.length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = val;
+        render(false);
+      }, 90);
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchWrap.classList.remove("has-value");
+      state.search = "";
+      render(false);
+      searchInput.focus();
+    });
+
+    mobileSearchBtn.addEventListener("click", () => {
+      const opening = !topbar.classList.contains("search-open");
+      topbar.classList.toggle("search-open", opening);
+      mobileSearchBtn.classList.toggle("active", opening);
+      if (opening) {
+        requestAnimationFrame(() => searchInput.focus());
+      } else if (state.search) {
+        searchInput.value = "";
+        searchWrap.classList.remove("has-value");
+        state.search = "";
+        render(false);
+      }
+    });
+
+    const sizeBtn = document.getElementById("sizeBtn");
+    sizeBtn.addEventListener("click", () => {
+      state.largeText = !state.largeText;
+      sizeBtn.classList.toggle("active", state.largeText);
+      document.body.classList.toggle("large-text", state.largeText);
+      try { localStorage.setItem("mc_large_text", state.largeText ? "1" : "0"); } catch (_) {}
+      requestAnimationFrame(() => { updateTabGlider(true); updateSideGlider(true); });
+    });
+
+    // =========================================================================
+    // Subtle Toast + Share Link
+    // =========================================================================
+    const miniToast = document.getElementById("miniToast");
+    let miniToastTimer = null;
+    function showMiniToast(msg) {
+      miniToast.textContent = msg;
+      miniToast.classList.add("show");
+      clearTimeout(miniToastTimer);
+      miniToastTimer = setTimeout(() => miniToast.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      syncUrlHash();
+      const url = location.href;
+      const shareData = {
+        title: "Murderthon Codex",
+        text: "Справочник по Murderthon: Выжившие, Маски, Статусы и билды",
+        url
+      };
+      if (navigator.share && location.protocol.startsWith("http")) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          showMiniToast("Ссылка скопирована");
+          return;
+        } catch (_) {}
+      }
+      showMiniToast("Скопируй адрес из строки браузера");
+    });
+
+    // =========================================================================
+    // Refresh-rate-independent 240Hz Silky Wheel Scroll (desktop mouse wheel)
+    // =========================================================================
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let scrollTarget = window.scrollY;
+    let scrollCurrent = window.scrollY;
+    let scrollRaf = 0;
+    let scrollLastTime = 0;
+
+    function maxScrollY() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function runSmoothScroll(now) {
+      const dt = Math.min(0.05, (now - scrollLastTime) / 1000 || 0.016);
+      scrollLastTime = now;
+      const factor = 1 - Math.exp(-15 * dt);
+      scrollCurrent += (scrollTarget - scrollCurrent) * factor;
+      if (Math.abs(scrollTarget - scrollCurrent) < 0.4) {
+        scrollCurrent = scrollTarget;
+        window.scrollTo(0, scrollCurrent);
+        scrollRaf = 0;
+        return;
+      }
+      window.scrollTo(0, scrollCurrent);
+      scrollRaf = requestAnimationFrame(runSmoothScroll);
+    }
+
+    function smoothScrollTo(y) {
+      if (reduceMotion || window.innerWidth <= 920) {
+        window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
+      scrollCurrent = window.scrollY;
+      scrollTarget = Math.max(0, Math.min(maxScrollY(), y));
+      if (!scrollRaf && Math.abs(scrollTarget - scrollCurrent) > 1) {
+        scrollLastTime = performance.now();
+        scrollRaf = requestAnimationFrame(runSmoothScroll);
+      }
+    }
+
+    if (!reduceMotion) {
+      window.addEventListener("wheel", e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        // Let modal/sheet or horizontal scrollers scroll natively
+        if (e.target.closest(".sheet-backdrop.open") || e.target.closest(".side-scroll-row")) return;
+        e.preventDefault();
+        if (!scrollRaf) {
+          scrollCurrent = window.scrollY;
+          scrollTarget = scrollCurrent;
+        }
+        const delta = e.deltaMode === 1 ? e.deltaY * 34 : (e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY);
+        scrollTarget = Math.max(0, Math.min(maxScrollY(), scrollTarget + delta * 0.92));
+        if (!scrollRaf) {
+          scrollLastTime = performance.now();
+          scrollRaf = requestAnimationFrame(runSmoothScroll);
+        }
+      }, { passive: false });
+
+      window.addEventListener("scroll", () => {
+        if (!scrollRaf) {
+          scrollCurrent = window.scrollY;
+          scrollTarget = scrollCurrent;
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // Status Effect Tooltips (240Hz Mouse Hover + Mobile/Click Bottom Sheet)
+    // =========================================================================
+    const tipEl = document.getElementById("statusTip");
+    let tipRaf = 0, tipTx = 0, tipTy = 0, tipCx = 0, tipCy = 0, activeStatusKey = null;
+
+    function tickTip() {
+      tipCx += (tipTx - tipCx) * 0.34;
+      tipCy += (tipTy - tipCy) * 0.34;
+      tipEl.style.transform = `translate3d(${tipCx.toFixed(1)}px, ${tipCy.toFixed(1)}px, 0)`;
+      if (Math.abs(tipTx - tipCx) > 0.35 || Math.abs(tipTy - tipCy) > 0.35) {
+        tipRaf = requestAnimationFrame(tickTip);
+      } else {
+        tipEl.style.transform = `translate3d(${tipTx}px, ${tipTy}px, 0)`;
+        tipRaf = 0;
+      }
+    }
+
+    document.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const target = e.target.closest(".hl-stat");
+      if (!target) {
+        if (activeStatusKey !== null) {
+          activeStatusKey = null;
+          tipEl.classList.remove("show");
+        }
+        return;
+      }
+      const key = target.dataset.status;
+      tipTx = Math.max(12, Math.min(window.innerWidth - 335, e.clientX + 14));
+      tipTy = Math.max(12, Math.min(window.innerHeight - 140, e.clientY + 16));
+
+      if (key !== activeStatusKey) {
+        const info = statusLookup[key];
+        if (!info) return;
+        const wasHidden = activeStatusKey === null;
+        activeStatusKey = key;
+        tipEl.innerHTML = `<div class="st-head"><span>${info.name} (${info.ru})</span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${info.desc}</div>`;
+        if (wasHidden) {
+          tipCx = tipTx;
+          tipCy = tipTy + 6;
+          tipEl.style.transform = `translate3d(${tipCx}px, ${tipCy}px, 0)`;
+        }
+        tipEl.classList.add("show");
+      }
+      if (!tipRaf) tipRaf = requestAnimationFrame(tickTip);
+    }, { passive: true });
+
+    // Bottom Sheet for tap/click on any status badge
+    const statusSheet = document.getElementById("statusSheet");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const sheetSub = document.getElementById("sheetSub");
+    const sheetKind = document.getElementById("sheetKind");
+    const sheetDesc = document.getElementById("sheetDesc");
+
+    function openStatusSheet(key) {
+      const info = statusLookup[key];
+      if (!info) return;
+      activeStatusKey = null;
+      tipEl.classList.remove("show");
+      sheetTitle.textContent = info.name;
+      sheetSub.textContent = info.ru;
+      sheetKind.textContent = info.kind;
+      sheetKind.style.color = info.color;
+      sheetKind.style.borderColor = info.color + "55";
+      sheetDesc.textContent = info.desc;
+      statusSheet.classList.add("open");
+      statusSheet.setAttribute("aria-hidden", "false");
+    }
+
+    function closeStatusSheet() {
+      statusSheet.classList.remove("open");
+      statusSheet.setAttribute("aria-hidden", "true");
+    }
+
+    // Capture click on .hl-stat BEFORE row onclick so tapping a status never toggles a talent!
+    document.addEventListener("click", e => {
+      const badge = e.target.closest(".hl-stat");
+      if (!badge) return;
+      e.stopPropagation();
+      e.preventDefault();
+      openStatusSheet(badge.dataset.status);
+    }, true);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeStatusSheet();
+        closeInstallModal();
+      } else if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("hl-stat")) {
+        e.preventDefault();
+        openStatusSheet(e.target.dataset.status);
+      }
+    });
+
+    document.getElementById("sheetCloseBtn").addEventListener("click", closeStatusSheet);
+    document.getElementById("sheetAllStatusesBtn").addEventListener("click", () => {
+      closeStatusSheet();
+      switchTab("statuses");
+    });
+    statusSheet.addEventListener("click", e => {
+      if (e.target === statusSheet) closeStatusSheet();
+    });
+
+    // =========================================================================
+    // PWA Install Prompt (Android / Desktop Chrome-Edge + iOS Safari Guide)
+    // =========================================================================
+    const installBtn = document.getElementById("installBtn");
+    const installModal = document.getElementById("installModal");
+    const installModalSteps = document.getElementById("installModalSteps");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isHttpHosted = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    let deferredInstallPrompt = null;
+
+    function closeInstallModal() {
+      installModal.classList.remove("open");
+      installModal.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("installModalClose").addEventListener("click", closeInstallModal);
+    installModal.addEventListener("click", e => {
+      if (e.target === installModal) closeInstallModal();
+    });
+
+    if (isHttpHosted && !isStandalone && isIOS) {
+      installBtn.classList.add("visible");
+    }
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone) installBtn.classList.add("visible");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installBtn.classList.remove("visible");
+      showMiniToast("Приложение установлено!");
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          installBtn.classList.remove("visible");
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+      if (isIOS) {
+        installModalSteps.innerHTML = `
+          <li>В Safari нажми кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
+          <li>Пролистай меню и выбери <strong>«На экран «Домой»»</strong> → <strong>«Добавить»</strong>.</li>
+          <li>Иконка <strong>Murderthon Codex</strong> появится на рабочем столе и будет открываться на весь экран.</li>`;
+      } else {
+        installModalSteps.innerHTML = `
+          <li>Открой меню браузера (три точки в углу) и выбери <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.</li>
+          <li>Приложение сохранится на устройство и будет автоматически подтягивать новые патчи.</li>`;
+      }
+      installModal.classList.add("open");
+      installModal.setAttribute("aria-hidden", "false");
+    });
+
+    // =========================================================================
+    // Offline Indicator & Service Worker Auto-Update Engine
+    // =========================================================================
+    function syncOnlineStatus() {
+      document.body.classList.toggle("is-offline", !navigator.onLine);
+    }
+    window.addEventListener("online", () => {
+      syncOnlineStatus();
+      showMiniToast("Связь восстановлена");
+      checkRemoteUpdates();
+    });
+    window.addEventListener("offline", () => {
+      syncOnlineStatus();
+      showMiniToast("Офлайн-режим: данные доступны из кэша");
+    });
+    syncOnlineStatus();
+
+    const updateToast = document.getElementById("updateToast");
+    const updateToastSub = document.getElementById("updateToastSub");
+    let waitingWorker = null;
+    let swReg = null;
+    let refreshing = false;
+
+    function showUpdateToast(worker, note) {
+      waitingWorker = worker;
+      if (note) updateToastSub.textContent = note;
+      updateToast.classList.add("show");
+    }
+
+    document.getElementById("updateCloseBtn").addEventListener("click", () => {
+      updateToast.classList.remove("show");
+    });
+
+    document.getElementById("updateApplyBtn").addEventListener("click", () => {
+      updateToast.classList.remove("show");
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: "SKIP_WAITING" });
+      } else {
+        window.location.reload();
+      }
+    });
+
+    async function checkRemoteUpdates() {
+      if (!isHttpHosted || !navigator.onLine) return;
+      try {
+        if (swReg) await swReg.update();
+        const res = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.version && remote.version !== APP_VERSION) {
+          if (swReg && swReg.waiting) {
+            showUpdateToast(swReg.waiting, `v${remote.version} · ${remote.notes || "Новые данные"}`);
+          } else if (swReg) {
+            await swReg.update();
+          } else {
+            showUpdateToast(null, `v${remote.version} · ${remote.notes || "Новые данные"}`);
+          }
+        }
+      } catch (_) {}
+    }
+
+    if ("serviceWorker" in navigator && isHttpHosted) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+
+      window.addEventListener("load", async () => {
+        try {
+          swReg = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+
+          if (swReg.waiting) {
+            showUpdateToast(swReg.waiting, "Нажми «Обновить», чтобы применить свежую версию");
+          }
+
+          swReg.addEventListener("updatefound", () => {
+            const newWorker = swReg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", () => {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                showUpdateToast(newWorker, "Загружена новая версия справочника");
+              }
+            });
+          });
+
+          // Check for updates whenever the user returns to the installed app
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") checkRemoteUpdates();
+          });
+        } catch (err) {
+          console.warn("SW registration skipped:", err);
+        }
+      });
+    }
+
+    render(true);
+    requestAnimationFrame(() => updateTabGlider(true));
+  </script>
+</body>
+</html>
