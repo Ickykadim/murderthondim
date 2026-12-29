@@ -1,0 +1,156 @@
+name: Build Windows & Android Apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x64 toolchain
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install Microsoft.Web.WebView2 NuGet package
+        shell: pwsh
+        run: |
+          nuget install Microsoft.Web.WebView2 -ExcludeVersion -OutputDirectory packages
+
+      - name: Compile MurderthonCodex-Windows.exe
+        shell: cmd
+        run: |
+          rc /nologo /fo apps\windows\app.res apps\windows\app.rc
+          cl /nologo /O2 /MT /EHsc /W3 /I packages\Microsoft.Web.WebView2\build\native\include apps\windows\main.cpp apps\windows\app.res /link /SUBSYSTEM:WINDOWS /OUT:MurderthonCodex-Windows.exe packages\Microsoft.Web.WebView2\build\native\x64\WebView2LoaderStatic.lib user32.lib gdi32.lib ole32.lib shell32.lib shlwapi.lib dwmapi.lib advapi32.lib version.lib
+
+      - name: Verify Windows binary
+        shell: pwsh
+        run: |
+          $f = Get-Item MurderthonCodex-Windows.exe
+          Write-Host "Built $($f.Name): $([math]::Round($f.Length / 1KB, 1)) KB"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-app
+          path: MurderthonCodex-Windows.exe
+          if-no-files-found: error
+
+  build-android:
+    name: Build Android (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Prepare release signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > /tmp/release.p12
+            echo "KEYSTORE_FILE=/tmp/release.p12" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -v -keystore /tmp/release.p12 -storetype PKCS12 \
+              -alias murderthon -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass murderthon123 -keypass murderthon123 \
+              -dname "CN=Murderthon Codex, O=Ickykadim"
+            echo "KEYSTORE_FILE=/tmp/release.p12" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=murderthon123" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=murderthon" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=murderthon123" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build signed Release APK
+        working-directory: apps/android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verify APK signature and copy artifact
+        run: |
+          APK="apps/android/app/build/outputs/apk/release/app-release.apk"
+          cp "$APK" MurderthonCodex-Android.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose MurderthonCodex-Android.apk
+          fi
+          ls -lh MurderthonCodex-Android.apk
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-app
+          path: MurderthonCodex-Android.apk
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Windows app
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-app
+          path: release-assets
+
+      - name: Download Android app
+        uses: actions/download-artifact@v4
+        with:
+          name: android-app
+          path: release-assets
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER=$(node -e "console.log(JSON.parse(require('fs').readFileSync('version.json','utf8')).version)")
+          TAG="v${VER}"
+          NOTES=$(cat <<'EOF'
+          ## Murderthon Codex — Приложения для Windows и Android
+
+          Оба приложения открывают живой справочник [Murderthon Codex](https://ickykadim.github.io/murderthondim/), поддерживают офлайн-кэш и **автоматически получают все будущие патчи игры без переустановки**.
+
+          ### Что скачивать
+          - **Windows ПК:** `MurderthonCodex-Windows.exe` — портативное нативное приложение (запускается сразу, установщик не нужен).
+          - **Android:** `MurderthonCodex-Android.apk` — подписанный APK (скачать и установить на телефон).
+          - **iPhone (iOS):** открой [ickykadim.github.io/murderthondim](https://ickykadim.github.io/murderthondim/) в **Safari** → **Поделиться → На экран «Домой»**.
+          EOF
+          )
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/MurderthonCodex-Windows.exe release-assets/MurderthonCodex-Android.apk --clobber
+            gh release edit "$TAG" --title "Murderthon Codex $TAG" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" release-assets/MurderthonCodex-Windows.exe release-assets/MurderthonCodex-Android.apk \
+              --target main --title "Murderthon Codex $TAG" --notes "$NOTES" --latest
+          fi

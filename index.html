@@ -1026,6 +1026,38 @@
     .sheet-btn.ghost { background: transparent; border-color: var(--border); color: var(--text-body); }
     .install-steps { margin: 10px 0 0; padding-left: 20px; color: var(--text-body); font-size: 14px; }
     .install-steps li { margin-bottom: 7px; }
+    .install-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .dl-link {
+      flex: 1 1 160px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3f4f6;
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease);
+    }
+    .dl-link:hover { background: rgba(255, 255, 255, 0.12); }
+    .dl-link:active { transform: scale(0.97); }
+    .dl-link.primary {
+      background: rgba(110, 231, 183, 0.14);
+      border-color: rgba(110, 231, 183, 0.36);
+      color: #a7f3d0;
+    }
 
     /* PWA Live Update Toast */
     .update-toast {
@@ -1420,6 +1452,7 @@
         </div>
       </div>
       <ol class="install-steps" id="installModalSteps"></ol>
+      <div class="install-downloads" id="installDownloads"></div>
       <div class="sheet-actions">
         <button class="sheet-btn" id="installModalClose" type="button">Закрыть</button>
       </div>
@@ -1440,7 +1473,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.0.1";
+    const APP_VERSION = "1.0.2";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -2316,12 +2349,15 @@
     });
 
     // =========================================================================
-    // PWA Install Prompt (Android / Desktop Chrome-Edge + iOS Safari Guide)
+    // PWA Install Prompt + Native Windows (.exe) & Android (.apk) Downloads
     // =========================================================================
+    const RELEASES_URL = "https://github.com/Ickykadim/murderthondim/releases/latest";
     const installBtn = document.getElementById("installBtn");
     const installModal = document.getElementById("installModal");
     const installModalSteps = document.getElementById("installModalSteps");
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const installDownloads = document.getElementById("installDownloads");
+    const isNativeWrapper = /MurderthonCodexApp/.test(navigator.userAgent);
+    const isStandalone = isNativeWrapper || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const isHttpHosted = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
     let deferredInstallPrompt = null;
@@ -2335,7 +2371,7 @@
       if (e.target === installModal) closeInstallModal();
     });
 
-    if (isHttpHosted && !isStandalone && isIOS) {
+    if (isHttpHosted && !isStandalone) {
       installBtn.classList.add("visible");
     }
 
@@ -2348,29 +2384,45 @@
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
       installBtn.classList.remove("visible");
+      closeInstallModal();
       showMiniToast("Приложение установлено!");
     });
 
-    installBtn.addEventListener("click", async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          installBtn.classList.remove("visible");
-        }
-        deferredInstallPrompt = null;
-        return;
+    function renderInstallDownloads() {
+      const pwaBtn = deferredInstallPrompt
+        ? `<button class="dl-link primary" id="triggerPwaBtn" type="button">⚡ Установить как веб-приложение</button>`
+        : "";
+      installDownloads.innerHTML = `
+        ${pwaBtn}
+        <a class="dl-link" href="${RELEASES_URL}" target="_blank" rel="noopener">💻 Windows (.exe)</a>
+        <a class="dl-link" href="${RELEASES_URL}" target="_blank" rel="noopener">📱 Android (.apk)</a>`;
+      const btn = document.getElementById("triggerPwaBtn");
+      if (btn) {
+        btn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            installBtn.classList.remove("visible");
+            closeInstallModal();
+          }
+          deferredInstallPrompt = null;
+        });
       }
+    }
+
+    installBtn.addEventListener("click", () => {
       if (isIOS) {
         installModalSteps.innerHTML = `
           <li>Если ссылка открылась внутри Telegram/Discord — сначала нажми значок <strong>Safari (компас)</strong> в правом нижнем углу.</li>
           <li>В Safari нажми <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) → <strong>«На экран «Домой»»</strong> → <strong>«Добавить»</strong>.</li>
-          <li>При запуске с рабочего стола верхняя и нижняя панели Safari полностью исчезнут — приложение откроется на весь экран.</li>`;
+          <li>При запуске с рабочего стола верхняя и нижняя панели Safari полностью исчезнут — приложение откроется на весь экран и будет само обновляться.</li>`;
       } else {
         installModalSteps.innerHTML = `
-          <li>Открой меню браузера (три точки в углу) и выбери <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.</li>
-          <li>Приложение сохранится на устройство и будет автоматически подтягивать новые патчи.</li>`;
+          <li>Скачай готовый файл для <strong>Windows (.exe)</strong> или <strong>Android (.apk)</strong> кнопкой ниже — либо установи прямо из браузера как PWA.</li>
+          <li>Все патчи и обновления Murderthon подтягиваются автоматически без переустановки приложения.</li>`;
       }
+      renderInstallDownloads();
       installModal.classList.add("open");
       installModal.setAttribute("aria-hidden", "false");
     });
