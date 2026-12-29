@@ -19,7 +19,7 @@
 
   <link rel="manifest" href="manifest.json" />
   <link rel="preload" as="script" href="data.js" />
-  <link rel="preload" as="image" href="stickers/mechanic.webp?v=3" type="image/webp" />
+  <link rel="preload" as="image" href="stickers/mechanic.webp?v=4" type="image/webp" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
@@ -40,9 +40,11 @@
       --text-body: #c9ccd4;
       --muted: #8e939e;
 
-      --good: #6ee7b7;
-      --warn: #fcd34d;
-      --danger: #fca5a5;
+      --good: #8fd1b4;
+      --pos: #8fd1b4;
+      --neg: #d8a0be;
+      --warn: #ecd08b;
+      --danger: #d8a0be;
 
       --radius: 18px;
       --radius-sm: 12px;
@@ -373,16 +375,17 @@
     .side-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .side-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; opacity: 0.92; }
     .side-sticker {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
       flex-shrink: 0;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
-      transition: transform 0.26s var(--ease-spring);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+      transition: transform 0.24s var(--ease-spring);
       will-change: transform;
     }
-    .side-item:hover .side-sticker { transform: scale(1.14) rotate(-5deg); }
-    .side-item.active .side-sticker { transform: scale(1.12) rotate(-3deg); }
+    .side-item:hover .side-sticker { transform: scale(1.09); }
+    .side-item.active .side-sticker { transform: scale(1.07); }
     .side-sub { font-size: 11.8px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
     .side-divider { height: 1px; background: var(--border-soft); margin: 10px 8px; }
 
@@ -480,25 +483,25 @@
       z-index: 1;
       width: 92px;
       height: 92px;
-      object-fit: contain;
-      transform: rotate(-4deg);
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
-      transition: transform 0.34s var(--ease-spring), filter 0.28s ease;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.50);
+      transition: transform 0.30s var(--ease-spring), box-shadow 0.28s ease;
       will-change: transform;
     }
     .char-sticker-box:hover .char-sticker-img {
-      transform: rotate(3deg) scale(1.1) translateY(-3px);
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.56));
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.58);
     }
     .char-sticker-box:hover .char-sticker-glow {
       opacity: 0.28;
       transform: scale(1.12);
     }
     @keyframes stickerWiggle {
-      0%   { transform: rotate(-4deg) scale(1); }
-      30%  { transform: rotate(9deg) scale(1.15) translateY(-4px); }
-      65%  { transform: rotate(-7deg) scale(1.06); }
-      100% { transform: rotate(-4deg) scale(1); }
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.08) translateY(-3px); }
+      70%  { transform: scale(0.98); }
+      100% { transform: scale(1); }
     }
     .char-sticker-img.pop { animation: stickerWiggle 0.44s var(--ease-spring); }
 
@@ -525,7 +528,7 @@
       border: 1px solid var(--border);
       color: var(--text-body);
     }
-    .meta-tag.fast { color: #fca5a5; background: rgba(248, 113, 113, 0.09); border-color: rgba(248, 113, 113, 0.22); }
+    .meta-tag.fast { color: var(--neg); background: rgba(216, 160, 190, 0.10); border-color: rgba(216, 160, 190, 0.24); }
     .meta-tag.patch { color: var(--muted); font-weight: 500; }
 
     .view-toggle {
@@ -680,7 +683,9 @@
     }
     .t-desc { color: var(--text-body); }
 
-    .hl-num { color: #f3f4f6; font-weight: 600; }
+    .hl-num { color: #ebedf2; font-weight: 600; }
+    .hl-pos { color: var(--pos); font-weight: 600; }
+    .hl-neg { color: var(--neg); font-weight: 600; }
     .hl-stat {
       color: #e5e7eb;
       background: rgba(255, 255, 255, 0.075);
@@ -1474,7 +1479,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.0.3";
+    const APP_VERSION = "1.0.4";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -1537,18 +1542,32 @@
 
     const statusLookup = {};
     [
-      ...D.statusEffects.buffs.map(x => ({ ...x, kind: "Бафф", color: "#6ee7b7" })),
-      ...D.statusEffects.debuffs.map(x => ({ ...x, kind: "Дебафф", color: "#fca5a5" })),
-      ...D.statusEffects.unique.map(x => ({ ...x, kind: "Уникальный", color: "#d8b4fe" }))
+      ...D.statusEffects.buffs.map(x => ({ ...x, kind: "Бафф", color: "#8fd1b4" })),
+      ...D.statusEffects.debuffs.map(x => ({ ...x, kind: "Дебафф", color: "#d8a0be" })),
+      ...D.statusEffects.unique.map(x => ({ ...x, kind: "Уникальный", color: "#cbb0e8" }))
     ].forEach(s => { statusLookup[s.name.toLowerCase()] = s; });
 
     const hlCache = new Map();
+    const STAT_RE = /\b(Vulnerable|Exhaustion|Broken|Hindered|Undetectable|Blindness|Endurance|Haste|Bloodlust|Oblivious|Paranoid|Mangled|Hemorrhage|Incapacitated|Claustrophobic|Wire-Frame|Overtime|Lingered|Cuffed|Madness|Dread)\b/g;
+    const NUM_RE = /([+\-]?\d[\d,]*(?:\.\d+)?(?:%|с| studs\/s| studs|×|°)?)/g;
+
+    function wrapStatuses(str) {
+      return str.replace(STAT_RE, m => `<span class="hl-stat" data-status="${m.toLowerCase()}" role="button" tabindex="0">${m}</span>`);
+    }
+
     function hl(text) {
+      if (text == null) return "";
       if (hlCache.has(text)) return hlCache.get(text);
-      const out = text
-        .replace(/([+\-]?\d[\d,]*(?:\.\d+)?(?:%|с| studs\/s| studs|×|°)?)/g, '<span class="hl-num">$1</span>')
-        .replace(/\b(Vulnerable|Exhaustion|Broken|Hindered|Undetectable|Blindness|Endurance|Haste|Bloodlust|Oblivious|Paranoid|Mangled|Hemorrhage|Incapacitated|Claustrophobic|Wire-Frame|Overtime|Lingered|Cuffed|Madness|Dread)\b/g,
-          m => `<span class="hl-stat" data-status="${m.toLowerCase()}" role="button" tabindex="0">${m}</span>`);
+      const parts = String(text).split(/(\{\+[^}]+\}|\{-[^}]+\})/g);
+      const out = parts.map(part => {
+        if (part.startsWith("{+") && part.endsWith("}")) {
+          return `<span class="hl-pos">${wrapStatuses(part.slice(2, -1))}</span>`;
+        }
+        if (part.startsWith("{-") && part.endsWith("}")) {
+          return `<span class="hl-neg">${wrapStatuses(part.slice(2, -1))}</span>`;
+        }
+        return wrapStatuses(part.replace(NUM_RE, '<span class="hl-num">$1</span>'));
+      }).join("");
       hlCache.set(text, out);
       return out;
     }
@@ -1709,9 +1728,9 @@
         ? `<span class="meta-tag ${item.speed === "115%" ? "fast" : ""}">Скорость ${item.speed}</span>
            <span class="meta-tag">${item.cost}</span>
            <span class="meta-tag">${item.diff}</span>
-           <span class="meta-tag patch">${item.patchTag}</span>`
+           <span class="meta-tag patch">${hl(item.patchTag)}</span>`
         : `<span class="meta-tag">${item.unlock}</span>
-           <span class="meta-tag patch">${item.patchTag}</span>`;
+           <span class="meta-tag patch">${hl(item.patchTag)}</span>`;
 
       const kitHtml = isMask
         ? `<div class="kit-box">
@@ -1729,7 +1748,7 @@
         : `<div class="kit-box">
              <div class="kit-top">
                <div class="kit-name">${item.gadget.name} <span>· ${item.gadget.ru}</span></div>
-               <div class="kit-chips">${item.gadget.stats.map(st => `<span class="kit-chip">${st}</span>`).join("")}</div>
+               <div class="kit-chips">${item.gadget.stats.map(st => `<span class="kit-chip">${hl(st)}</span>`).join("")}</div>
              </div>
              <ul class="kit-bullets">${item.gadget.bullets.map(b => `<li>${hl(b)}</li>`).join("")}</ul>
            </div>`;
@@ -1738,9 +1757,9 @@
         <article class="char-card glass-surface ${animate ? "animate-in" : ""}" data-char="${item.id}" style="--char-accent:${item.accent}">
           <div class="char-header">
             <div class="char-id-wrap">
-              <div class="char-sticker-box" title="Кликни на наклейку :)" onclick="popSticker(this)">
+              <div class="char-sticker-box" onclick="popSticker(this)">
                 <div class="char-sticker-glow"></div>
-                <img class="char-sticker-img" src="stickers/${item.id}.webp?v=3" alt="${item.name}" width="92" height="92" loading="eager" decoding="async" />
+                <img class="char-sticker-img" src="stickers/${item.id}.webp?v=4" alt="${item.name}" width="92" height="92" loading="eager" decoding="async" />
               </div>
               <div style="min-width:0">
                 <h2 class="char-title">
@@ -1892,7 +1911,7 @@
           style="--item-color:${c.accent}"
           onclick="selectChar(${isMasks},'${c.id}')">
           <span class="side-left">
-            <img class="side-sticker" src="stickers/${c.id}.webp?v=3" alt="" width="28" height="28" decoding="async" />
+            <img class="side-sticker" src="stickers/${c.id}.webp?v=4" alt="" width="28" height="28" decoding="async" />
             <span>${c.favorite && !isMasks ? "★ " : ""}${c.name.replace("Mask of ", "")}</span>
           </span>
           <span class="side-sub ${isMasks ? "" : "hide-mobile"}">${isMasks ? c.speed : c.ru}</span>
@@ -1962,9 +1981,9 @@
       const q = state.search.trim().toLowerCase();
       const filterList = arr => q ? arr.filter(x => (x.name + " " + x.ru + " " + x.desc).toLowerCase().includes(q)) : arr;
       const sections = [
-        { title: "Баффы (Buffs)", color: "#6ee7b7", items: filterList(D.statusEffects.buffs) },
-        { title: "Дебаффы (Debuffs)", color: "#fca5a5", items: filterList(D.statusEffects.debuffs) },
-        { title: "Уникальные эффекты Масок (Unique)", color: "#d8b4fe", items: filterList(D.statusEffects.unique) }
+        { title: "Баффы (Buffs)", color: "#8fd1b4", items: filterList(D.statusEffects.buffs) },
+        { title: "Дебаффы (Debuffs)", color: "#d8a0be", items: filterList(D.statusEffects.debuffs) },
+        { title: "Уникальные эффекты Масок (Unique)", color: "#cbb0e8", items: filterList(D.statusEffects.unique) }
       ];
       return `
         <div class="single-col">
@@ -2000,7 +2019,7 @@
               <div>
                 <h2 class="char-title">❄️ ${p.title}</h2>
                 <div class="char-role">${p.subtitle}</div>
-                <div class="char-meta-row"><span class="meta-tag">🎁 ${D.meta.promo}</span></div>
+                <div class="char-meta-row"><span class="meta-tag">🎁 ${hl(D.meta.promo)}</span></div>
               </div>
             </div>
 
@@ -2283,7 +2302,7 @@
         if (!info) return;
         const wasHidden = activeStatusKey === null;
         activeStatusKey = key;
-        tipEl.innerHTML = `<div class="st-head"><span>${info.name} (${info.ru})</span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${info.desc}</div>`;
+        tipEl.innerHTML = `<div class="st-head"><span>${info.name} (${info.ru})</span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${hl(info.desc)}</div>`;
         if (wasHidden) {
           tipCx = tipTx;
           tipCy = tipTy + 6;
@@ -2311,7 +2330,7 @@
       sheetKind.textContent = info.kind;
       sheetKind.style.color = info.color;
       sheetKind.style.borderColor = info.color + "55";
-      sheetDesc.textContent = info.desc;
+      sheetDesc.innerHTML = hl(info.desc);
       statusSheet.classList.add("open");
       statusSheet.setAttribute("aria-hidden", "false");
     }
@@ -2537,7 +2556,7 @@
         if (idx >= ids.length) return;
         const img = new Image();
         img.decoding = "async";
-        img.src = `stickers/${ids[idx++]}.webp?v=3`;
+        img.src = `stickers/${ids[idx++]}.webp?v=4`;
         if (img.decode) img.decode().catch(() => {});
         setTimeout(step, 35);
       };

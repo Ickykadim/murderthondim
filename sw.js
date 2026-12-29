@@ -1,5 +1,5 @@
 /* Murderthon Codex Service Worker — Instant-Boot Cache-First + Background Updates */
-const APP_VERSION = "1.0.3";
+const APP_VERSION = "1.0.4";
 const CACHE_PREFIX = "murderthon-codex-";
 const CACHE_NAME = CACHE_PREFIX + "v" + APP_VERSION;
 
@@ -14,24 +14,24 @@ const PRECACHE_ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./stickers/mechanic.webp?v=3",
-  "./stickers/cloaker.webp?v=3",
-  "./stickers/medic.webp?v=3",
-  "./stickers/trapper.webp?v=3",
-  "./stickers/handyman.webp?v=3",
-  "./stickers/recon.webp?v=3",
-  "./stickers/saboteur.webp?v=3",
-  "./stickers/enforcer.webp?v=3",
-  "./stickers/fate.webp?v=3",
-  "./stickers/sheol.webp?v=3",
-  "./stickers/ripe.webp?v=3",
-  "./stickers/sin.webp?v=3",
-  "./stickers/jammed.webp?v=3",
-  "./stickers/plague.webp?v=3",
-  "./stickers/slasher.webp?v=3",
-  "./stickers/pierce.webp?v=3",
-  "./stickers/lens.webp?v=3",
-  "./stickers/divide.webp?v=3"
+  "./stickers/mechanic.webp?v=4",
+  "./stickers/cloaker.webp?v=4",
+  "./stickers/medic.webp?v=4",
+  "./stickers/trapper.webp?v=4",
+  "./stickers/handyman.webp?v=4",
+  "./stickers/recon.webp?v=4",
+  "./stickers/saboteur.webp?v=4",
+  "./stickers/enforcer.webp?v=4",
+  "./stickers/fate.webp?v=4",
+  "./stickers/sheol.webp?v=4",
+  "./stickers/ripe.webp?v=4",
+  "./stickers/sin.webp?v=4",
+  "./stickers/jammed.webp?v=4",
+  "./stickers/plague.webp?v=4",
+  "./stickers/slasher.webp?v=4",
+  "./stickers/pierce.webp?v=4",
+  "./stickers/lens.webp?v=4",
+  "./stickers/divide.webp?v=4"
 ];
 
 self.addEventListener("install", event => {
