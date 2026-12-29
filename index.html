@@ -451,14 +451,56 @@
     .speed-chip:active { transform: scale(0.95); }
     .speed-chip.active { background: rgba(255, 255, 255, 0.11); color: #fff; border-color: var(--border-hi); }
 
-    /* Silky Apple-curve entrance animation (no permanent will-change VRAM lock) */
+    /* Silky GPU-only motion primitives (no permanent will-change VRAM lock) */
     @keyframes panelEnter {
-      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.995); }
+      from { opacity: 0; transform: translate3d(0, 11px, 0) scale(0.994); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    .animate-in {
-      animation: panelEnter 0.28s var(--ease) both;
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translate3d(22px, 0, 0) scale(0.996); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translate3d(-22px, 0, 0) scale(0.996); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes staggerRise {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes chipPop {
+      0%   { opacity: 0.55; transform: scale(0.92); }
+      60%  { opacity: 1; transform: scale(1.045); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes radioPop {
+      0%   { transform: translateY(2px) scale(0.75); }
+      55%  { transform: translateY(2px) scale(1.18); }
+      100% { transform: translateY(2px) scale(1.06); }
+    }
+    @keyframes tabIconBounce {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.18) translateY(-1px); }
+      100% { transform: scale(1); }
+    }
+    @keyframes hintFadeOut {
+      to { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.985); }
+    }
+
+    .animate-in { animation: panelEnter 0.28s var(--ease) both; }
+    .animate-next { animation: slideFromRight 0.28s var(--ease) both; }
+    .animate-prev { animation: slideFromLeft 0.28s var(--ease) both; }
+
+    /* Ultra-subtle fast cascade inside single-card transitions */
+    .cascade-card .kit-box { animation: staggerRise 0.26s var(--ease) 0.035s both; }
+    .cascade-card .js-talents-slot { animation: staggerRise 0.28s var(--ease) 0.07s both; }
+    .cascade-card .advice-wrap { animation: staggerRise 0.30s var(--ease) 0.105s both; }
+
+    .picked-chip.chip-pop {
+      animation: chipPop 0.30s var(--ease-spring) both;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .hint-bar.closing { animation: hintFadeOut 0.20s var(--ease) forwards; }
 
     @keyframes viewFade {
       from { opacity: 0; transform: translate3d(0, 5px, 0); }
@@ -689,9 +731,18 @@
       transition: opacity 0.24s var(--ease), transform 0.26s var(--ease);
     }
     .t-row:last-child { border-bottom: none; }
-    .t-row:hover { background-color: var(--glass-hover); }
+    @media (hover: hover) {
+      .t-row:hover { background-color: var(--glass-hover); }
+      .g-card:hover { background: rgba(255, 255, 255, 0.058); transform: translateY(-2px); }
+      .se-card { transition: transform 0.22s var(--ease), border-color 0.22s ease, background-color 0.22s ease; }
+      .se-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.052); border-color: var(--border-hi); }
+      .picked-chip { transition: transform 0.18s var(--ease), border-color 0.18s ease; }
+      .picked-chip:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.24); }
+    }
+    .t-row:active { background-color: rgba(255, 255, 255, 0.075); }
     .t-row.selected { background-color: rgba(255, 255, 255, 0.068); }
     .t-row.selected::before { opacity: 1; transform: scaleY(1); }
+    .t-row.just-picked .radio-mark { animation: radioPop 0.34s var(--ease-spring); }
 
     .radio-mark {
       width: 18px;
@@ -792,8 +843,7 @@
       cursor: pointer;
       transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.16s var(--ease);
     }
-    .g-card:hover { background: rgba(255, 255, 255, 0.058); transform: translateY(-1px); }
-    .g-card:active { transform: scale(0.985); }
+    .g-card:active { transform: scale(0.98); }
     .g-card.selected {
       background: rgba(255, 255, 255, 0.088);
       border-color: var(--char-accent, rgba(255, 255, 255, 0.34));
@@ -988,11 +1038,27 @@
       pointer-events: none;
     }
     .mobile-nav-grid {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
+    .mobile-nav-glider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      transition: transform 0.32s var(--ease), width 0.32s var(--ease);
+      will-change: transform, width;
+    }
     .m-tab {
+      position: relative;
+      z-index: 1;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
@@ -1006,15 +1072,12 @@
       font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.14s var(--ease);
+      transition: color 0.2s var(--ease), transform 0.14s var(--ease);
     }
-    .m-tab svg { width: 18px; height: 18px; stroke-width: 1.9; }
-    .m-tab:active { transform: scale(0.93); }
-    .m-tab.active {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: #fff;
-    }
+    .m-tab svg { width: 18px; height: 18px; stroke-width: 1.9; transition: transform 0.24s var(--ease-spring); }
+    .m-tab:active { transform: scale(0.92); }
+    .m-tab.active { color: #fff; }
+    .m-tab.active.icon-pop svg { animation: tabIconBounce 0.34s var(--ease-spring); }
 
     /* Bottom Sheet / Modals (Tap Status Effect + Install Guide) */
     .sheet-backdrop {
@@ -1041,8 +1104,8 @@
       background: rgba(30, 32, 39, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
-      transform: translate3d(0, 26px, 0) scale(0.98);
-      transition: transform 0.28s var(--ease);
+      transform: translate3d(0, 26px, 0) scale(0.97);
+      transition: transform 0.32s var(--ease-spring);
     }
     .sheet-backdrop.open .sheet-panel { transform: translate3d(0, 0, 0) scale(1); }
     @media (min-width: 720px) {
@@ -1253,6 +1316,7 @@
         display: block;
         flex: 1 1 100%;
         min-width: 0;
+        animation: viewFade 0.22s var(--ease) both;
       }
       .topbar.search-open .tool-btn:not(.mobile-search-toggle) {
         display: none;
@@ -1475,7 +1539,8 @@
 
   <!-- Native Mobile Bottom Tab Bar -->
   <nav class="mobile-nav" id="mobileNav" aria-label="Навигация">
-    <div class="mobile-nav-grid">
+    <div class="mobile-nav-grid" id="mobileNavGrid">
+      <div class="mobile-nav-glider" id="mobileNavGlider"></div>
       <button class="m-tab active" data-tab="survivors" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
         <span>Выжившие</span>
@@ -1549,7 +1614,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.1.0";
+    const APP_VERSION = "1.1.1";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -1657,7 +1722,7 @@
       return warns;
     }
 
-    function buildSummaryHtml(item) {
+    function buildSummaryHtml(item, popCol = 0) {
       const buildIds = state.builds[item.id];
       const isBest = JSON.stringify([...buildIds].sort()) === JSON.stringify([...item.bestBuild.ids].sort());
       const isAlt = JSON.stringify([...buildIds].sort()) === JSON.stringify([...item.bestBuild.altIds].sort());
@@ -1674,21 +1739,31 @@
           </div>
         </div>
         <div class="picked-list">
-          ${activeNames.map((n, i) => `<span class="picked-chip"><em>${i === 3 ? "Sig" : "C" + (i + 1)}</em>${n}</span>`).join("")}
+          ${activeNames.map((n, i) => {
+            const shouldPop = popCol === -1 || popCol === (i + 1);
+            const delay = popCol === -1 ? ` style="animation-delay:${i * 35}ms"` : "";
+            return `<span class="picked-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${i === 3 ? "Sig" : "C" + (i + 1)}</em>${n}</span>`;
+          }).join("")}
         </div>
         <p class="advice-body">${hl(isAlt ? item.bestBuild.altReason : item.bestBuild.reason)}</p>
         ${!isAlt ? `<div class="alt-box"><strong>Альтернатива (${item.bestBuild.altTitle}):</strong> ${hl(item.bestBuild.altReason)}</div>` : ""}
       `;
     }
 
-    function patchCardSelection(charId) {
+    function patchCardSelection(charId, changedTalentId = null, popCol = 0) {
       const item = allCharsMap.get(charId);
       const card = document.querySelector(`.char-card[data-char="${charId}"]`);
       if (!card) { render(false); return; }
       const buildSet = new Set(state.builds[charId]);
 
       card.querySelectorAll("[data-tid]").forEach(el => {
-        el.classList.toggle("selected", buildSet.has(el.dataset.tid));
+        const isSel = buildSet.has(el.dataset.tid);
+        el.classList.toggle("selected", isSel);
+        el.classList.remove("just-picked");
+        if (isSel && el.dataset.tid === changedTalentId) {
+          void el.offsetWidth;
+          el.classList.add("just-picked");
+        }
       });
 
       const warnEl = card.querySelector(".js-warn-slot");
@@ -1696,25 +1771,26 @@
       warnEl.innerHTML = warns.length ? `<div class="warn-banner view-fade">⚠️ ${warns.join("<br/>⚠️ ")}</div>` : "";
 
       const buildEl = card.querySelector(".js-build-slot");
-      buildEl.innerHTML = buildSummaryHtml(item);
+      buildEl.innerHTML = buildSummaryHtml(item, popCol);
     }
 
     function toggleTalent(charId, talentId) {
       const item = allCharsMap.get(charId);
       const t = item.talents.find(x => x.id === talentId);
+      if (state.builds[charId].includes(talentId)) return;
       const next = state.builds[charId].filter(id => {
         const cur = item.talents.find(x => x.id === id);
         return cur && cur.col !== t.col;
       });
       next.push(talentId);
       state.builds[charId] = next;
-      patchCardSelection(charId);
+      patchCardSelection(charId, talentId, t.col);
     }
 
     function applyPreset(charId, mode) {
       const item = allCharsMap.get(charId);
       state.builds[charId] = mode === "alt" ? [...item.bestBuild.altIds] : [...item.bestBuild.ids];
-      patchCardSelection(charId);
+      patchCardSelection(charId, null, -1);
     }
 
     function switchViewMode(mode) {
@@ -1817,8 +1893,11 @@
       }).join("") + `</div>`;
     }
 
-    function renderCharacterCard(item, isMask, query, animate) {
+    function renderCharacterCard(item, isMask, query, animate, dir = 0) {
       const warns = getWarnings(item, state.builds[item.id]);
+      const animClass = animate
+        ? (dir > 0 ? "animate-next cascade-card" : dir < 0 ? "animate-prev cascade-card" : "animate-in cascade-card")
+        : "";
 
       const metaTags = isMask
         ? `<span class="meta-tag ${item.speed === "115%" ? "fast" : ""}">Скорость ${item.speed}</span>
@@ -1850,7 +1929,7 @@
            </div>`;
 
       return `
-        <article class="char-card glass-surface ${animate ? "animate-in" : ""}" data-char="${item.id}" style="--char-accent:${item.accent}">
+        <article class="char-card glass-surface ${animClass}" data-char="${item.id}" style="--char-accent:${item.accent}">
           <div class="char-header">
             <div class="char-id-wrap">
               <div class="char-sticker-box" onclick="popSticker(this)">
@@ -1940,8 +2019,18 @@
       }
     }
 
-    function selectChar(isMasks, id) {
+    function selectChar(isMasks, id, explicitDir = 0) {
       const prevShowAll = isMasks ? state.showAllMasks : state.showAllSurvivors;
+      const prevId = isMasks ? state.selectedMask : state.selectedSurvivor;
+
+      let dir = explicitDir;
+      if (!dir && prevId && prevId !== id) {
+        const srcList = isMasks ? D.masks : D.survivors;
+        const a = srcList.findIndex(c => c.id === prevId);
+        const b = srcList.findIndex(c => c.id === id);
+        if (a !== -1 && b !== -1) dir = b > a ? 1 : -1;
+      }
+
       if (isMasks) { state.showAllMasks = false; state.selectedMask = id; }
       else { state.showAllSurvivors = false; state.selectedSurvivor = id; }
 
@@ -1972,7 +2061,7 @@
       centerActiveMobilePill(false);
 
       const item = allCharsMap.get(id);
-      contentEl.innerHTML = renderCharacterCard(item, isMasks, "", true);
+      contentEl.innerHTML = renderCharacterCard(item, isMasks, "", true, dir);
       if (window.scrollY > 4) smoothScrollTo(0);
     }
 
@@ -2149,6 +2238,19 @@
       });
     }
 
+    const mobileNavGlider = document.getElementById("mobileNavGlider");
+    function updateMobileNavGlider(instant) {
+      const active = document.querySelector("#mobileNavGrid .m-tab.active");
+      if (!active || !mobileNavGlider || window.innerWidth > 920) return;
+      if (instant) mobileNavGlider.style.transition = "none";
+      mobileNavGlider.style.width = active.offsetWidth + "px";
+      mobileNavGlider.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+      if (instant) {
+        mobileNavGlider.getBoundingClientRect();
+        mobileNavGlider.style.transition = "";
+      }
+    }
+
     function switchTab(nextTab) {
       if (state.tab === nextTab) {
         smoothScrollTo(0);
@@ -2157,6 +2259,13 @@
       state.tab = nextTab;
       syncActiveTabs();
       updateTabGlider(false);
+      updateMobileNavGlider(false);
+      const activeMob = document.querySelector("#mobileNavGrid .m-tab.active");
+      if (activeMob) {
+        activeMob.classList.remove("icon-pop");
+        void activeMob.offsetWidth;
+        activeMob.classList.add("icon-pop");
+      }
       syncUrlHash();
       render(true);
       smoothScrollTo(0);
@@ -2200,11 +2309,13 @@
       applyHashFromUrl();
       render(true);
       updateTabGlider(false);
+      updateMobileNavGlider(false);
     });
 
     window.addEventListener("resize", () => {
       updateTabGlider(true);
       updateSideGlider(true);
+      updateMobileNavGlider(true);
     }, { passive: true });
 
     // Search + Mobile collapsible search toggle
@@ -2646,7 +2757,10 @@
     }
 
     render(true);
-    requestAnimationFrame(() => updateTabGlider(true));
+    requestAnimationFrame(() => {
+      updateTabGlider(true);
+      updateMobileNavGlider(true);
+    });
 
     // =========================================================================
     // Idle Background GPU Pre-Decode of All 18 WebP Stickers (Zero-Jank Switch)
@@ -2670,11 +2784,19 @@
       setTimeout(prewarmStickers, 450);
     }
 
-    // Release animation class once done so mobile GPU doesn't retain large card layers
+    // Release animation classes once done so mobile GPU never retains large card layers
     document.addEventListener("animationend", e => {
-      if (e.target.classList && e.target.classList.contains("animate-in")) {
-        e.target.classList.remove("animate-in");
+      if (!e.target.classList) return;
+      if (e.target.classList.contains("animate-in") || e.target.classList.contains("animate-next") || e.target.classList.contains("animate-prev")) {
+        e.target.classList.remove("animate-in", "animate-next", "animate-prev");
       }
+      if (e.target.classList.contains("advice-wrap")) {
+        const card = e.target.closest(".cascade-card");
+        if (card) card.classList.remove("cascade-card");
+      }
+      if (e.target.classList.contains("just-picked")) e.target.classList.remove("just-picked");
+      if (e.target.classList.contains("chip-pop")) e.target.classList.remove("chip-pop");
+      if (e.target.classList.contains("icon-pop")) e.target.classList.remove("icon-pop");
     });
 
     // =========================================================================
@@ -2715,7 +2837,8 @@
       if (localStorage.getItem("mc_hint_v1") === "1") hintBar.classList.add("hidden");
     } catch (_) {}
     document.getElementById("hintCloseBtn").addEventListener("click", () => {
-      hintBar.classList.add("hidden");
+      hintBar.classList.add("closing");
+      setTimeout(() => hintBar.classList.add("hidden"), 200);
       try { localStorage.setItem("mc_hint_v1", "1"); } catch (_) {}
     });
 
@@ -2734,7 +2857,7 @@
       const curId = isMasks ? state.selectedMask : state.selectedSurvivor;
       const idx = list.findIndex(c => c.id === curId);
       const next = list[(idx + delta + list.length) % list.length];
-      selectChar(isMasks, next.id);
+      selectChar(isMasks, next.id, delta);
     }
 
     document.addEventListener("keydown", e => {
