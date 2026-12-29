@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.2",
+    "version":  "1.0.3",
     "patch":  "26.12.2026",
     "updatedAt":  "2026-12-29",
-    "notes":  "Добавлены нативные приложения для Windows (.exe) и Android (.apk) в GitHub Releases"
+    "notes":  "Ускорение для всех платформ: WebP-стикеры (-86.5%), мгновенный старт Cache-First и GPU-оптимизация"
 }

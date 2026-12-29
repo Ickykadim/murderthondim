@@ -18,6 +18,8 @@
   <meta property="og:image" content="icons/icon-512.png" />
 
   <link rel="manifest" href="manifest.json" />
+  <link rel="preload" as="script" href="data.js" />
+  <link rel="preload" as="image" href="stickers/mechanic.webp?v=3" type="image/webp" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
@@ -401,14 +403,13 @@
     .speed-chip:active { transform: scale(0.95); }
     .speed-chip.active { background: rgba(255, 255, 255, 0.11); color: #fff; border-color: var(--border-hi); }
 
-    /* Silky Apple-curve entrance animation (GPU transform + opacity only) */
+    /* Silky Apple-curve entrance animation (no permanent will-change VRAM lock) */
     @keyframes panelEnter {
-      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.994); }
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.995); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     .animate-in {
-      animation: panelEnter 0.32s var(--ease) both;
-      will-change: transform, opacity;
+      animation: panelEnter 0.28s var(--ease) both;
     }
 
     @keyframes viewFade {
@@ -906,9 +907,9 @@
       z-index: 60;
       padding: 5px 6px;
       border-radius: 20px;
-      background: rgba(24, 26, 32, 0.84);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      background: rgba(24, 26, 32, 0.88);
+      backdrop-filter: blur(14px) saturate(128%);
+      -webkit-backdrop-filter: blur(14px) saturate(128%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
         0 12px 34px rgba(0, 0, 0, 0.52),
@@ -1473,7 +1474,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.0.2";
+    const APP_VERSION = "1.0.3";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -1739,7 +1740,7 @@
             <div class="char-id-wrap">
               <div class="char-sticker-box" title="Кликни на наклейку :)" onclick="popSticker(this)">
                 <div class="char-sticker-glow"></div>
-                <img class="char-sticker-img" src="stickers/${item.id}.png?v=2" alt="${item.name}" width="92" height="92" decoding="async" />
+                <img class="char-sticker-img" src="stickers/${item.id}.webp?v=3" alt="${item.name}" width="92" height="92" loading="eager" decoding="async" />
               </div>
               <div style="min-width:0">
                 <h2 class="char-title">
@@ -1857,7 +1858,7 @@
 
       const item = allCharsMap.get(id);
       contentEl.innerHTML = renderCharacterCard(item, isMasks, "", true);
-      smoothScrollTo(0);
+      if (window.scrollY > 4) smoothScrollTo(0);
     }
 
     function popSticker(box) {
@@ -1891,7 +1892,7 @@
           style="--item-color:${c.accent}"
           onclick="selectChar(${isMasks},'${c.id}')">
           <span class="side-left">
-            <img class="side-sticker" src="stickers/${c.id}.png?v=2" alt="" width="28" height="28" decoding="async" />
+            <img class="side-sticker" src="stickers/${c.id}.webp?v=3" alt="" width="28" height="28" decoding="async" />
             <span>${c.favorite && !isMasks ? "★ " : ""}${c.name.replace("Mask of ", "")}</span>
           </span>
           <span class="side-sub ${isMasks ? "" : "hide-mobile"}">${isMasks ? c.speed : c.ru}</span>
@@ -2525,6 +2526,35 @@
 
     render(true);
     requestAnimationFrame(() => updateTabGlider(true));
+
+    // =========================================================================
+    // Idle Background GPU Pre-Decode of All 18 WebP Stickers (Zero-Jank Switch)
+    // =========================================================================
+    const prewarmStickers = () => {
+      const ids = [...D.survivors, ...D.masks].map(c => c.id);
+      let idx = 0;
+      const step = () => {
+        if (idx >= ids.length) return;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = `stickers/${ids[idx++]}.webp?v=3`;
+        if (img.decode) img.decode().catch(() => {});
+        setTimeout(step, 35);
+      };
+      step();
+    };
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(prewarmStickers, { timeout: 1400 });
+    } else {
+      setTimeout(prewarmStickers, 450);
+    }
+
+    // Release animation class once done so mobile GPU doesn't retain large card layers
+    document.addEventListener("animationend", e => {
+      if (e.target.classList && e.target.classList.contains("animate-in")) {
+        e.target.classList.remove("animate-in");
+      }
+    });
 
     // =========================================================================
     // Mobile Floating Dock Auto-Hide on Scroll Down / Instant Reveal on Scroll Up

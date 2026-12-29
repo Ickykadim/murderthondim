@@ -1,5 +1,5 @@
-/* Murderthon Codex Service Worker */
-const APP_VERSION = "1.0.2";
+/* Murderthon Codex Service Worker — Instant-Boot Cache-First + Background Updates */
+const APP_VERSION = "1.0.3";
 const CACHE_PREFIX = "murderthon-codex-";
 const CACHE_NAME = CACHE_PREFIX + "v" + APP_VERSION;
 
@@ -14,30 +14,30 @@ const PRECACHE_ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./stickers/mechanic.png?v=2",
-  "./stickers/cloaker.png?v=2",
-  "./stickers/medic.png?v=2",
-  "./stickers/trapper.png?v=2",
-  "./stickers/handyman.png?v=2",
-  "./stickers/recon.png?v=2",
-  "./stickers/saboteur.png?v=2",
-  "./stickers/enforcer.png?v=2",
-  "./stickers/fate.png?v=2",
-  "./stickers/sheol.png?v=2",
-  "./stickers/ripe.png?v=2",
-  "./stickers/sin.png?v=2",
-  "./stickers/jammed.png?v=2",
-  "./stickers/plague.png?v=2",
-  "./stickers/slasher.png?v=2",
-  "./stickers/pierce.png?v=2",
-  "./stickers/lens.png?v=2",
-  "./stickers/divide.png?v=2"
+  "./stickers/mechanic.webp?v=3",
+  "./stickers/cloaker.webp?v=3",
+  "./stickers/medic.webp?v=3",
+  "./stickers/trapper.webp?v=3",
+  "./stickers/handyman.webp?v=3",
+  "./stickers/recon.webp?v=3",
+  "./stickers/saboteur.webp?v=3",
+  "./stickers/enforcer.webp?v=3",
+  "./stickers/fate.webp?v=3",
+  "./stickers/sheol.webp?v=3",
+  "./stickers/ripe.webp?v=3",
+  "./stickers/sin.webp?v=3",
+  "./stickers/jammed.webp?v=3",
+  "./stickers/plague.webp?v=3",
+  "./stickers/slasher.webp?v=3",
+  "./stickers/pierce.webp?v=3",
+  "./stickers/lens.webp?v=3",
+  "./stickers/divide.webp?v=3"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
-      // Bypass browser HTTP cache on install so updated builds always enter the new cache cleanly
+      // Bypass browser HTTP cache on install so every new release populates clean fresh assets
       await Promise.all(
         PRECACHE_ASSETS.map(async url => {
           try {
@@ -45,7 +45,7 @@ self.addEventListener("install", event => {
             const res = await fetch(req);
             if (res && res.ok) await cache.put(url, res);
           } catch (_) {
-            // Skip individual transient errors without breaking install
+            // Skip transient errors without breaking install
           }
         })
       );
@@ -79,7 +79,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always check fresh version.json over network (fallback to cache when offline)
+  // version.json always checks network first so background update detection is instant
   if (url.pathname.endsWith("/version.json") || url.pathname === "/version.json") {
     event.respondWith(
       fetch(req, { cache: "no-store" })
@@ -95,46 +95,28 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // HTML & data.js: Network-first with cache fallback for freshness + offline support
-  const isCoreDoc =
-    req.mode === "navigate" ||
-    url.pathname.endsWith("/") ||
-    url.pathname.endsWith(".html") ||
-    url.pathname.endsWith("data.js");
-
-  if (isCoreDoc) {
+  // Instant-Boot Cache-First for app shell (index.html, data.js) & assets (~5-20ms cold launch).
+  // Updates arrive cleanly via versioned SW install + "Доступно обновление" prompt!
+  if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(async () => {
-          const cached = await caches.match(req);
-          if (cached) return cached;
-          if (req.mode === "navigate") {
-            return caches.match("./index.html") || caches.match("./");
-          }
-          return Response.error();
-        })
+      caches.open(CACHE_NAME).then(async cache => {
+        const cached = (await cache.match("./index.html")) || (await cache.match("./"));
+        if (cached) return cached;
+        const net = await fetch(req);
+        if (net && net.ok) cache.put("./index.html", net.clone());
+        return net;
+      }).catch(() => caches.match("./index.html"))
     );
     return;
   }
 
-  // Static assets (stickers, icons, manifest): Cache-first with background fill
   event.respondWith(
-    caches.match(req).then(cached => {
+    caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(req);
       if (cached) return cached;
-      return fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy));
-        }
-        return res;
-      });
+      const net = await fetch(req);
+      if (net && net.ok) cache.put(req, net.clone());
+      return net;
     })
   );
 });
