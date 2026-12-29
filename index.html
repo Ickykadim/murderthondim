@@ -105,10 +105,24 @@
       transition: opacity 0.5s var(--ease);
       will-change: opacity;
       background-image:
-        radial-gradient(940px 620px at 12% -6%, rgba(248, 113, 113, 0.075), transparent 62%),
-        radial-gradient(760px 520px at 86% 12%, rgba(192, 132, 252, 0.036), transparent 60%);
+        radial-gradient(940px 620px at 12% -6%, rgba(248, 113, 113, 0.055), transparent 62%),
+        radial-gradient(760px 520px at 86% 12%, rgba(192, 132, 252, 0.03), transparent 60%);
     }
     body.mode-masks .bg-layer-masks { opacity: 1; }
+
+    /* Ultra-soft dynamic top spotlight tinted to active character accent (5-7% over graphite) */
+    .bg-layer-accent {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-color: var(--ambient-accent, #d4d4d8);
+      opacity: var(--ambient-opacity, 0.068);
+      -webkit-mask-image: radial-gradient(760px 480px at 18% -4%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(760px 480px at 18% -4%, #000 0%, transparent 72%);
+      transition: background-color 0.55s var(--ease), opacity 0.45s var(--ease);
+    }
 
     /* Live frosted glass for sticky layers where scrolling content passes behind */
     .glass-live {
@@ -432,7 +446,63 @@
     .side-item:hover .side-sticker { transform: scale(1.09); }
     .side-item.active .side-sticker { transform: scale(1.07); }
     .side-sub { font-size: 11.8px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+    .side-star { color: #ecd08b; font-size: 11.5px; margin-right: 3px; }
     .side-divider { height: 1px; background: var(--border-soft); margin: 10px 8px; }
+
+    /* Cross-tab smart search hits bar */
+    .search-hits-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.036);
+      border: 1px solid var(--border);
+      font-size: 12.6px;
+      color: var(--muted);
+    }
+    .search-hits-label { margin-right: 4px; color: var(--text-body); font-weight: 550; }
+    .hit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-body);
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease);
+    }
+    .hit-pill:hover { background: rgba(255, 255, 255, 0.09); color: #fff; border-color: var(--border-hi); }
+    .hit-pill:active { transform: scale(0.96); }
+    .hit-pill.active { background: rgba(255, 255, 255, 0.13); color: #fff; border-color: var(--border-hi); }
+    .hit-pill.has-hits:not(.active) { border-color: rgba(143, 209, 180, 0.34); color: var(--pos); background: rgba(143, 209, 180, 0.08); }
+    .hit-pill.zero { opacity: 0.45; cursor: default; }
+    .hit-pill .hc {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    mark.q-mark {
+      background: rgba(236, 208, 139, 0.22);
+      color: #f6e7be;
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+
+    @keyframes statusJumpPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(236, 208, 139, 0.55); background: rgba(236, 208, 139, 0.28); color: #fff; }
+      60%  { box-shadow: 0 0 0 7px rgba(236, 208, 139, 0); background: rgba(236, 208, 139, 0.20); }
+      100% { box-shadow: 0 0 0 0 rgba(236, 208, 139, 0); }
+    }
+    .hl-stat.status-pulse { animation: statusJumpPulse 1.15s var(--ease) 2; }
+    .t-row.row-pulse, .g-card.row-pulse { animation: statusJumpPulse 1.1s var(--ease) 1; }
 
     .speed-row { display: flex; gap: 4px; padding: 0 4px 10px; }
     .speed-chip {
@@ -604,6 +674,36 @@
       flex-wrap: wrap;
     }
     .char-title .ru { color: var(--muted); font-weight: 400; font-size: 18px; }
+    .fav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-spring);
+    }
+    .fav-btn svg { width: 15px; height: 15px; transition: transform 0.26s var(--ease-spring); }
+    .fav-btn:hover { color: #ecd08b; border-color: rgba(236, 208, 139, 0.34); background: rgba(236, 208, 139, 0.08); }
+    .fav-btn:active { transform: scale(0.9); }
+    .fav-btn.is-fav {
+      color: #ecd08b;
+      background: rgba(236, 208, 139, 0.13);
+      border-color: rgba(236, 208, 139, 0.36);
+    }
+    .fav-btn.is-fav svg { fill: #ecd08b; }
+    @keyframes starPop {
+      0%   { transform: scale(0.75); }
+      55%  { transform: scale(1.26) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .fav-btn.star-pop svg { animation: starPop 0.36s var(--ease-spring); }
     .char-role { margin-top: 6px; color: var(--text-body); }
     .char-meta-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .meta-tag {
@@ -848,6 +948,11 @@
       background: rgba(255, 255, 255, 0.088);
       border-color: var(--char-accent, rgba(255, 255, 255, 0.34));
     }
+    .g-card.g-dim { opacity: 0.34; filter: saturate(0.6); }
+    .g-card.g-hit {
+      border-color: rgba(236, 208, 139, 0.45);
+      background: rgba(236, 208, 139, 0.065);
+    }
     .g-card p { margin: 6px 0 0; font-size: 13px; color: var(--text-body); line-height: 1.5; }
 
     /* Advice & Build Section */
@@ -869,9 +974,9 @@
     }
     .advice-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; color: #f3f4f6; }
 
-    .preset-switch { display: flex; gap: 5px; }
+    .preset-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .p-btn {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
@@ -879,11 +984,25 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s var(--ease);
     }
-    .p-btn:hover { color: #fff; }
+    .p-btn:hover { color: #fff; border-color: var(--border-hi); }
     .p-btn:active { transform: scale(0.95); }
     .p-btn.active { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: var(--border-hi); }
+    .p-btn.custom-pill {
+      cursor: default;
+      color: var(--pos);
+      background: rgba(143, 209, 180, 0.10);
+      border-color: rgba(143, 209, 180, 0.30);
+    }
+    .p-btn.copy-build-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-body);
+    }
+    .p-btn.copy-build-btn svg { width: 12.5px; height: 12.5px; }
 
     .picked-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .picked-chip {
@@ -960,6 +1079,41 @@
     }
     .se-card h4 span { font-size: 12px; color: var(--muted); font-weight: 400; }
     .se-card p { margin: 0; font-size: 13.5px; color: var(--text-body); }
+    .owner-row {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .owner-row-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: var(--muted);
+      margin-right: 3px;
+    }
+    .owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-body);
+      font-size: 11.8px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease);
+    }
+    .owner-chip:hover { background: rgba(255, 255, 255, 0.11); border-color: var(--border-hi); color: #fff; }
+    .owner-chip:active { transform: scale(0.95); }
+    .owner-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--oc, #d4d4d8); flex-shrink: 0; }
+    .owner-cnt { font-size: 10.6px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 
     .patch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .simple-table { width: 100%; border-collapse: collapse; }
@@ -1099,6 +1253,9 @@
     .sheet-panel {
       width: 100%;
       max-width: 460px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       border-radius: 20px;
       padding: 18px 20px 20px;
       background: rgba(30, 32, 39, 0.96);
@@ -1107,7 +1264,23 @@
       transform: translate3d(0, 26px, 0) scale(0.97);
       transition: transform 0.32s var(--ease-spring);
     }
+    .sheet-panel.dragging { transition: none !important; }
     .sheet-backdrop.open .sheet-panel { transform: translate3d(0, 0, 0) scale(1); }
+    .sheet-owners {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .sheet-owners:empty { display: none; }
+    .sheet-owners-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .sheet-owners-list { display: flex; flex-wrap: wrap; gap: 6px; }
     @media (min-width: 720px) {
       .sheet-backdrop { align-items: center; }
     }
@@ -1257,7 +1430,29 @@
     .mini-toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
     footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 28px; padding: 0 8px; }
-    .footer-ver { margin-top: 6px; font-size: 11.5px; opacity: 0.78; }
+    .footer-ver {
+      margin-top: 8px;
+      font-size: 11.8px;
+      opacity: 0.85;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+    .footer-check-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .footer-check-btn:hover { background: rgba(255, 255, 255, 0.10); color: #fff; border-color: var(--border-hi); }
+    .footer-check-btn:disabled { opacity: 0.55; cursor: wait; }
 
     /* =====================================================================
        MOBILE & TABLET RESPONSIVE LAYOUT (<= 920px & <= 640px & landscape)
@@ -1481,6 +1676,7 @@
 <body>
   <div class="bg-layer"></div>
   <div class="bg-layer-masks"></div>
+  <div class="bg-layer-accent" id="bgAccent"></div>
 
   <div class="shell">
     <header class="topbar glass-live" id="topbar">
@@ -1533,7 +1729,10 @@
 
     <footer>
       <div>Murderthon Codex · 8 Выживших (96 талантов) · 10 Масок (120 талантов) · 21 статус-эффект</div>
-      <div class="footer-ver" id="footerVer"></div>
+      <div class="footer-ver">
+        <span id="footerVer"></span>
+        <button class="footer-check-btn" id="checkUpdateBtn" type="button">Проверить обновления</button>
+      </div>
     </footer>
   </div>
 
@@ -1575,6 +1774,7 @@
         <span class="sheet-badge" id="sheetKind"></span>
       </div>
       <p class="sheet-desc" id="sheetDesc"></p>
+      <div class="sheet-owners" id="sheetOwners"></div>
       <div class="sheet-actions">
         <button class="sheet-btn ghost" id="sheetAllStatusesBtn" type="button">Все статусы</button>
         <button class="sheet-btn" id="sheetCloseBtn" type="button">Понятно</button>
@@ -1614,16 +1814,18 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.1.1";
+    const APP_VERSION = "1.2.0";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
-    document.getElementById("footerVer").textContent = `Версия приложения v${APP_VERSION} · Патч от ${D.meta.updatedAt} · Тапни или наведи на любой статус для пояснения`;
+    document.getElementById("footerVer").textContent = `Версия v${APP_VERSION} · Патч от ${D.meta.updatedAt}`;
 
     const allCharsMap = new Map();
     const survivorIdSet = new Set(D.survivors.map(s => s.id));
     const maskIdSet = new Set(D.masks.map(m => m.id));
     [...D.survivors, ...D.masks].forEach(c => allCharsMap.set(c.id, c));
+
+    const DEFAULT_SURV_FAVS = D.survivors.filter(s => s.favorite).map(s => s.id);
 
     const state = {
       tab: "survivors",
@@ -1635,31 +1837,185 @@
       viewMode: "table",
       search: "",
       largeText: false,
-      builds: {}
+      builds: {},
+      favorites: {
+        survivors: [...DEFAULT_SURV_FAVS],
+        masks: []
+      }
     };
-
-    try {
-      state.largeText = localStorage.getItem("mc_large_text") === "1";
-    } catch (_) {}
 
     allCharsMap.forEach(c => { state.builds[c.id] = [...c.bestBuild.ids]; });
 
-    // Restore deep-link from URL hash (#survivors/mechanic, #masks/slasher, #statuses, #patch)
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function isSameBuild(a, b) {
+      if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+      const sa = [...a].sort();
+      const sb = [...b].sort();
+      return sa.every((v, i) => v === sb[i]);
+    }
+
+    function isValidBuild(item, ids) {
+      if (!item || !Array.isArray(ids) || ids.length !== 4) return false;
+      const cols = new Set();
+      for (const id of ids) {
+        const t = item.talents.find(x => x.id === id);
+        if (!t || cols.has(t.col)) return false;
+        cols.add(t.col);
+      }
+      return cols.size === 4;
+    }
+
+    function orderedBuildIds(item, ids) {
+      return [1, 2, 3, 4]
+        .map(col => item.talents.find(t => t.col === col && ids.includes(t.id)))
+        .filter(Boolean)
+        .map(t => t.id);
+    }
+
+    // Restore saved user preferences, favorites & custom builds from localStorage
+    (function restoreLocalPreferences() {
+      try {
+        state.largeText = localStorage.getItem("mc_large_text") === "1";
+
+        const savedView = localStorage.getItem("mc_view_mode");
+        if (savedView === "table" || savedView === "grid") state.viewMode = savedView;
+
+        const savedLast = JSON.parse(localStorage.getItem("mc_last_state") || "null");
+        if (savedLast && typeof savedLast === "object") {
+          if (["survivors", "masks", "statuses", "patch"].includes(savedLast.tab)) state.tab = savedLast.tab;
+          if (savedLast.selectedSurvivor && survivorIdSet.has(savedLast.selectedSurvivor)) state.selectedSurvivor = savedLast.selectedSurvivor;
+          if (savedLast.selectedMask && maskIdSet.has(savedLast.selectedMask)) state.selectedMask = savedLast.selectedMask;
+          if (["all", "115%", "110%"].includes(savedLast.maskSpeedFilter)) state.maskSpeedFilter = savedLast.maskSpeedFilter;
+        }
+
+        const savedFavs = JSON.parse(localStorage.getItem("mc_favs_v1") || "null");
+        if (savedFavs && typeof savedFavs === "object") {
+          if (Array.isArray(savedFavs.survivors)) {
+            state.favorites.survivors = savedFavs.survivors.filter(id => survivorIdSet.has(id));
+          }
+          if (Array.isArray(savedFavs.masks)) {
+            state.favorites.masks = savedFavs.masks.filter(id => maskIdSet.has(id));
+          }
+        }
+
+        const savedBuilds = JSON.parse(localStorage.getItem("mc_builds_v1") || "null");
+        if (savedBuilds && typeof savedBuilds === "object") {
+          for (const [cid, ids] of Object.entries(savedBuilds)) {
+            const item = allCharsMap.get(cid);
+            if (item && isValidBuild(item, ids)) {
+              state.builds[cid] = orderedBuildIds(item, ids);
+            }
+          }
+        }
+      } catch (_) {}
+    })();
+
+    function saveLastState() {
+      try {
+        localStorage.setItem("mc_last_state", JSON.stringify({
+          tab: state.tab,
+          selectedSurvivor: state.selectedSurvivor,
+          selectedMask: state.selectedMask,
+          maskSpeedFilter: state.maskSpeedFilter
+        }));
+      } catch (_) {}
+    }
+
+    function saveFavs() {
+      try {
+        localStorage.setItem("mc_favs_v1", JSON.stringify(state.favorites));
+      } catch (_) {}
+    }
+
+    function saveBuilds() {
+      try {
+        const customOnly = {};
+        allCharsMap.forEach((item, cid) => {
+          if (!isSameBuild(state.builds[cid], item.bestBuild.ids)) {
+            customOnly[cid] = orderedBuildIds(item, state.builds[cid]);
+          }
+        });
+        localStorage.setItem("mc_builds_v1", JSON.stringify(customOnly));
+      } catch (_) {}
+    }
+
+    function isFav(isMasks, id) {
+      return (isMasks ? state.favorites.masks : state.favorites.survivors).includes(id);
+    }
+
+    function getOrderedList(isMasks, ignoreSpeedFilter = false) {
+      let source = isMasks ? D.masks : D.survivors;
+      if (isMasks && !ignoreSpeedFilter && state.maskSpeedFilter !== "all") {
+        source = source.filter(m => m.speed === state.maskSpeedFilter);
+      }
+      const favSet = new Set(isMasks ? state.favorites.masks : state.favorites.survivors);
+      const favs = source.filter(c => favSet.has(c.id));
+      const rest = source.filter(c => !favSet.has(c.id));
+      return { favs, rest, all: [...favs, ...rest] };
+    }
+
+    function buildHashFor(tab, id) {
+      let h = "#" + tab;
+      if ((tab === "survivors" || tab === "masks") && id) {
+        h += "/" + id;
+        const item = allCharsMap.get(id);
+        if (item && !isSameBuild(state.builds[id], item.bestBuild.ids)) {
+          h += "?b=" + orderedBuildIds(item, state.builds[id]).join(",");
+        }
+      }
+      return h;
+    }
+
+    let loadedSharedBuild = false;
+
+    // Restore deep-link from URL hash (#survivors/mechanic?b=id1,id2,id3,id4)
     function applyHashFromUrl() {
-      const raw = (location.hash || "").replace(/^#\/?/, "").trim().toLowerCase();
+      const raw = (location.hash || "").replace(/^#\/?/, "").trim();
       if (!raw) return;
-      const parts = raw.split("/");
+      const qIdx = raw.indexOf("?");
+      const pathPart = (qIdx === -1 ? raw : raw.slice(0, qIdx)).toLowerCase();
+      const queryPart = qIdx === -1 ? "" : raw.slice(qIdx + 1);
+      const parts = pathPart.split("/");
       const tab = parts[0];
       const id = parts[1];
-      if (["survivors", "masks", "statuses", "patch"].includes(tab)) {
-        state.tab = tab;
-        if (tab === "survivors" && id && survivorIdSet.has(id)) {
-          state.selectedSurvivor = id;
-          state.showAllSurvivors = false;
+      if (!["survivors", "masks", "statuses", "patch"].includes(tab)) return;
+
+      state.tab = tab;
+      let targetChar = null;
+      if (tab === "survivors" && id && survivorIdSet.has(id)) {
+        state.selectedSurvivor = id;
+        state.showAllSurvivors = false;
+        targetChar = allCharsMap.get(id);
+      }
+      if (tab === "masks" && id && maskIdSet.has(id)) {
+        state.selectedMask = id;
+        state.showAllMasks = false;
+        targetChar = allCharsMap.get(id);
+        if (targetChar && state.maskSpeedFilter !== "all" && targetChar.speed !== state.maskSpeedFilter) {
+          state.maskSpeedFilter = "all";
         }
-        if (tab === "masks" && id && maskIdSet.has(id)) {
-          state.selectedMask = id;
-          state.showAllMasks = false;
+      }
+
+      if (targetChar && queryPart) {
+        const params = new URLSearchParams(queryPart);
+        const rawBuild = params.get("b");
+        if (rawBuild) {
+          const ids = rawBuild.split(",").map(s => s.trim()).filter(Boolean);
+          if (isValidBuild(targetChar, ids)) {
+            state.builds[targetChar.id] = orderedBuildIds(targetChar, ids);
+            loadedSharedBuild = true;
+          }
         }
       }
     }
@@ -1667,10 +2023,11 @@
     function syncUrlHash() {
       try {
         let next = "#" + state.tab;
-        if (state.tab === "survivors" && !state.showAllSurvivors) next += "/" + state.selectedSurvivor;
-        else if (state.tab === "masks" && !state.showAllMasks) next += "/" + state.selectedMask;
+        if (state.tab === "survivors" && !state.showAllSurvivors) next = buildHashFor("survivors", state.selectedSurvivor);
+        else if (state.tab === "masks" && !state.showAllMasks) next = buildHashFor("masks", state.selectedMask);
         if (location.hash !== next) history.replaceState(null, "", next);
       } catch (_) {}
+      saveLastState();
     }
 
     applyHashFromUrl();
@@ -1686,25 +2043,134 @@
     const STAT_RE = /\b(Vulnerable|Exhaustion|Broken|Hindered|Undetectable|Blindness|Endurance|Haste|Bloodlust|Oblivious|Paranoid|Mangled|Hemorrhage|Incapacitated|Claustrophobic|Wire-Frame|Overtime|Lingered|Cuffed|Madness|Dread)\b/g;
     const NUM_RE = /([+\-]?\d[\d,]*(?:\.\d+)?(?:%|с| studs\/s| studs|×|°)?)/g;
 
+    // Precompute reverse index: status key -> characters that inflict/use/mention it
+    const statusOwners = {};
+    Object.keys(statusLookup).forEach(k => { statusOwners[k] = []; });
+
+    function collectStatusesFromText(text, countsMap) {
+      if (!text) return;
+      STAT_RE.lastIndex = 0;
+      let m;
+      while ((m = STAT_RE.exec(text)) !== null) {
+        const key = m[1].toLowerCase();
+        countsMap.set(key, (countsMap.get(key) || 0) + 1);
+      }
+    }
+
+    function indexCharacterStatuses(item, isMask) {
+      const seenPerUnit = new Map();
+      const units = [];
+      if (item.gadget) {
+        units.push((item.gadget.stats || []).join(" ") + " " + (item.gadget.bullets || []).join(" "));
+      }
+      if (item.kit) {
+        units.push((item.kit.ability || "") + " " + (item.kit.perk || ""));
+      }
+      item.talents.forEach(t => {
+        const flags = (t.flags || []).includes("exhaustion") ? " Exhaustion" : "";
+        units.push(t.desc + flags);
+      });
+      units.forEach(u => {
+        const unitHits = new Map();
+        collectStatusesFromText(u, unitHits);
+        unitHits.forEach((_, key) => {
+          seenPerUnit.set(key, (seenPerUnit.get(key) || 0) + 1);
+        });
+      });
+      seenPerUnit.forEach((count, key) => {
+        if (statusOwners[key]) {
+          statusOwners[key].push({
+            id: item.id,
+            name: item.name.replace("Mask of ", ""),
+            ru: item.ru,
+            isMask,
+            accent: item.accent,
+            count
+          });
+        }
+      });
+    }
+
+    D.survivors.forEach(s => indexCharacterStatuses(s, false));
+    D.masks.forEach(m => indexCharacterStatuses(m, true));
+    Object.values(statusOwners).forEach(list => {
+      list.sort((a, b) => (b.count - a.count) || (Number(a.isMask) - Number(b.isMask)));
+    });
+
+    function renderOwnerChips(statusKey) {
+      const owners = statusOwners[statusKey] || [];
+      if (!owners.length) return "";
+      return owners.map(o => `
+        <button class="owner-chip" type="button" style="--oc:${o.accent}"
+          onclick="jumpToCharStatus(${o.isMask},'${o.id}','${statusKey}')">
+          <span class="owner-dot"></span>
+          <span>${o.name}</span>
+          ${o.count > 1 ? `<span class="owner-cnt">×${o.count}</span>` : ""}
+        </button>`).join("");
+    }
+
     function wrapStatuses(str) {
       return str.replace(STAT_RE, m => `<span class="hl-stat" data-status="${m.toLowerCase()}" role="button" tabindex="0">${m}</span>`);
     }
 
-    function hl(text) {
+    function hl(text, query = "") {
       if (text == null) return "";
-      if (hlCache.has(text)) return hlCache.get(text);
-      const parts = String(text).split(/(\{\+[^}]+\}|\{-[^}]+\})/g);
-      const out = parts.map(part => {
-        if (part.startsWith("{+") && part.endsWith("}")) {
-          return `<span class="hl-pos">${wrapStatuses(part.slice(2, -1))}</span>`;
-        }
-        if (part.startsWith("{-") && part.endsWith("}")) {
-          return `<span class="hl-neg">${wrapStatuses(part.slice(2, -1))}</span>`;
-        }
-        return wrapStatuses(part.replace(NUM_RE, '<span class="hl-num">$1</span>'));
+      let out;
+      if (hlCache.has(text)) {
+        out = hlCache.get(text);
+      } else {
+        const parts = String(text).split(/(\{\+[^}]+\}|\{-[^}]+\})/g);
+        out = parts.map(part => {
+          if (part.startsWith("{+") && part.endsWith("}")) {
+            return `<span class="hl-pos">${wrapStatuses(part.slice(2, -1))}</span>`;
+          }
+          if (part.startsWith("{-") && part.endsWith("}")) {
+            return `<span class="hl-neg">${wrapStatuses(part.slice(2, -1))}</span>`;
+          }
+          return wrapStatuses(part.replace(NUM_RE, '<span class="hl-num">$1</span>'));
+        }).join("");
+        hlCache.set(text, out);
+      }
+      return markQueryInHtml(out, query);
+    }
+
+    function markQueryInHtml(html, query) {
+      const q = (query || "").trim();
+      if (q.length < 2) return html;
+      const re = new RegExp(`(${escapeRegExp(q)})`, "gi");
+      return html.split(/(<[^>]+>)/g).map(seg => {
+        if (!seg || seg.startsWith("<")) return seg;
+        return seg.replace(re, '<mark class="q-mark">$1</mark>');
       }).join("");
-      hlCache.set(text, out);
-      return out;
+    }
+
+    function markPlain(text, query) {
+      const safe = escapeHtml(text == null ? "" : text);
+      return markQueryInHtml(safe, query);
+    }
+
+    // Dynamic ambient top spotlight color matching active character
+    const bgAccentEl = document.getElementById("bgAccent");
+    function updateAmbientAccent() {
+      if (!bgAccentEl) return;
+      const q = state.search.trim();
+      if (state.tab === "survivors" && !state.showAllSurvivors && !q) {
+        const c = allCharsMap.get(state.selectedSurvivor);
+        if (c) {
+          bgAccentEl.style.setProperty("--ambient-accent", c.accent);
+          bgAccentEl.style.setProperty("--ambient-opacity", "0.068");
+          return;
+        }
+      } else if (state.tab === "masks" && !state.showAllMasks && !q) {
+        const c = allCharsMap.get(state.selectedMask);
+        if (c) {
+          bgAccentEl.style.setProperty("--ambient-accent", c.accent);
+          bgAccentEl.style.setProperty("--ambient-opacity", "0.072");
+          return;
+        }
+      }
+      bgAccentEl.style.setProperty("--ambient-accent", "#d4d4d8");
+      bgAccentEl.style.setProperty("--ambient-opacity", "0.03");
     }
 
     function getWarnings(item, buildIds) {
@@ -1724,18 +2190,28 @@
 
     function buildSummaryHtml(item, popCol = 0) {
       const buildIds = state.builds[item.id];
-      const isBest = JSON.stringify([...buildIds].sort()) === JSON.stringify([...item.bestBuild.ids].sort());
-      const isAlt = JSON.stringify([...buildIds].sort()) === JSON.stringify([...item.bestBuild.altIds].sort());
+      const isBest = isSameBuild(buildIds, item.bestBuild.ids);
+      const isAlt = isSameBuild(buildIds, item.bestBuild.altIds);
+      const isCustom = !isBest && !isAlt;
       const activeNames = [1, 2, 3, 4].map(c => {
         const f = item.talents.find(t => t.col === c && buildIds.includes(t.id));
         return f ? f.name : "—";
       });
+      const heading = isCustom
+        ? "Свой билд"
+        : (isAlt ? "Альтернатива: " + item.bestBuild.altTitle : "Лучший билд: " + item.bestBuild.title);
+
       return `
         <div class="advice-head">
-          <h3>${isAlt ? "Альтернатива: " + item.bestBuild.altTitle : "Лучший билд: " + item.bestBuild.title}</h3>
+          <h3>${heading}</h3>
           <div class="preset-switch">
-            <button class="p-btn ${isBest ? "active" : ""}" onclick="applyPreset('${item.id}','best')">Лучший</button>
-            <button class="p-btn ${isAlt ? "active" : ""}" onclick="applyPreset('${item.id}','alt')">Альт.</button>
+            <button class="p-btn ${isBest ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','best')">Лучший</button>
+            <button class="p-btn ${isAlt ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','alt')">Альт.</button>
+            ${isCustom ? `<span class="p-btn custom-pill">Свой</span>` : ""}
+            <button class="p-btn copy-build-btn" type="button" title="Скопировать билд и ссылку для Discord/Telegram" onclick="copyBuildText('${item.id}')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Копировать</span>
+            </button>
           </div>
         </div>
         <div class="picked-list">
@@ -1748,6 +2224,44 @@
         <p class="advice-body">${hl(isAlt ? item.bestBuild.altReason : item.bestBuild.reason)}</p>
         ${!isAlt ? `<div class="alt-box"><strong>Альтернатива (${item.bestBuild.altTitle}):</strong> ${hl(item.bestBuild.altReason)}</div>` : ""}
       `;
+    }
+
+    async function copyBuildText(charId) {
+      const item = allCharsMap.get(charId);
+      if (!item) return;
+      const isMask = maskIdSet.has(charId);
+      const buildIds = state.builds[charId];
+      const isBest = isSameBuild(buildIds, item.bestBuild.ids);
+      const isAlt = isSameBuild(buildIds, item.bestBuild.altIds);
+      const label = isBest ? `Лучший билд (${item.bestBuild.title})` : isAlt ? `Альтернатива (${item.bestBuild.altTitle})` : "Свой билд";
+      const slots = ["Core 1", "Core 2", "Core 3", "Signature"];
+      const lines = [
+        `${item.name} (${item.ru}) — ${label}`,
+        ...[1, 2, 3, 4].map((c, idx) => {
+          const t = item.talents.find(x => x.col === c && buildIds.includes(x.id));
+          return `• ${slots[idx]}: ${t ? t.name + (t.ru ? " (" + t.ru + ")" : "") : "—"}`;
+        })
+      ];
+      const hash = buildHashFor(isMask ? "masks" : "survivors", charId);
+      if (location.protocol.startsWith("http")) {
+        lines.push(location.origin + location.pathname + hash);
+      }
+      const payload = lines.join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(payload);
+          showMiniToast("Билд и ссылка скопированы");
+          return;
+        } catch (_) {}
+      }
+      if (window.AndroidBridge && typeof window.AndroidBridge.share === "function") {
+        try {
+          window.AndroidBridge.share(`${item.name} — Murderthon Codex`, payload, location.origin + location.pathname + hash);
+          return;
+        } catch (_) {}
+      }
+      showMiniToast("Не удалось скопировать в буфер");
     }
 
     function patchCardSelection(charId, changedTalentId = null, popCol = 0) {
@@ -1783,19 +2297,49 @@
         return cur && cur.col !== t.col;
       });
       next.push(talentId);
-      state.builds[charId] = next;
+      state.builds[charId] = orderedBuildIds(item, next);
+      saveBuilds();
+      syncUrlHash();
       patchCardSelection(charId, talentId, t.col);
     }
 
     function applyPreset(charId, mode) {
       const item = allCharsMap.get(charId);
       state.builds[charId] = mode === "alt" ? [...item.bestBuild.altIds] : [...item.bestBuild.ids];
+      saveBuilds();
+      syncUrlHash();
       patchCardSelection(charId, null, -1);
+    }
+
+    function toggleFavorite(isMasks, id) {
+      const key = isMasks ? "masks" : "survivors";
+      const list = state.favorites[key];
+      const idx = list.indexOf(id);
+      let added = false;
+      if (idx === -1) {
+        list.push(id);
+        added = true;
+      } else {
+        list.splice(idx, 1);
+      }
+      saveFavs();
+      render(false);
+      const btn = document.querySelector(`.char-card[data-char="${id}"] .fav-btn`);
+      if (btn) {
+        btn.classList.remove("star-pop");
+        void btn.offsetWidth;
+        btn.classList.add("star-pop");
+      }
+      const item = allCharsMap.get(id);
+      if (item) {
+        showMiniToast(added ? `★ ${item.name.replace("Mask of ", "")} закреплён в избранном` : `${item.name.replace("Mask of ", "")} убран из избранного`);
+      }
     }
 
     function switchViewMode(mode) {
       if (state.viewMode === mode) return;
       state.viewMode = mode;
+      try { localStorage.setItem("mc_view_mode", mode); } catch (_) {}
       const q = state.search.trim().toLowerCase();
       document.querySelectorAll(".char-card[data-char]").forEach(card => {
         const item = allCharsMap.get(card.dataset.char);
@@ -1833,10 +2377,16 @@
       return `<span class="t-cat" style="--cat-c:${m.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.d}"/></svg><span>${tag}</span></span>`;
     }
 
+    function talentMatches(t, q) {
+      return (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag).toLowerCase().includes(q);
+    }
+
     function renderTalents(item, query) {
       const buildIds = state.builds[item.id];
-      const q = (query || "").toLowerCase();
+      const q = (query || "").trim().toLowerCase();
       const colNames = ["Core 1", "Core 2", "Core 3", "Signature"];
+      const charNameHit = q && (item.name + " " + item.ru + " " + item.role).toLowerCase().includes(q);
+      const filterByTalent = Boolean(q && !charNameHit);
 
       if (state.viewMode === "grid") {
         return `<div class="grid-4x3">` + [1, 2, 3, 4].map(c => {
@@ -1846,16 +2396,18 @@
               <div class="g-head">${colNames[c - 1]}</div>
               ${list.map(t => {
                 const sel = buildIds.includes(t.id);
+                const hit = filterByTalent && talentMatches(t, q);
+                const dim = filterByTalent && !hit;
                 const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">Exh</span>` : "";
                 return `
-                  <div class="g-card ${sel ? "selected" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
+                  <div class="g-card ${sel ? "selected" : ""} ${hit ? "g-hit" : ""} ${dim ? "g-dim" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
                     <div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">
-                      <span class="t-name" style="font-size:13.5px">${t.name}</span>
+                      <span class="t-name" style="font-size:13.5px">${markPlain(t.name, q)}</span>
                       <span class="t-lv">Lv ${t.lv}</span>
                     </div>
-                    ${t.ru ? `<div class="t-ru" style="margin-top:2px">${t.ru}</div>` : ""}
+                    ${t.ru ? `<div class="t-ru" style="margin-top:2px">${markPlain(t.ru, q)}</div>` : ""}
                     <div class="t-badges" style="margin-top:5px">${catBadge(t.tag)}${exh}</div>
-                    <p>${hl(t.desc)}</p>
+                    <p>${hl(t.desc, q)}</p>
                   </div>`;
               }).join("")}
             </div>`;
@@ -1864,8 +2416,8 @@
 
       return `<div class="slot-groups">` + [1, 2, 3, 4].map(c => {
         let group = item.talents.filter(t => t.col === c);
-        if (q && !(item.name + " " + item.ru).toLowerCase().includes(q)) {
-          group = group.filter(t => (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
+        if (filterByTalent) {
+          group = group.filter(t => talentMatches(t, q));
         }
         if (!group.length) return "";
         return `
@@ -1882,11 +2434,11 @@
                   <span class="radio-mark">✓</span>
                   <span class="t-lv">Lv ${t.lv}</span>
                   <div class="t-name-col">
-                    <span class="t-name">${t.name}</span>
-                    ${t.ru ? `<span class="t-ru">${t.ru}</span>` : ""}
+                    <span class="t-name">${markPlain(t.name, q)}</span>
+                    ${t.ru ? `<span class="t-ru">${markPlain(t.ru, q)}</span>` : ""}
                     <div class="t-badges">${catBadge(t.tag)}${exh}</div>
                   </div>
-                  <div class="t-desc">${hl(t.desc)}</div>
+                  <div class="t-desc">${hl(t.desc, q)}</div>
                 </div>`;
             }).join("")}
           </div>`;
@@ -1895,6 +2447,7 @@
 
     function renderCharacterCard(item, isMask, query, animate, dir = 0) {
       const warns = getWarnings(item, state.builds[item.id]);
+      const fav = isFav(isMask, item.id);
       const animClass = animate
         ? (dir > 0 ? "animate-next cascade-card" : dir < 0 ? "animate-prev cascade-card" : "animate-in cascade-card")
         : "";
@@ -1903,29 +2456,29 @@
         ? `<span class="meta-tag ${item.speed === "115%" ? "fast" : ""}">Скорость ${item.speed}</span>
            <span class="meta-tag">${item.cost}</span>
            <span class="meta-tag">${item.diff}</span>
-           <span class="meta-tag patch">${hl(item.patchTag)}</span>`
+           <span class="meta-tag patch">${hl(item.patchTag, query)}</span>`
         : `<span class="meta-tag">${item.unlock}</span>
-           <span class="meta-tag patch">${hl(item.patchTag)}</span>`;
+           <span class="meta-tag patch">${hl(item.patchTag, query)}</span>`;
 
       const kitHtml = isMask
         ? `<div class="kit-box">
              <div class="kit-mask-grid">
                <div>
                  <div class="k-label">Способности</div>
-                 <p class="k-text">${hl(item.kit.ability)}</p>
+                 <p class="k-text">${hl(item.kit.ability, query)}</p>
                </div>
                <div>
                  <div class="k-label">Пассивный перк</div>
-                 <p class="k-text">${hl(item.kit.perk)}</p>
+                 <p class="k-text">${hl(item.kit.perk, query)}</p>
                </div>
              </div>
            </div>`
         : `<div class="kit-box">
              <div class="kit-top">
-               <div class="kit-name">${item.gadget.name} <span>· ${item.gadget.ru}</span></div>
-               <div class="kit-chips">${item.gadget.stats.map(st => `<span class="kit-chip">${hl(st)}</span>`).join("")}</div>
+               <div class="kit-name">${markPlain(item.gadget.name, query)} <span>· ${markPlain(item.gadget.ru, query)}</span></div>
+               <div class="kit-chips">${item.gadget.stats.map(st => `<span class="kit-chip">${hl(st, query)}</span>`).join("")}</div>
              </div>
-             <ul class="kit-bullets">${item.gadget.bullets.map(b => `<li>${hl(b)}</li>`).join("")}</ul>
+             <ul class="kit-bullets">${item.gadget.bullets.map(b => `<li>${hl(b, query)}</li>`).join("")}</ul>
            </div>`;
 
       return `
@@ -1938,10 +2491,16 @@
               </div>
               <div style="min-width:0">
                 <h2 class="char-title">
-                  <span>${item.favorite ? "★ " : ""}${item.name}</span>
-                  <span class="ru">${item.ru}</span>
+                  <button class="fav-btn ${fav ? "is-fav" : ""}" type="button"
+                    onclick="toggleFavorite(${isMask},'${item.id}')"
+                    title="${fav ? "Убрать из избранного" : "Закрепить в избранном ★"}"
+                    aria-label="${fav ? "Убрать из избранного" : "Добавить в избранное"}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                  <span>${markPlain(item.name, query)}</span>
+                  <span class="ru">${markPlain(item.ru, query)}</span>
                 </h2>
-                <div class="char-role">${item.role}</div>
+                <div class="char-role">${markPlain(item.role, query)}</div>
                 <div class="char-meta-row">${metaTags}</div>
               </div>
             </div>
@@ -1965,15 +2524,15 @@
               <div class="tactic-stack">
                 <div>
                   <div class="t-sec-title ok">Как играть</div>
-                  <div class="t-sec-body">${hl(item.analysis.playstyle)}</div>
+                  <div class="t-sec-body">${hl(item.analysis.playstyle, query)}</div>
                 </div>
                 <div>
                   <div class="t-sec-title">Матчапы и контрпики</div>
-                  <div class="t-sec-body">${hl(item.analysis.matchups)}</div>
+                  <div class="t-sec-body">${hl(item.analysis.matchups, query)}</div>
                 </div>
                 <div>
                   <div class="t-sec-title no">Главная ошибка</div>
-                  <div class="t-sec-body">${hl(item.analysis.mistake)}</div>
+                  <div class="t-sec-body">${hl(item.analysis.mistake, query)}</div>
                 </div>
               </div>
             </div>
@@ -1985,9 +2544,71 @@
       if (!q) return true;
       const base = (item.name + " " + item.ru + " " + item.role + " " + item.patchTag).toLowerCase();
       if (base.includes(q)) return true;
-      if (item.gadget && (item.gadget.name + " " + item.gadget.bullets.join(" ")).toLowerCase().includes(q)) return true;
+      if (item.gadget && (item.gadget.name + " " + item.gadget.ru + " " + item.gadget.bullets.join(" ")).toLowerCase().includes(q)) return true;
       if (item.kit && (item.kit.ability + " " + item.kit.perk).toLowerCase().includes(q)) return true;
-      return item.talents.some(t => (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
+      return item.talents.some(t => talentMatches(t, q));
+    }
+
+    function countPatchHits(q) {
+      if (!q) return 0;
+      let n = 0;
+      const p = D.patchNotes;
+      if ((p.title + " " + p.subtitle + " " + D.meta.promo).toLowerCase().includes(q)) n++;
+      p.highlights.forEach(h => {
+        if (h.title.toLowerCase().includes(q)) n++;
+        h.items.forEach(i => { if (i.toLowerCase().includes(q)) n++; });
+      });
+      p.balanceTable.forEach(r => {
+        if ((r.area + " " + r.change).toLowerCase().includes(q)) n++;
+      });
+      return n;
+    }
+
+    function countSearchHits(q) {
+      const sCount = D.survivors.filter(s => matchesSearch(s, q)).length;
+      const mCount = D.masks.filter(m => matchesSearch(m, q)).length;
+      const allSt = [...D.statusEffects.buffs, ...D.statusEffects.debuffs, ...D.statusEffects.unique];
+      const stCount = allSt.filter(x => (x.name + " " + x.ru + " " + x.desc).toLowerCase().includes(q)).length;
+      const pCount = countPatchHits(q);
+      return { survivors: sCount, masks: mCount, statuses: stCount, patch: pCount };
+    }
+
+    function jumpSearchTab(nextTab) {
+      if (state.tab === nextTab) return;
+      state.tab = nextTab;
+      syncActiveTabs();
+      updateTabGlider(false);
+      updateMobileNavGlider(false);
+      syncUrlHash();
+      render(false);
+      smoothScrollTo(0);
+    }
+
+    function renderSearchHitsBar(q) {
+      if (!q) return "";
+      const hits = countSearchHits(q);
+      const defs = [
+        { tab: "survivors", label: "Выжившие", count: hits.survivors },
+        { tab: "masks", label: "Маски", count: hits.masks },
+        { tab: "statuses", label: "Статусы", count: hits.statuses },
+        { tab: "patch", label: "Патч 26.12", count: hits.patch }
+      ];
+      return `
+        <div class="search-hits-bar view-fade">
+          <span class="search-hits-label">Найдено по «${escapeHtml(state.search.trim())}»:</span>
+          ${defs.map(d => {
+            const active = state.tab === d.tab;
+            const cls = [
+              "hit-pill",
+              active ? "active" : "",
+              d.count > 0 ? "has-hits" : "zero"
+            ].filter(Boolean).join(" ");
+            return `<button class="${cls}" type="button" ${d.count === 0 && !active ? "disabled" : ""} onclick="jumpSearchTab('${d.tab}')">
+              <span>${d.label}</span>
+              <span class="hc">${d.count}</span>
+            </button>`;
+          }).join("")}
+        </div>`;
     }
 
     function centerActiveMobilePill(instant) {
@@ -2025,15 +2646,16 @@
 
       let dir = explicitDir;
       if (!dir && prevId && prevId !== id) {
-        const srcList = isMasks ? D.masks : D.survivors;
-        const a = srcList.findIndex(c => c.id === prevId);
-        const b = srcList.findIndex(c => c.id === id);
+        const ordered = getOrderedList(isMasks).all;
+        const a = ordered.findIndex(c => c.id === prevId);
+        const b = ordered.findIndex(c => c.id === id);
         if (a !== -1 && b !== -1) dir = b > a ? 1 : -1;
       }
 
       if (isMasks) { state.showAllMasks = false; state.selectedMask = id; }
       else { state.showAllSurvivors = false; state.selectedSurvivor = id; }
 
+      const hadSearch = Boolean(state.search);
       if (state.search) {
         state.search = "";
         searchInput.value = "";
@@ -2041,10 +2663,11 @@
       }
 
       syncUrlHash();
+      updateAmbientAccent();
 
       const contentEl = document.getElementById("rosterContent");
       const layoutEl = document.getElementById("rosterLayout");
-      if (!contentEl || !layoutEl) { render(true); return; }
+      if (!contentEl || !layoutEl || hadSearch) { render(true); return; }
 
       layoutEl.classList.remove("multi-mode");
       document.querySelectorAll(".sidebar .side-item").forEach(btn => {
@@ -2065,6 +2688,58 @@
       if (window.scrollY > 4) smoothScrollTo(0);
     }
 
+    function jumpToCharStatus(isMask, charId, statusKey) {
+      closeStatusSheet();
+      state.search = "";
+      searchInput.value = "";
+      searchWrap.classList.remove("has-value");
+      state.tab = isMask ? "masks" : "survivors";
+      if (isMask) {
+        state.selectedMask = charId;
+        state.showAllMasks = false;
+        const item = allCharsMap.get(charId);
+        if (item && state.maskSpeedFilter !== "all" && item.speed !== state.maskSpeedFilter) {
+          state.maskSpeedFilter = "all";
+        }
+      } else {
+        state.selectedSurvivor = charId;
+        state.showAllSurvivors = false;
+      }
+      syncActiveTabs();
+      updateTabGlider(false);
+      updateMobileNavGlider(false);
+      syncUrlHash();
+      render(true);
+
+      requestAnimationFrame(() => {
+        const card = document.querySelector(`.char-card[data-char="${charId}"]`);
+        if (!card) return;
+        const selector = statusKey === "exhaustion"
+          ? `.hl-stat[data-status="exhaustion"], .t-exh`
+          : `.hl-stat[data-status="${statusKey}"]`;
+        const badges = card.querySelectorAll(selector);
+        badges.forEach(b => {
+          b.classList.add("status-pulse");
+          const row = b.closest(".t-row, .g-card");
+          if (row) row.classList.add("row-pulse");
+        });
+        const firstTarget = badges[0] ? (badges[0].closest(".t-row, .g-card, .kit-box") || badges[0]) : null;
+        if (firstTarget) {
+          const rect = firstTarget.getBoundingClientRect();
+          if (rect.top < 70 || rect.bottom > window.innerHeight - 60) {
+            smoothScrollTo(Math.max(0, window.scrollY + rect.top - 110));
+          }
+        } else {
+          smoothScrollTo(0);
+        }
+        setTimeout(() => {
+          card.querySelectorAll(".status-pulse, .row-pulse").forEach(el => {
+            el.classList.remove("status-pulse", "row-pulse");
+          });
+        }, 2500);
+      });
+    }
+
     function popSticker(box) {
       const img = box.querySelector(".char-sticker-img");
       if (!img) return;
@@ -2082,39 +2757,45 @@
 
     function renderRoster(isMasks, animate) {
       const q = state.search.trim().toLowerCase();
-      let source = isMasks ? D.masks : D.survivors;
-      if (isMasks && state.maskSpeedFilter !== "all") {
-        source = source.filter(m => m.speed === state.maskSpeedFilter);
-      }
+      const ordered = getOrderedList(isMasks, Boolean(q));
+      const source = ordered.all;
+      const favs = ordered.favs;
+      const rest = ordered.rest;
 
       const selectedId = isMasks ? state.selectedMask : state.selectedSurvivor;
       const showAll = isMasks ? state.showAllMasks : state.showAllSurvivors;
 
-      const makeItem = c => `
-        <button class="side-item ${!showAll && !q && selectedId === c.id ? "active" : ""}"
-          data-cid="${c.id}"
-          style="--item-color:${c.accent}"
-          onclick="selectChar(${isMasks},'${c.id}')">
-          <span class="side-left">
-            <img class="side-sticker" src="stickers/${c.id}.webp?v=4" alt="" width="28" height="28" decoding="async" />
-            <span>${c.favorite && !isMasks ? "★ " : ""}${c.name.replace("Mask of ", "")}</span>
-          </span>
-          <span class="side-sub ${isMasks ? "" : "hide-mobile"}">${isMasks ? c.speed : c.ru}</span>
-        </button>`;
+      const makeItem = c => {
+        const fav = isFav(isMasks, c.id);
+        return `
+          <button class="side-item ${!showAll && !q && selectedId === c.id ? "active" : ""}"
+            data-cid="${c.id}"
+            style="--item-color:${c.accent}"
+            onclick="selectChar(${isMasks},'${c.id}')">
+            <span class="side-left">
+              <img class="side-sticker" src="stickers/${c.id}.webp?v=4" alt="" width="28" height="28" decoding="async" />
+              <span>${fav ? '<span class="side-star">★</span>' : ""}${c.name.replace("Mask of ", "")}</span>
+            </span>
+            <span class="side-sub ${isMasks ? "" : "hide-mobile"}">${isMasks ? c.speed : c.ru}</span>
+          </button>`;
+      };
+
+      const groupedListHtml = favs.length && rest.length
+        ? `<div class="side-label">★ Избранные · ${favs.length}</div>
+           <div class="side-list">${favs.map(makeItem).join("")}</div>
+           <div class="side-divider"></div>
+           <div class="side-label">${isMasks ? "Остальные Маски" : "Остальные классы"}</div>
+           <div class="side-list">${rest.map(makeItem).join("")}</div>`
+        : `<div class="side-label">${isMasks ? "Маски" : "Классы"} · ${source.length}</div>
+           <div class="side-list">${source.map(makeItem).join("")}</div>`;
 
       let sidebarContent = "";
       if (!isMasks) {
-        const favs = source.filter(s => s.favorite);
-        const rest = source.filter(s => !s.favorite);
         sidebarContent = `
           <div class="side-inner">
             <div class="side-glider" id="sideGlider"></div>
             <div class="side-scroll-row">
-              <div class="side-label">★ Приоритетные</div>
-              <div class="side-list">${favs.map(makeItem).join("")}</div>
-              <div class="side-divider"></div>
-              <div class="side-label">Остальные классы</div>
-              <div class="side-list">${rest.map(makeItem).join("")}</div>
+              ${groupedListHtml}
               <div class="side-divider"></div>
               <button id="showAllBtn" class="side-item ${showAll ? "active" : ""}" style="--item-color:#d4d4d8" onclick="toggleShowAll(false)">
                 <span class="side-left"><span>${showAll ? "По одному" : "Все (8)"}</span></span>
@@ -2127,13 +2808,12 @@
             <div class="side-glider" id="sideGlider"></div>
             <div class="side-label">Скорость</div>
             <div class="speed-row">
-              <button class="speed-chip ${state.maskSpeedFilter === "all" ? "active" : ""}" onclick="state.maskSpeedFilter='all';render(true)">Все · 10</button>
+              <button class="speed-chip ${state.maskSpeedFilter === "all" ? "active" : ""}" onclick="state.maskSpeedFilter='all';syncUrlHash();render(true)">Все · 10</button>
               <button class="speed-chip ${state.maskSpeedFilter === "115%" ? "active" : ""}" onclick="state.maskSpeedFilter='115%';if(!D.masks.filter(m=>m.speed==='115%').some(m=>m.id===state.selectedMask))state.selectedMask='ripe';syncUrlHash();render(true)">115%</button>
               <button class="speed-chip ${state.maskSpeedFilter === "110%" ? "active" : ""}" onclick="state.maskSpeedFilter='110%';if(!D.masks.filter(m=>m.speed==='110%').some(m=>m.id===state.selectedMask))state.selectedMask='slasher';syncUrlHash();render(true)">110%</button>
             </div>
             <div class="side-scroll-row">
-              <div class="side-label">Маски · ${source.length}</div>
-              <div class="side-list">${source.map(makeItem).join("")}</div>
+              ${groupedListHtml}
               <div class="side-divider"></div>
               <button id="showAllBtn" class="side-item ${showAll ? "active" : ""}" style="--item-color:#d4d4d8" onclick="toggleShowAll(true)">
                 <span class="side-left"><span>${showAll ? "По одной" : "Показать всех"}</span></span>
@@ -2151,11 +2831,13 @@
       }
 
       const isMulti = visible.length > 1;
+      const hitsBar = renderSearchHitsBar(q);
       const content = visible.length
         ? visible.map(c => renderCharacterCard(c, isMasks, q, animate && !isMulti)).join("")
-        : `<div class="char-card glass-surface">По запросу «${state.search}» ничего не найдено.</div>`;
+        : `<div class="char-card glass-surface">В разделе «${isMasks ? "Маски" : "Выжившие"}» по запросу «${escapeHtml(state.search.trim())}» совпадений нет — переключись на вкладку с цифрой выше.</div>`;
 
       return `
+        ${hitsBar}
         <div id="rosterLayout" class="layout ${isMulti ? "multi-mode" : ""}">
           <aside class="sidebar glass-live">${sidebarContent}</aside>
           <div id="rosterContent">${content}</div>
@@ -2170,49 +2852,60 @@
         { title: "Дебаффы (Debuffs)", color: "#d8a0be", items: filterList(D.statusEffects.debuffs) },
         { title: "Уникальные эффекты Масок (Unique)", color: "#cbb0e8", items: filterList(D.statusEffects.unique) }
       ];
+      const totalVisible = sections.reduce((acc, s) => acc + s.items.length, 0);
       return `
         <div class="single-col">
+          ${renderSearchHitsBar(q)}
           <section class="char-card glass-surface ${animate ? "animate-in" : ""}" style="--char-accent:#d4d4d8">
             <div class="char-header" style="margin-bottom:8px">
               <div>
                 <h2 class="char-title">Статус-эффекты <span class="ru">21 эффект из клиента игры</span></h2>
-                <div class="char-role">Работают и как быстрые подсказки: наведи мышкой на ПК или тапни по выделенному статусу на телефоне.</div>
+                <div class="char-role">Нажми на любого персонажа под статусом, чтобы сразу перейти к его талантам с этим эффектом.</div>
               </div>
             </div>
-            ${sections.map(sec => sec.items.length ? `
-              <div class="se-sec" style="color:${sec.color}">
-                <span class="side-dot" style="background:${sec.color}"></span>
-                ${sec.title} · ${sec.items.length}
-              </div>
-              <div class="se-grid">
-                ${sec.items.map(s => `
-                  <div class="se-card" style="border-left: 2px solid ${sec.color}">
-                    <h4>${s.name} <span>${s.ru}</span></h4>
-                    <p>${hl(s.desc)}</p>
-                  </div>`).join("")}
-              </div>` : "").join("")}
+            ${totalVisible === 0
+              ? `<p style="color:var(--muted);margin:14px 0 4px">Среди статусов по запросу «${escapeHtml(state.search.trim())}» совпадений нет — проверь другие разделы выше.</p>`
+              : sections.map(sec => sec.items.length ? `
+                <div class="se-sec" style="color:${sec.color}">
+                  <span class="side-dot" style="background:${sec.color}"></span>
+                  ${sec.title} · ${sec.items.length}
+                </div>
+                <div class="se-grid">
+                  ${sec.items.map(s => {
+                    const key = s.name.toLowerCase();
+                    const ownersHtml = renderOwnerChips(key);
+                    return `
+                      <div class="se-card" style="border-left: 2px solid ${sec.color}">
+                        <h4>${markPlain(s.name, q)} <span>${markPlain(s.ru, q)}</span></h4>
+                        <p>${hl(s.desc, q)}</p>
+                        ${ownersHtml ? `<div class="owner-row"><span class="owner-row-label">У кого:</span>${ownersHtml}</div>` : ""}
+                      </div>`;
+                  }).join("")}
+                </div>` : "").join("")}
           </section>
         </div>`;
     }
 
     function renderPatch(animate) {
+      const q = state.search.trim().toLowerCase();
       const p = D.patchNotes;
       return `
         <div class="single-col">
+          ${renderSearchHitsBar(q)}
           <section class="char-card glass-surface ${animate ? "animate-in" : ""}" style="--char-accent:#d4d4d8">
             <div class="char-header">
               <div>
-                <h2 class="char-title">❄️ ${p.title}</h2>
-                <div class="char-role">${p.subtitle}</div>
-                <div class="char-meta-row"><span class="meta-tag">🎁 ${hl(D.meta.promo)}</span></div>
+                <h2 class="char-title">❄️ ${markPlain(p.title, q)}</h2>
+                <div class="char-role">${markPlain(p.subtitle, q)}</div>
+                <div class="char-meta-row"><span class="meta-tag">🎁 ${hl(D.meta.promo, q)}</span></div>
               </div>
             </div>
 
             <div class="patch-grid">
               ${p.highlights.map(h => `
                 <div class="kit-box" style="margin-bottom:0">
-                  <div class="kit-top"><div class="kit-name">${h.title}</div></div>
-                  <ul class="kit-bullets">${h.items.map(i => `<li>${hl(i)}</li>`).join("")}</ul>
+                  <div class="kit-top"><div class="kit-name">${markPlain(h.title, q)}</div></div>
+                  <ul class="kit-bullets">${h.items.map(i => `<li>${hl(i, q)}</li>`).join("")}</ul>
                 </div>`).join("")}
             </div>
 
@@ -2222,8 +2915,8 @@
                 <tbody>
                   ${p.balanceTable.map(r => `
                     <tr>
-                      <td><strong style="color:#f3f4f6">${r.area}</strong></td>
-                      <td style="color:var(--text-body)">${hl(r.change)}</td>
+                      <td><strong style="color:#f3f4f6">${markPlain(r.area, q)}</strong></td>
+                      <td style="color:var(--text-body)">${hl(r.change, q)}</td>
                     </tr>`).join("")}
                 </tbody>
               </table>
@@ -2276,6 +2969,7 @@
       document.body.classList.toggle("large-text", state.largeText);
       sizeBtn.classList.toggle("active", state.largeText);
       syncActiveTabs();
+      updateAmbientAccent();
       const app = document.getElementById("app");
       if (state.tab === "survivors") app.innerHTML = renderRoster(false, animate);
       else if (state.tab === "masks") app.innerHTML = renderRoster(true, animate);
@@ -2368,7 +3062,7 @@
     });
 
     // =========================================================================
-    // Subtle Toast + Share Link
+    // Subtle Toast + Share Link (encodes custom build automatically!)
     // =========================================================================
     const miniToast = document.getElementById("miniToast");
     let miniToastTimer = null;
@@ -2382,11 +3076,16 @@
     document.getElementById("shareBtn").addEventListener("click", async () => {
       syncUrlHash();
       const url = location.href;
-      const shareData = {
-        title: "Murderthon Codex",
-        text: "Справочник по Murderthon: Выжившие, Маски, Статусы и билды",
-        url
-      };
+      let shareText = "Справочник по Murderthon: Выжившие, Маски, Статусы и билды";
+      if (state.tab === "survivors" && !state.showAllSurvivors) {
+        const c = allCharsMap.get(state.selectedSurvivor);
+        if (c) shareText = `Билд на ${c.name} (${c.ru}) — Murderthon Codex`;
+      } else if (state.tab === "masks" && !state.showAllMasks) {
+        const c = allCharsMap.get(state.selectedMask);
+        if (c) shareText = `Билд на ${c.name} (${c.ru}) — Murderthon Codex`;
+      }
+      const shareData = { title: "Murderthon Codex", text: shareText, url };
+
       if (window.AndroidBridge && typeof window.AndroidBridge.share === "function") {
         try {
           window.AndroidBridge.share(shareData.title, shareData.text, shareData.url);
@@ -2404,7 +3103,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
           await navigator.clipboard.writeText(url);
-          showMiniToast("Ссылка скопирована");
+          showMiniToast(url.includes("?b=") ? "Ссылка с твоим билдом скопирована" : "Ссылка скопирована");
           return;
         } catch (_) {}
       }
@@ -2455,7 +3154,6 @@
     if (!reduceMotion) {
       window.addEventListener("wheel", e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        // Let modal/sheet or horizontal scrollers scroll natively
         if (e.target.closest(".sheet-backdrop.open") || e.target.closest(".side-scroll-row")) return;
         e.preventDefault();
         if (!scrollRaf) {
@@ -2532,6 +3230,7 @@
     const sheetSub = document.getElementById("sheetSub");
     const sheetKind = document.getElementById("sheetKind");
     const sheetDesc = document.getElementById("sheetDesc");
+    const sheetOwners = document.getElementById("sheetOwners");
 
     function openStatusSheet(key) {
       const info = statusLookup[key];
@@ -2544,14 +3243,77 @@
       sheetKind.style.color = info.color;
       sheetKind.style.borderColor = info.color + "55";
       sheetDesc.innerHTML = hl(info.desc);
+
+      const chips = renderOwnerChips(key);
+      sheetOwners.innerHTML = chips
+        ? `<div class="sheet-owners-title">Встречается у персонажей</div><div class="sheet-owners-list">${chips}</div>`
+        : "";
+
+      const panel = statusSheet.querySelector(".sheet-panel");
+      if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
+      statusSheet.style.opacity = "";
       statusSheet.classList.add("open");
       statusSheet.setAttribute("aria-hidden", "false");
     }
 
     function closeStatusSheet() {
+      const panel = statusSheet.querySelector(".sheet-panel");
+      if (panel) panel.style.transform = "";
+      statusSheet.style.opacity = "";
       statusSheet.classList.remove("open");
       statusSheet.setAttribute("aria-hidden", "true");
     }
+
+    // Native pull-down-to-dismiss gesture for mobile bottom sheets
+    function attachSheetSwipe(backdropEl, closeFn) {
+      const panel = backdropEl.querySelector(".sheet-panel");
+      if (!panel) return;
+      let startY = 0, startTime = 0, curDy = 0, dragging = false;
+
+      panel.addEventListener("touchstart", e => {
+        if (window.innerWidth >= 720 || e.touches.length !== 1) return;
+        if (panel.scrollTop > 2) return;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+        curDy = 0;
+        dragging = true;
+      }, { passive: true });
+
+      panel.addEventListener("touchmove", e => {
+        if (!dragging || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0) {
+          if (curDy > 0) {
+            curDy = 0;
+            panel.style.transform = "";
+            backdropEl.style.opacity = "";
+          }
+          return;
+        }
+        curDy = dy;
+        panel.classList.add("dragging");
+        panel.style.transform = `translate3d(0, ${dy}px, 0)`;
+        backdropEl.style.opacity = String(Math.max(0.25, 1 - dy / 340));
+      }, { passive: true });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        panel.classList.remove("dragging");
+        const velocity = curDy / Math.max(1, Date.now() - startTime);
+        if (curDy > 76 || velocity > 0.48) {
+          closeFn();
+        } else {
+          panel.style.transform = "";
+          backdropEl.style.opacity = "";
+        }
+        curDy = 0;
+      };
+      panel.addEventListener("touchend", endDrag, { passive: true });
+      panel.addEventListener("touchcancel", endDrag, { passive: true });
+    }
+
+    attachSheetSwipe(statusSheet, closeStatusSheet);
 
     // Capture click on .hl-stat BEFORE row onclick so tapping a status never toggles a talent!
     document.addEventListener("click", e => {
@@ -2596,9 +3358,14 @@
     let deferredInstallPrompt = null;
 
     function closeInstallModal() {
+      const panel = installModal.querySelector(".sheet-panel");
+      if (panel) panel.style.transform = "";
+      installModal.style.opacity = "";
       installModal.classList.remove("open");
       installModal.setAttribute("aria-hidden", "true");
     }
+    attachSheetSwipe(installModal, closeInstallModal);
+
     document.getElementById("installModalClose").addEventListener("click", closeInstallModal);
     installModal.addEventListener("click", e => {
       if (e.target === installModal) closeInstallModal();
@@ -2656,12 +3423,15 @@
           <li>Все патчи и обновления Murderthon подтягиваются автоматически без переустановки приложения.</li>`;
       }
       renderInstallDownloads();
+      const panel = installModal.querySelector(".sheet-panel");
+      if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
+      installModal.style.opacity = "";
       installModal.classList.add("open");
       installModal.setAttribute("aria-hidden", "false");
     });
 
     // =========================================================================
-    // Offline Indicator & Service Worker Auto-Update Engine
+    // Offline Indicator & Service Worker Auto-Update Engine + Manual Check
     // =========================================================================
     function syncOnlineStatus() {
       document.body.classList.toggle("is-offline", !navigator.onLine);
@@ -2669,7 +3439,7 @@
     window.addEventListener("online", () => {
       syncOnlineStatus();
       showMiniToast("Связь восстановлена");
-      checkRemoteUpdates();
+      checkRemoteUpdates(false);
     });
     window.addEventListener("offline", () => {
       syncOnlineStatus();
@@ -2679,6 +3449,7 @@
 
     const updateToast = document.getElementById("updateToast");
     const updateToastSub = document.getElementById("updateToastSub");
+    const checkUpdateBtn = document.getElementById("checkUpdateBtn");
     let waitingWorker = null;
     let swReg = null;
     let refreshing = false;
@@ -2702,23 +3473,46 @@
       }
     });
 
-    async function checkRemoteUpdates() {
-      if (!isHttpHosted || !navigator.onLine) return;
+    async function checkRemoteUpdates(manual = false) {
+      if (!isHttpHosted) {
+        if (manual) showMiniToast(`Локальная копия (v${APP_VERSION})`);
+        return;
+      }
+      if (!navigator.onLine) {
+        if (manual) showMiniToast("Нет сети — проверка недоступна");
+        return;
+      }
+      if (manual && checkUpdateBtn) {
+        checkUpdateBtn.disabled = true;
+        checkUpdateBtn.textContent = "Проверяем…";
+      }
       try {
         if (swReg) await swReg.update();
         const res = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const remote = await res.json();
         if (remote && remote.version && remote.version !== APP_VERSION) {
+          const note = `v${remote.version} · ${remote.notes || "Новые данные"}`;
           if (swReg && swReg.waiting) {
-            showUpdateToast(swReg.waiting, `v${remote.version} · ${remote.notes || "Новые данные"}`);
-          } else if (swReg) {
-            await swReg.update();
+            showUpdateToast(swReg.waiting, note);
           } else {
-            showUpdateToast(null, `v${remote.version} · ${remote.notes || "Новые данные"}`);
+            showUpdateToast(null, note);
           }
+        } else if (manual) {
+          showMiniToast(`Установлена последняя версия (v${APP_VERSION})`);
         }
-      } catch (_) {}
+      } catch (_) {
+        if (manual) showMiniToast("Не удалось проверить обновления");
+      } finally {
+        if (manual && checkUpdateBtn) {
+          checkUpdateBtn.disabled = false;
+          checkUpdateBtn.textContent = "Проверить обновления";
+        }
+      }
+    }
+
+    if (checkUpdateBtn) {
+      checkUpdateBtn.addEventListener("click", () => checkRemoteUpdates(true));
     }
 
     if ("serviceWorker" in navigator && isHttpHosted) {
@@ -2746,9 +3540,10 @@
             });
           });
 
-          // Check for updates whenever the user returns to the installed app
+          // Silent startup version check + check whenever returning to app
+          setTimeout(() => checkRemoteUpdates(false), 1800);
           document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") checkRemoteUpdates();
+            if (document.visibilityState === "visible") checkRemoteUpdates(false);
           });
         } catch (err) {
           console.warn("SW registration skipped:", err);
@@ -2761,6 +3556,9 @@
       updateTabGlider(true);
       updateMobileNavGlider(true);
     });
+    if (loadedSharedBuild) {
+      setTimeout(() => showMiniToast("Загружен билд по ссылке"), 350);
+    }
 
     // =========================================================================
     // Idle Background GPU Pre-Decode of All 18 WebP Stickers (Zero-Jank Switch)
@@ -2797,6 +3595,7 @@
       if (e.target.classList.contains("just-picked")) e.target.classList.remove("just-picked");
       if (e.target.classList.contains("chip-pop")) e.target.classList.remove("chip-pop");
       if (e.target.classList.contains("icon-pop")) e.target.classList.remove("icon-pop");
+      if (e.target.classList.contains("star-pop")) e.target.classList.remove("star-pop");
     });
 
     // =========================================================================
@@ -2849,10 +3648,7 @@
       if (state.tab !== "survivors" && state.tab !== "masks") return;
       const isMasks = state.tab === "masks";
       if ((isMasks && state.showAllMasks) || (!isMasks && state.showAllSurvivors) || state.search.trim()) return;
-      let list = isMasks ? D.masks : D.survivors;
-      if (isMasks && state.maskSpeedFilter !== "all") {
-        list = list.filter(m => m.speed === state.maskSpeedFilter);
-      }
+      const list = getOrderedList(isMasks).all;
       if (list.length < 2) return;
       const curId = isMasks ? state.selectedMask : state.selectedSurvivor;
       const idx = list.findIndex(c => c.id === curId);
