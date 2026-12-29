@@ -302,6 +302,51 @@
     .tool-btn.install-btn:hover { background: rgba(110, 231, 183, 0.16); color: #a7f3d0; }
     .mobile-search-toggle { display: none; }
 
+    /* Dismissible 1-line Newcomer Legend */
+    .hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      margin: -10px 0 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      font-size: 12.6px;
+      line-height: 1.45;
+    }
+    .hint-bar.hidden { display: none; }
+    .hint-bar strong { color: var(--text-body); font-weight: 600; }
+    .hint-kbd {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+    }
+    .hint-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .hint-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .only-mob { display: none; }
+
     /* Two-column Layout */
     .layout {
       display: grid;
@@ -670,15 +715,29 @@
     }
     .t-lv { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
     .t-name-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .t-name { font-weight: 650; color: #f3f4f6; line-height: 1.35; }
-    .t-badges { display: flex; flex-wrap: wrap; gap: 5px; }
-    .t-cat { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .t-name { font-weight: 650; color: #f3f4f6; line-height: 1.32; }
+    .t-ru { font-size: 11.8px; color: var(--muted); line-height: 1.25; font-weight: 450; }
+    .t-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
+    .t-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.8px;
+      color: var(--cat-c, var(--muted));
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      padding: 1px 6px 1px 5px;
+      border-radius: 5px;
+      font-weight: 550;
+      line-height: 1.4;
+    }
+    .t-cat svg { width: 11px; height: 11px; flex-shrink: 0; opacity: 0.9; }
     .t-exh {
       font-size: 10.5px;
-      color: #fde68a;
-      background: rgba(252, 211, 77, 0.1);
-      padding: 0 6px;
-      border-radius: 4px;
+      color: #ecd08b;
+      background: rgba(236, 208, 139, 0.10);
+      padding: 1px 6px;
+      border-radius: 5px;
       font-weight: 600;
     }
     .t-desc { color: var(--text-body); }
@@ -1200,6 +1259,9 @@
       }
 
       .mobile-nav { display: block; }
+      .only-desk { display: none; }
+      .only-mob { display: inline; }
+      .hint-bar { margin: 0 0 10px; font-size: 12px; padding: 8px 11px; }
       .update-toast {
         left: 12px;
         right: 12px;
@@ -1395,6 +1457,14 @@
       </div>
     </header>
 
+    <div class="hint-bar" id="hintBar">
+      <div>
+        <span class="only-desk">💡 Нажми на талант, чтобы примерить билд · Наведи/нажми на любой статус для пояснения · <span class="hint-kbd">Q</span> <span class="hint-kbd">E</span> или <span class="hint-kbd">←</span> <span class="hint-kbd">→</span> листают персонажей · <span class="hint-kbd">/</span> поиск · <strong>10 studs ≈ 3 шага</strong></span>
+        <span class="only-mob">💡 Тап по таланту — примерить билд · Тап по статусу — пояснение · Свайп влево/вправо листает персонажей · <strong>10 studs ≈ 3 шага</strong></span>
+      </div>
+      <button class="hint-close" id="hintCloseBtn" type="button" aria-label="Скрыть подсказку" title="Скрыть навсегда">✕</button>
+    </div>
+
     <main id="app"></main>
 
     <footer>
@@ -1479,7 +1549,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.0.4";
+    const APP_VERSION = "1.1.0";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -1663,6 +1733,30 @@
       });
     }
 
+    const CAT_META = {
+      Repair:      { c: "#e4c385", d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" },
+      Aura:        { c: "#9ec5e8", d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" },
+      Info:        { c: "#9ec5e8", d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" },
+      Stealth:     { c: "#c4a8e6", d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94 M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19 M1 1l22 22" },
+      Speed:       { c: "#8fd1b4", d: "M13 2 3 14h9l-1 8 10-12h-9l1-8Z" },
+      Healing:     { c: "#8fd1b4", d: "M12 5v14 M5 12h14" },
+      Recovery:    { c: "#9dd4c2", d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" },
+      Rescue:      { c: "#9dd4c2", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" },
+      Gadget:      { c: "#dfc189", d: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" },
+      Ability:     { c: "#dfc189", d: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" },
+      Chase:       { c: "#dfb0a8", d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 8v4l3 2" },
+      Debuff:      { c: "#d8a0be", d: "M12 3v14 M6 11l6 6 6-6 M5 21h14" },
+      Slowdown:    { c: "#d8a0be", d: "M6 2h12 M6 22h12 M7 2v4a5 5 0 0 0 10 0V2 M7 22v-4a5 5 0 0 1 10 0v4" },
+      "Anti-Heal": { c: "#d8a0be", d: "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z" },
+      Endgame:     { c: "#d6a6c2", d: "M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-6h6v6" },
+      Utility:     { c: "#b5bcc8", d: "M12 2 2 7l10 5 10-5-10-5Z M2 17l10 5 10-5 M2 12l10 5 10-5" }
+    };
+
+    function catBadge(tag) {
+      const m = CAT_META[tag] || CAT_META.Utility;
+      return `<span class="t-cat" style="--cat-c:${m.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.d}"/></svg><span>${tag}</span></span>`;
+    }
+
     function renderTalents(item, query) {
       const buildIds = state.builds[item.id];
       const q = (query || "").toLowerCase();
@@ -1683,7 +1777,8 @@
                       <span class="t-name" style="font-size:13.5px">${t.name}</span>
                       <span class="t-lv">Lv ${t.lv}</span>
                     </div>
-                    <div class="t-badges" style="margin-top:3px"><span class="t-cat">${t.tag}</span>${exh}</div>
+                    ${t.ru ? `<div class="t-ru" style="margin-top:2px">${t.ru}</div>` : ""}
+                    <div class="t-badges" style="margin-top:5px">${catBadge(t.tag)}${exh}</div>
                     <p>${hl(t.desc)}</p>
                   </div>`;
               }).join("")}
@@ -1694,7 +1789,7 @@
       return `<div class="slot-groups">` + [1, 2, 3, 4].map(c => {
         let group = item.talents.filter(t => t.col === c);
         if (q && !(item.name + " " + item.ru).toLowerCase().includes(q)) {
-          group = group.filter(t => (t.name + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
+          group = group.filter(t => (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
         }
         if (!group.length) return "";
         return `
@@ -1712,7 +1807,8 @@
                   <span class="t-lv">Lv ${t.lv}</span>
                   <div class="t-name-col">
                     <span class="t-name">${t.name}</span>
-                    <div class="t-badges"><span class="t-cat">${t.tag}</span>${exh}</div>
+                    ${t.ru ? `<span class="t-ru">${t.ru}</span>` : ""}
+                    <div class="t-badges">${catBadge(t.tag)}${exh}</div>
                   </div>
                   <div class="t-desc">${hl(t.desc)}</div>
                 </div>`;
@@ -1812,7 +1908,7 @@
       if (base.includes(q)) return true;
       if (item.gadget && (item.gadget.name + " " + item.gadget.bullets.join(" ")).toLowerCase().includes(q)) return true;
       if (item.kit && (item.kit.ability + " " + item.kit.perk).toLowerCase().includes(q)) return true;
-      return item.talents.some(t => (t.name + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
+      return item.talents.some(t => (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag).toLowerCase().includes(q));
     }
 
     function centerActiveMobilePill(instant) {
@@ -2180,6 +2276,12 @@
         text: "Справочник по Murderthon: Выжившие, Маски, Статусы и билды",
         url
       };
+      if (window.AndroidBridge && typeof window.AndroidBridge.share === "function") {
+        try {
+          window.AndroidBridge.share(shareData.title, shareData.text, shareData.url);
+          return;
+        } catch (_) {}
+      }
       if (navigator.share && location.protocol.startsWith("http")) {
         try {
           await navigator.share(shareData);
@@ -2604,6 +2706,90 @@
     }, { passive: true });
 
     document.querySelectorAll(".m-tab").forEach(b => b.addEventListener("click", revealMobileNav));
+
+    // =========================================================================
+    // One-Time Dismissible Legend Strip
+    // =========================================================================
+    const hintBar = document.getElementById("hintBar");
+    try {
+      if (localStorage.getItem("mc_hint_v1") === "1") hintBar.classList.add("hidden");
+    } catch (_) {}
+    document.getElementById("hintCloseBtn").addEventListener("click", () => {
+      hintBar.classList.add("hidden");
+      try { localStorage.setItem("mc_hint_v1", "1"); } catch (_) {}
+    });
+
+    // =========================================================================
+    // In-Game Controls: Q/E & Arrows (PC) + Horizontal Swipe (Phones)
+    // =========================================================================
+    function stepCharacter(delta) {
+      if (state.tab !== "survivors" && state.tab !== "masks") return;
+      const isMasks = state.tab === "masks";
+      if ((isMasks && state.showAllMasks) || (!isMasks && state.showAllSurvivors) || state.search.trim()) return;
+      let list = isMasks ? D.masks : D.survivors;
+      if (isMasks && state.maskSpeedFilter !== "all") {
+        list = list.filter(m => m.speed === state.maskSpeedFilter);
+      }
+      if (list.length < 2) return;
+      const curId = isMasks ? state.selectedMask : state.selectedSurvivor;
+      const idx = list.findIndex(c => c.id === curId);
+      const next = list[(idx + delta + list.length) % list.length];
+      selectChar(isMasks, next.id);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.altKey || e.metaKey) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      const typing = tag === "INPUT" || tag === "TEXTAREA";
+      const modalOpen = statusSheet.classList.contains("open") || installModal.classList.contains("open");
+
+      if ((e.ctrlKey && e.code === "KeyK") || (!typing && !e.ctrlKey && e.key === "/")) {
+        e.preventDefault();
+        if (window.innerWidth <= 920 && !topbar.classList.contains("search-open")) {
+          topbar.classList.add("search-open");
+          mobileSearchBtn.classList.add("active");
+        }
+        searchInput.focus();
+        searchInput.select();
+        return;
+      }
+
+      if (typing || e.ctrlKey || modalOpen) return;
+
+      if (e.code === "KeyQ" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepCharacter(-1);
+      } else if (e.code === "KeyE" || e.key === "ArrowRight") {
+        e.preventDefault();
+        stepCharacter(1);
+      }
+    });
+
+    // Smooth horizontal swipe between Survivors / Masks on touch screens
+    let swStartX = 0, swStartY = 0, swStartTime = 0, swIgnore = true;
+    document.addEventListener("touchstart", e => {
+      if (window.innerWidth > 920 || e.touches.length !== 1) { swIgnore = true; return; }
+      const t = e.touches[0];
+      swIgnore = Boolean(
+        e.target.closest(".side-scroll-row") ||
+        e.target.closest(".sheet-backdrop.open") ||
+        e.target.closest("input")
+      );
+      swStartX = t.clientX;
+      swStartY = t.clientY;
+      swStartTime = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", e => {
+      if (swIgnore || e.changedTouches.length !== 1) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swStartX;
+      const dy = t.clientY - swStartY;
+      const dt = Date.now() - swStartTime;
+      if (dt < 550 && Math.abs(dx) >= 68 && Math.abs(dx) > Math.abs(dy) * 1.7) {
+        stepCharacter(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
   </script>
 </body>
 </html>

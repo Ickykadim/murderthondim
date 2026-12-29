@@ -22,7 +22,7 @@ static constexpr wchar_t WND_CLASS[] = L"MurderthonCodexMainWindow";
 static ComPtr<ICoreWebView2Controller> g_controller;
 static ComPtr<ICoreWebView2> g_webview;
 
-static std::wstring GetUserDataDir() {
+static std::wstring GetAppRootDir() {
     PWSTR localAppData = nullptr;
     std::wstring path;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &localAppData)) && localAppData) {
@@ -30,10 +30,57 @@ static std::wstring GetUserDataDir() {
         CoTaskMemFree(localAppData);
         path += L"\\MurderthonCodex";
         CreateDirectoryW(path.c_str(), nullptr);
-        path += L"\\WebView2";
-        CreateDirectoryW(path.c_str(), nullptr);
     }
     return path;
+}
+
+static std::wstring GetUserDataDir() {
+    std::wstring root = GetAppRootDir();
+    if (root.empty()) return root;
+    std::wstring wv = root + L"\\WebView2";
+    CreateDirectoryW(wv.c_str(), nullptr);
+    return wv;
+}
+
+static std::wstring GetPlacementFile() {
+    std::wstring root = GetAppRootDir();
+    return root.empty() ? root : (root + L"\\window.dat");
+}
+
+static void SaveWindowPlacementState(HWND hwnd) {
+    std::wstring file = GetPlacementFile();
+    if (file.empty()) return;
+    WINDOWPLACEMENT wp{};
+    wp.length = sizeof(wp);
+    if (!GetWindowPlacement(hwnd, &wp)) return;
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h != INVALID_HANDLE_VALUE) {
+        DWORD written = 0;
+        WriteFile(h, &wp, sizeof(wp), &written, nullptr);
+        CloseHandle(h);
+    }
+}
+
+static bool LoadWindowPlacementState(WINDOWPLACEMENT& wpOut) {
+    std::wstring file = GetPlacementFile();
+    if (file.empty()) return false;
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    WINDOWPLACEMENT wp{};
+    DWORD readBytes = 0;
+    BOOL ok = ReadFile(h, &wp, sizeof(wp), &readBytes, nullptr);
+    CloseHandle(h);
+    if (!ok || readBytes != sizeof(wp) || wp.length != sizeof(wp)) return false;
+
+    // Ensure saved rect is still visible on a currently attached monitor (handles unplugged 2nd monitor safely)
+    if (MonitorFromRect(&wp.rcNormalPosition, MONITOR_DEFAULTTONULL) == nullptr) return false;
+    int w = wp.rcNormalPosition.right - wp.rcNormalPosition.left;
+    int hPx = wp.rcNormalPosition.bottom - wp.rcNormalPosition.top;
+    if (w < 400 || hPx < 540) return false;
+
+    if (wp.showCmd == SW_SHOWMINIMIZED) wp.showCmd = SW_SHOWNORMAL;
+    wpOut = wp;
+    return true;
 }
 
 static void ResizeWebView(HWND hwnd) {
@@ -90,6 +137,31 @@ static void InitWebView(HWND hwnd) {
                                 ctrl2->put_DefaultBackgroundColor(bg);
                             }
 
+                            // Convenient F5 reload & Ctrl+0 zoom reset inside native app window
+                            EventRegistrationToken accelToken{};
+                            g_controller->add_AcceleratorKeyPressed(
+                                Callback<ICoreWebView2AcceleratorKeyPressedEventHandler>(
+                                    [](ICoreWebView2Controller* ctrl, ICoreWebView2AcceleratorKeyPressedEventArgs* args) -> HRESULT {
+                                        COREWEBVIEW2_KEY_EVENT_KIND kind{};
+                                        UINT key = 0;
+                                        if (SUCCEEDED(args->get_KeyEventKind(&kind)) &&
+                                            (kind == COREWEBVIEW2_KEY_EVENT_KIND_KEY_DOWN || kind == COREWEBVIEW2_KEY_EVENT_KIND_SYSTEM_KEY_DOWN) &&
+                                            SUCCEEDED(args->get_VirtualKey(&key))) {
+                                            bool ctrlDown = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+                                            if (key == VK_F5 && g_webview) {
+                                                args->put_Handled(TRUE);
+                                                g_webview->Reload();
+                                            } else if (ctrlDown && (key == '0' || key == VK_NUMPAD0) && ctrl) {
+                                                args->put_Handled(TRUE);
+                                                ctrl->put_ZoomFactor(1.0);
+                                            }
+                                        }
+                                        return S_OK;
+                                    }
+                                ).Get(),
+                                &accelToken
+                            );
+
                             if (g_webview) {
                                 ComPtr<ICoreWebView2Settings> settings;
                                 if (SUCCEEDED(g_webview->get_Settings(&settings)) && settings) {
@@ -102,14 +174,13 @@ static void InitWebView(HWND hwnd) {
                                     if (SUCCEEDED(settings.As(&settings2)) && settings2) {
                                         LPWSTR ua = nullptr;
                                         if (SUCCEEDED(settings2->get_UserAgent(&ua)) && ua) {
-                                            std::wstring customUa = std::wstring(ua) + L" MurderthonCodexApp/1.0";
+                                            std::wstring customUa = std::wstring(ua) + L" MurderthonCodexApp/1.1";
                                             settings2->put_UserAgent(customUa.c_str());
                                             CoTaskMemFree(ua);
                                         }
                                     }
                                 }
 
-                                // Open target="_blank" popups in the system browser
                                 EventRegistrationToken newWinToken{};
                                 g_webview->add_NewWindowRequested(
                                     Callback<ICoreWebView2NewWindowRequestedEventHandler>(
@@ -126,7 +197,6 @@ static void InitWebView(HWND hwnd) {
                                     &newWinToken
                                 );
 
-                                // Route external links (e.g. GitHub) to the system browser
                                 EventRegistrationToken navToken{};
                                 g_webview->add_NavigationStarting(
                                     Callback<ICoreWebView2NavigationStartingEventHandler>(
@@ -176,6 +246,11 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             mmi->ptMinTrackSize.y = 540;
             return 0;
         }
+
+        case WM_CLOSE:
+            SaveWindowPlacementState(hwnd);
+            DestroyWindow(hwnd);
+            return 0;
 
         case WM_DESTROY:
             if (g_controller) {
@@ -241,7 +316,13 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int nCmdShow) {
     COLORREF captionColor = RGB(21, 22, 25);
     DwmSetWindowAttribute(hwnd, 35 /* DWMWA_CAPTION_COLOR */, &captionColor, sizeof(captionColor));
 
-    ShowWindow(hwnd, nCmdShow);
+    WINDOWPLACEMENT savedWp{};
+    if (LoadWindowPlacementState(savedWp)) {
+        SetWindowPlacement(hwnd, &savedWp);
+        ShowWindow(hwnd, savedWp.showCmd);
+    } else {
+        ShowWindow(hwnd, nCmdShow);
+    }
     UpdateWindow(hwnd);
 
     InitWebView(hwnd);

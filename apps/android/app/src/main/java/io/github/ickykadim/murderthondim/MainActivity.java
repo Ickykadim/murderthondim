@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -13,13 +14,16 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
 
@@ -30,6 +34,23 @@ public class MainActivity extends Activity {
     private WebView webView;
     private boolean showingOfflinePage = false;
 
+    private final class AndroidBridge {
+        @JavascriptInterface
+        public void share(String title, String text, String url) {
+            runOnUiThread(() -> {
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("text/plain");
+                if (title != null && !title.isEmpty()) send.putExtra(Intent.EXTRA_SUBJECT, title);
+                String body = (text != null && !text.isEmpty() ? text + "\n" : "") + (url != null ? url : APP_URL);
+                send.putExtra(Intent.EXTRA_TEXT, body);
+                try {
+                    startActivity(Intent.createChooser(send, "Поделиться Murderthon Codex"));
+                } catch (Exception ignored) {
+                }
+            });
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +60,11 @@ public class MainActivity extends Activity {
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(BG_COLOR);
         window.setNavigationBarColor(BG_COLOR);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = window.getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            window.setAttributes(lp);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             View decor = window.getDecorView();
             int flags = decor.getSystemUiVisibility();
@@ -47,10 +73,29 @@ public class MainActivity extends Activity {
             decor.setSystemUiVisibility(flags);
         }
 
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(BG_COLOR);
+
+        // Modern edge-to-edge safe inset handling (status bar, gesture bar, punch-hole cutout)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false);
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                Insets bars = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()
+                );
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+
         webView = new WebView(this);
         webView.setBackgroundColor(BG_COLOR);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        setContentView(webView);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
+        setContentView(root);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -63,9 +108,10 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " MurderthonCodexApp/1.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " MurderthonCodexApp/1.1");
         updateCacheMode();
 
+        webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -137,7 +183,7 @@ public class MainActivity extends Activity {
                 + ".box{max-width:340px;padding:24px 20px;border-radius:18px;background:rgba(40,42,50,.85);"
                 + "border:1px solid rgba(255,255,255,.12)}"
                 + "h2{margin:0 0 10px;font-size:19px}p{margin:0 0 18px;color:#a1a6b3;font-size:14px;line-height:1.5}"
-                + "a{display:inline-block;padding:11px 22px;border-radius:12px;background:#6ee7b7;color:#111317;"
+                + "a{display:inline-block;padding:11px 22px;border-radius:12px;background:#8fd1b4;color:#111317;"
                 + "font-weight:700;text-decoration:none;font-size:14px}"
                 + "</style></head><body><div class='box'>"
                 + "<h2>Нет подключения к сети</h2>"
