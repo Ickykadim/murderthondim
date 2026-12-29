@@ -1651,6 +1651,26 @@
     }
     .footer-check-btn:hover { background: rgba(255, 255, 255, 0.10); color: #fff; border-color: var(--border-hi); }
     .footer-check-btn:disabled { opacity: 0.55; cursor: wait; }
+    .footer-egg {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font-size: 11.5px;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.16s var(--ease);
+    }
+    .footer-egg span { color: var(--text-body); font-weight: 600; }
+    .footer-egg em { font-style: normal; color: var(--pos); font-weight: 700; margin: 0 2px; }
+    .footer-egg:hover { color: var(--text); border-color: rgba(143, 209, 180, 0.28); background: rgba(143, 209, 180, 0.06); }
+    .footer-egg:active { transform: scale(0.96); }
 
     /* =====================================================================
        MOBILE & TABLET RESPONSIVE LAYOUT (<= 920px & <= 640px & landscape)
@@ -1978,6 +1998,7 @@
         <button class="footer-check-btn" id="snowFooterBtn" type="button">❄ Новый год: Вкл</button>
         <button class="footer-check-btn" id="checkUpdateBtn" type="button">Проверить обновления</button>
       </div>
+      <button class="footer-egg" id="footerEgg" type="button" title="Секретная пасхалка">✨ лучшая синергия: <span>ickykadim</span><em>x</em><span>den4ik_prime</span></button>
     </footer>
   </div>
 
@@ -2076,7 +2097,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.3.1";
+    const APP_VERSION = "1.3.2";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -4074,6 +4095,12 @@
     }
 
     const hintBar = document.getElementById("hintBar");
+    const footerEgg = document.getElementById("footerEgg");
+    if (footerEgg) {
+      footerEgg.addEventListener("click", () => {
+        showMiniToast("✨ Дуо-синергия активирована: ickykadim x den4ik_prime");
+      });
+    }
     try {
       if (localStorage.getItem("mc_hint_v1") === "1") hintBar.classList.add("hidden");
     } catch (_) {}
