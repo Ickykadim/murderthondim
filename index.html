@@ -148,21 +148,21 @@
     }
 
     .shell {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: calc(18px + var(--safe-top)) 22px 72px;
+      padding: calc(16px + var(--safe-top)) 20px 72px;
     }
 
     /* Top Bar */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 16px;
+      gap: 10px;
+      padding: 9px 14px;
       border-radius: var(--radius);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       position: sticky;
       top: calc(10px + var(--safe-top));
       z-index: 40;
@@ -273,7 +273,7 @@
       line-height: 1.45;
     }
     .ny-bar.hidden { display: none; }
-    .ny-bar:not(.hidden) + .hint-bar { margin-top: -4px; }
+    .ny-bar:not(.hidden) + .hint-bar { display: none; }
     .ny-bar.closing { animation: hintFadeOut 0.20s var(--ease) forwards; }
     .ny-bar-main { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
     .ny-bar strong { color: #f3f4f6; font-weight: 650; }
@@ -295,7 +295,7 @@
     .ny-promo-btn:hover { background: rgba(242, 214, 148, 0.19); border-color: rgba(242, 214, 148, 0.5); }
     .ny-promo-btn:active { transform: scale(0.95); }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
     .brand-icon {
       width: 28px;
       height: 28px;
@@ -305,16 +305,8 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
     }
-    .brand-title { font-size: 15.5px; font-weight: 700; letter-spacing: 0.25px; color: #f3f4f6; white-space: nowrap; }
-    .brand-ver {
-      font-size: 11.2px;
-      color: var(--muted);
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; color: #f3f4f6; white-space: nowrap; }
+    .brand-ver { display: none; }
     .offline-pill {
       display: none;
       font-size: 11px;
@@ -332,8 +324,9 @@
     .tabs {
       position: relative;
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      gap: 3px;
       background: rgba(18, 19, 23, 0.56);
       padding: 4px;
       border-radius: 12px;
@@ -355,13 +348,14 @@
     .tab-btn {
       position: relative;
       z-index: 1;
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 13.4px;
+      font-size: 13px;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       transition: color 0.2s ease, transform 0.14s var(--ease);
     }
@@ -369,8 +363,8 @@
     .tab-btn:active { transform: scale(0.96); }
     .tab-btn.active { color: #fff; }
 
-    .top-tools { display: flex; align-items: center; gap: 7px; flex: 0 1 350px; justify-content: flex-end; }
-    .search-wrap { position: relative; flex: 1; min-width: 150px; }
+    .top-tools { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; max-width: 440px; justify-content: flex-end; }
+    .search-wrap { position: relative; flex: 1 1 150px; min-width: 125px; max-width: 230px; }
     .search-wrap input {
       width: 100%;
       padding: 8px 30px 8px 32px;
@@ -835,14 +829,57 @@
     .meta-tag {
       font-size: 12px;
       font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      line-height: 1.4;
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid var(--border);
       color: var(--text-body);
     }
     .meta-tag.fast { color: var(--neg); background: rgba(216, 160, 190, 0.10); border-color: rgba(216, 160, 190, 0.24); }
-    .meta-tag.patch { color: var(--muted); font-weight: 500; }
+    .meta-tag.patch {
+      color: var(--muted);
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 4px 10px;
+      line-height: 1.42;
+      background: rgba(255, 255, 255, 0.036);
+    }
+
+    /* Quick Build Bar right above talents */
+    .quick-build-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border);
+    }
+    .qb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+    .qb-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .qb-chip {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 12px;
+      font-weight: 600;
+      color: #eef0f4;
+    }
+    .qb-chip em { font-style: normal; color: var(--muted); margin-right: 4px; font-weight: 500; }
+    .qb-chip.chip-pop { animation: chipPop 0.30s var(--ease-spring) both; border-color: rgba(255, 255, 255, 0.24); }
+    .qb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 
     .view-toggle {
       display: inline-flex;
@@ -1042,6 +1079,44 @@
     }
     .hl-stat:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .hl-stat:active { transform: scale(0.96); }
+    .hl-studs {
+      color: #ebedf2;
+      font-weight: 600;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.30);
+      cursor: help;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .hl-pos .hl-studs, .hl-neg .hl-studs { color: inherit; }
+    .hl-studs:hover { color: #b8dcf5; border-bottom-color: rgba(184, 220, 245, 0.70); }
+
+    /* Quick Settings Row inside Glossary (?) Sheet */
+    .gloss-prefs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 4px 0 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .gloss-pref-btn {
+      flex: 1 1 130px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-body);
+      font-size: 12.4px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .gloss-pref-btn.active {
+      background: rgba(143, 209, 180, 0.12);
+      border-color: rgba(143, 209, 180, 0.34);
+      color: var(--pos);
+    }
 
     /* 4x3 Grid View */
     .grid-4x3 { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; }
@@ -1694,18 +1769,19 @@
         flex-wrap: wrap;
       }
       .brand {
-        gap: 8px;
+        gap: 7px;
         flex: 1 1 auto;
         min-width: 0;
       }
-      .brand-icon { width: 26px; height: 26px; border-radius: 7px; }
+      .brand-icon { width: 25px; height: 25px; border-radius: 7px; }
       .brand-title {
-        font-size: 14.5px;
+        font-size: 14px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .tabs { display: none; }
       .brand-ver { display: none; }
+      .hide-mob-tool { display: none !important; }
       .mobile-search-toggle { display: inline-flex; }
 
       .top-tools {
@@ -1714,8 +1790,8 @@
       }
       .top-tools .tool-btn {
         height: 32px;
-        min-width: 30px;
-        padding: 0 7px;
+        min-width: 32px;
+        padding: 0 8px;
       }
       .tool-btn .btn-label-hide-xs { display: none; }
       .top-tools .search-wrap {
@@ -1889,6 +1965,15 @@
       .mini-toast { bottom: calc(16px + var(--safe-bottom)); }
     }
 
+    @media (max-width: 380px) {
+      .topbar { padding: 8px 8px; gap: 6px; }
+      .brand { gap: 5px; }
+      .brand-icon { width: 22px; height: 22px; }
+      .brand-title { font-size: 13px; }
+      .top-tools { gap: 4px; }
+      .top-tools .tool-btn { min-width: 28px; padding: 0 6px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .snow-layer { display: none !important; }
@@ -1960,8 +2045,9 @@
         <button class="tool-btn mobile-search-toggle" id="mobileSearchBtn" type="button" title="Поиск" aria-label="Открыть поиск">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
-        <button class="tool-btn" id="glossaryBtn" type="button" title="Основы матча и термины (?)" aria-label="Основы матча и термины">?</button>
-        <button class="tool-btn" id="sizeBtn" type="button" title="Крупнее шрифт для чтения">A+</button>
+        <button class="tool-btn hide-mob-tool" id="ruStatBtn" type="button" title="Переводить названия статусов на русский в текстах">RU</button>
+        <button class="tool-btn" id="glossaryBtn" type="button" title="Основы матча, термины и настройки (?)" aria-label="Основы матча и настройки">?</button>
+        <button class="tool-btn hide-mob-tool" id="sizeBtn" type="button" title="Крупнее шрифт для чтения">A+</button>
         <button class="tool-btn" id="shareBtn" type="button" title="Поделиться ссылкой" aria-label="Поделиться">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
         </button>
@@ -2097,7 +2183,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.3.2";
+    const APP_VERSION = "1.4.0";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -2120,6 +2206,7 @@
       viewMode: "table",
       search: "",
       largeText: false,
+      ruStatuses: false,
       builds: {},
       favorites: {
         survivors: [...DEFAULT_SURV_FAVS],
@@ -2170,6 +2257,7 @@
     (function restoreLocalPreferences() {
       try {
         state.largeText = localStorage.getItem("mc_large_text") === "1";
+        state.ruStatuses = localStorage.getItem("mc_ru_statuses") === "1";
 
         const savedView = localStorage.getItem("mc_view_mode");
         if (savedView === "table" || savedView === "grid") state.viewMode = savedView;
@@ -2316,15 +2404,21 @@
     applyHashFromUrl();
 
     const statusLookup = {};
+    const RU_STATUS_SHORT = {};
     [
       ...D.statusEffects.buffs.map(x => ({ ...x, kind: "Бафф", color: "#8fd1b4" })),
       ...D.statusEffects.debuffs.map(x => ({ ...x, kind: "Дебафф", color: "#d8a0be" })),
       ...D.statusEffects.unique.map(x => ({ ...x, kind: "Уникальный", color: "#cbb0e8" }))
-    ].forEach(s => { statusLookup[s.name.toLowerCase()] = s; });
+    ].forEach(s => {
+      const k = s.name.toLowerCase();
+      statusLookup[k] = s;
+      RU_STATUS_SHORT[k] = s.ru.replace(/\s*\([^)]*\)/g, "").trim();
+    });
 
     const hlCache = new Map();
     const STAT_RE = /\b(Vulnerable|Exhaustion|Broken|Hindered|Undetectable|Blindness|Endurance|Haste|Bloodlust|Oblivious|Paranoid|Mangled|Hemorrhage|Incapacitated|Claustrophobic|Wire-Frame|Overtime|Lingered|Cuffed|Madness|Dread)\b/g;
-    const NUM_RE = /([+\-]?\d[\d,]*(?:\.\d+)?(?:%|с| studs\/s| studs|×|°)?)/g;
+    const STUDS_RE = /\b(\d+(?:\.\d+)?)\s*studs(?!\/s)\b/g;
+    const NUM_RE = /([+\-−]?\d[\d,]*(?:\.\d+)?(?:%|с| studs\/s|×|°)?)/g;
 
     // Precompute reverse index: status key -> characters that inflict/use/mention it
     const statusOwners = {};
@@ -2402,28 +2496,61 @@
     }
 
     function wrapStatuses(str) {
-      return str.replace(STAT_RE, m => `<span class="hl-stat" data-status="${m.toLowerCase()}" role="button" tabindex="0">${m}</span>`);
+      return str.replace(STAT_RE, m => {
+        const k = m.toLowerCase();
+        const label = state.ruStatuses && RU_STATUS_SHORT[k] ? RU_STATUS_SHORT[k] : m;
+        return `<span class="hl-stat" data-status="${k}" role="button" tabindex="0">${label}</span>`;
+      });
+    }
+
+    function wrapStuds(str) {
+      return str.replace(STUDS_RE, (_, val) => `<span class="hl-studs" data-studs="${val}" role="button" tabindex="0">${val} studs</span>`);
+    }
+
+    function wrapNumbersAndStuds(str) {
+      // Split on studs distances first so NUM_RE doesn't consume them before wrapStuds
+      return str.split(/(\b\d+(?:\.\d+)?\s*studs(?!\/s)\b)/g).map(seg => {
+        if (/^\d+(?:\.\d+)?\s*studs$/i.test(seg)) return wrapStuds(seg);
+        return seg.replace(NUM_RE, '<span class="hl-num">$1</span>');
+      }).join("");
     }
 
     function hl(text, query = "") {
       if (text == null) return "";
+      const cacheKey = (state.ruStatuses ? "R:" : "E:") + text;
       let out;
-      if (hlCache.has(text)) {
-        out = hlCache.get(text);
+      if (hlCache.has(cacheKey)) {
+        out = hlCache.get(cacheKey);
       } else {
         const parts = String(text).split(/(\{\+[^}]+\}|\{-[^}]+\})/g);
         out = parts.map(part => {
           if (part.startsWith("{+") && part.endsWith("}")) {
-            return `<span class="hl-pos">${wrapStatuses(part.slice(2, -1))}</span>`;
+            return `<span class="hl-pos">${wrapStatuses(wrapStuds(part.slice(2, -1)))}</span>`;
           }
           if (part.startsWith("{-") && part.endsWith("}")) {
-            return `<span class="hl-neg">${wrapStatuses(part.slice(2, -1))}</span>`;
+            return `<span class="hl-neg">${wrapStatuses(wrapStuds(part.slice(2, -1)))}</span>`;
           }
-          return wrapStatuses(part.replace(NUM_RE, '<span class="hl-num">$1</span>'));
+          return wrapStatuses(wrapNumbersAndStuds(part));
         }).join("");
-        hlCache.set(text, out);
+        hlCache.set(cacheKey, out);
       }
       return markQueryInHtml(out, query);
+    }
+
+    function describeStuds(val) {
+      const n = parseFloat(val);
+      const steps = Math.max(1, Math.round(n * 0.3));
+      const survSec = (n / 18).toFixed(1);
+      const maskSec = (n / 20.7).toFixed(1);
+      let scale = "огромная зона (почти полкарты)";
+      if (n <= 15) scale = "вплотную — буквально пара шагов";
+      else if (n <= 30) scale = "размер одной комнаты (примерно как дальность Вспышки 24 studs)";
+      else if (n <= 55) scale = "средняя дистанция через пару комнат";
+      return {
+        title: `${val} studs`,
+        sub: `≈ ${steps} шагов`,
+        desc: `Выживший пробегает это расстояние примерно за <strong>${survSec}с</strong> (быстрая Маска 115% — за <strong>${maskSec}с</strong>). По ощущениям в игре: ${scale}.`
+      };
     }
 
     function markQueryInHtml(html, query) {
@@ -2509,6 +2636,35 @@
       </div>`;
     }
 
+    function quickBuildBarHtml(item, popCol = 0) {
+      const buildIds = state.builds[item.id];
+      const startIds = getStartBuildIds(item);
+      const isBest = isSameBuild(buildIds, item.bestBuild.ids);
+      const isAlt = isSameBuild(buildIds, item.bestBuild.altIds);
+      const isStart = !isBest && !isAlt && isSameBuild(buildIds, startIds);
+      const isCustom = !isBest && !isAlt && !isStart;
+      const slots = ["Я1", "Я2", "Я3", "Особ."];
+      const activeNames = [1, 2, 3, 4].map(c => {
+        const f = item.talents.find(t => t.col === c && buildIds.includes(t.id));
+        return f ? f.name : "—";
+      });
+      return `
+        <div class="qb-chips">
+          <span class="qb-label">Билд:</span>
+          ${activeNames.map((n, i) => {
+            const shouldPop = popCol === -1 || popCol === (i + 1);
+            const delay = popCol === -1 ? ` style="animation-delay:${i * 35}ms"` : "";
+            return `<span class="qb-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${slots[i]}</em>${n}</span>`;
+          }).join("")}
+        </div>
+        <div class="qb-actions">
+          <button class="p-btn ${isBest ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','best')">Лучший</button>
+          <button class="p-btn ${isAlt ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','alt')">Альт.</button>
+          <button class="p-btn ${isStart ? "active" : ""}" type="button" title="Первые таланты Lv 1–4" onclick="applyPreset('${item.id}','start')">Старт</button>
+          ${isCustom ? `<span class="p-btn custom-pill">Свой</span>` : ""}
+        </div>`;
+    }
+
     function buildSummaryHtml(item, popCol = 0) {
       const buildIds = state.builds[item.id];
       const startIds = getStartBuildIds(item);
@@ -2548,7 +2704,7 @@
           ${activeNames.map((n, i) => {
             const shouldPop = popCol === -1 || popCol === (i + 1);
             const delay = popCol === -1 ? ` style="animation-delay:${i * 35}ms"` : "";
-            return `<span class="picked-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${i === 3 ? "Sig" : "C" + (i + 1)}</em>${n}</span>`;
+            return `<span class="picked-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${i === 3 ? "Особ." : "Я" + (i + 1)}</em>${n}</span>`;
           }).join("")}
         </div>
         <p class="advice-body">${hl(mainBody)}</p>
@@ -2623,6 +2779,9 @@
 
       const buildEl = card.querySelector(".js-build-slot");
       buildEl.innerHTML = buildSummaryHtml(item, popCol);
+
+      const qbEl = card.querySelector(".js-quick-build");
+      if (qbEl) qbEl.innerHTML = quickBuildBarHtml(item, popCol);
     }
 
     function toggleTalent(charId, talentId) {
@@ -2693,37 +2852,39 @@
     }
 
     const CAT_META = {
-      Repair:      { c: "#e4c385", d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" },
-      Aura:        { c: "#9ec5e8", d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" },
-      Info:        { c: "#9ec5e8", d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" },
-      Stealth:     { c: "#c4a8e6", d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94 M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19 M1 1l22 22" },
-      Speed:       { c: "#8fd1b4", d: "M13 2 3 14h9l-1 8 10-12h-9l1-8Z" },
-      Healing:     { c: "#8fd1b4", d: "M12 5v14 M5 12h14" },
-      Recovery:    { c: "#9dd4c2", d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" },
-      Rescue:      { c: "#9dd4c2", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" },
-      Gadget:      { c: "#dfc189", d: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" },
-      Ability:     { c: "#dfc189", d: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" },
-      Chase:       { c: "#dfb0a8", d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 8v4l3 2" },
-      Debuff:      { c: "#d8a0be", d: "M12 3v14 M6 11l6 6 6-6 M5 21h14" },
-      Slowdown:    { c: "#d8a0be", d: "M6 2h12 M6 22h12 M7 2v4a5 5 0 0 0 10 0V2 M7 22v-4a5 5 0 0 1 10 0v4" },
-      "Anti-Heal": { c: "#d8a0be", d: "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z" },
-      Endgame:     { c: "#d6a6c2", d: "M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-6h6v6" },
-      Utility:     { c: "#b5bcc8", d: "M12 2 2 7l10 5 10-5-10-5Z M2 17l10 5 10-5 M2 12l10 5 10-5" }
+      Repair:      { ru: "Ремонт",       c: "#e4c385", d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" },
+      Aura:        { ru: "Ауры",         c: "#9ec5e8", d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" },
+      Info:        { ru: "Разведка",     c: "#9ec5e8", d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" },
+      Stealth:     { ru: "Скрытность",   c: "#c4a8e6", d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94 M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19 M1 1l22 22" },
+      Speed:       { ru: "Скорость",     c: "#8fd1b4", d: "M13 2 3 14h9l-1 8 10-12h-9l1-8Z" },
+      Healing:     { ru: "Лечение",      c: "#8fd1b4", d: "M12 5v14 M5 12h14" },
+      Recovery:    { ru: "Подъём",       c: "#9dd4c2", d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" },
+      Rescue:      { ru: "Спасение",     c: "#9dd4c2", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" },
+      Gadget:      { ru: "Гаджет",       c: "#dfc189", d: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" },
+      Ability:     { ru: "Сила",         c: "#dfc189", d: "M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" },
+      Chase:       { ru: "Погоня",       c: "#dfb0a8", d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 8v4l3 2" },
+      Debuff:      { ru: "Эффект",       c: "#d8a0be", d: "M12 3v14 M6 11l6 6 6-6 M5 21h14" },
+      Slowdown:    { ru: "Тормоз генов", c: "#d8a0be", d: "M6 2h12 M6 22h12 M7 2v4a5 5 0 0 0 10 0V2 M7 22v-4a5 5 0 0 1 10 0v4" },
+      "Anti-Heal": { ru: "Анти-лечение", c: "#d8a0be", d: "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z" },
+      Endgame:     { ru: "Финал",        c: "#d6a6c2", d: "M3 21h18 M5 21V7l7-4 7 4v14 M9 21v-6h6v6" },
+      Utility:     { ru: "Поддержка",    c: "#b5bcc8", d: "M12 2 2 7l10 5 10-5-10-5Z M2 17l10 5 10-5 M2 12l10 5 10-5" }
     };
 
     function catBadge(tag) {
       const m = CAT_META[tag] || CAT_META.Utility;
-      return `<span class="t-cat" style="--cat-c:${m.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.d}"/></svg><span>${tag}</span></span>`;
+      return `<span class="t-cat" style="--cat-c:${m.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.d}"/></svg><span>${m.ru || tag}</span></span>`;
     }
 
     function talentMatches(t, q) {
-      return (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag).toLowerCase().includes(q);
+      const catRu = (CAT_META[t.tag] && CAT_META[t.tag].ru) || "";
+      return (t.name + " " + (t.ru || "") + " " + t.desc + " " + t.tag + " " + catRu).toLowerCase().includes(q);
     }
 
     function renderTalents(item, query) {
       const buildIds = state.builds[item.id];
       const q = (query || "").trim().toLowerCase();
-      const colNames = ["Core 1", "Core 2", "Core 3", "Signature"];
+      const colNamesTable = ["Ядро 1", "Ядро 2", "Ядро 3", "Особый · Signature"];
+      const colNamesGrid = ["Ядро 1", "Ядро 2", "Ядро 3", "Особый"];
       const charNameHit = q && (item.name + " " + item.ru + " " + item.role).toLowerCase().includes(q);
       const filterByTalent = Boolean(q && !charNameHit);
 
@@ -2732,12 +2893,12 @@
           const list = item.talents.filter(t => t.col === c);
           return `
             <div class="g-col ${c === 4 ? "sig-col" : ""}">
-              <div class="g-head">${colNames[c - 1]}</div>
+              <div class="g-head">${colNamesGrid[c - 1]}</div>
               ${list.map(t => {
                 const sel = buildIds.includes(t.id);
                 const hit = filterByTalent && talentMatches(t, q);
                 const dim = filterByTalent && !hit;
-                const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">Exh</span>` : "";
+                const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">${state.ruStatuses ? "Усталость" : "Exh"}</span>` : "";
                 return `
                   <div class="g-card ${sel ? "selected" : ""} ${hit ? "g-hit" : ""} ${dim ? "g-dim" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
                     <div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">
@@ -2762,12 +2923,12 @@
         return `
           <div class="slot-block ${c === 4 ? "sig-block" : ""}">
             <div class="slot-head">
-              <span>${colNames[c - 1]}</span>
+              <span>${colNamesTable[c - 1]}</span>
               <span style="font-weight:500;text-transform:none;letter-spacing:0">выбирается 1 из 3</span>
             </div>
             ${group.map(t => {
               const sel = buildIds.includes(t.id);
-              const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">Exhaustion</span>` : "";
+              const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">${state.ruStatuses ? "Усталость" : "Exhaustion"}</span>` : "";
               return `
                 <div class="t-row ${sel ? "selected" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
                   <span class="radio-mark">✓</span>
@@ -2863,6 +3024,8 @@
           </div>
 
           ${kitHtml}
+
+          <div class="quick-build-bar js-quick-build">${quickBuildBarHtml(item)}</div>
 
           <div class="js-talents-slot">${renderTalents(item, query)}</div>
 
@@ -3326,6 +3489,7 @@
       document.body.classList.toggle("mode-masks", state.tab === "masks");
       document.body.classList.toggle("large-text", state.largeText);
       sizeBtn.classList.toggle("active", state.largeText);
+      if (ruStatBtn) ruStatBtn.classList.toggle("active", state.ruStatuses);
       syncActiveTabs();
       updateAmbientAccent();
       const app = document.getElementById("app");
@@ -3411,13 +3575,30 @@
     });
 
     const sizeBtn = document.getElementById("sizeBtn");
-    sizeBtn.addEventListener("click", () => {
+    const ruStatBtn = document.getElementById("ruStatBtn");
+
+    function toggleLargeText() {
       state.largeText = !state.largeText;
       sizeBtn.classList.toggle("active", state.largeText);
       document.body.classList.toggle("large-text", state.largeText);
       try { localStorage.setItem("mc_large_text", state.largeText ? "1" : "0"); } catch (_) {}
+      syncGlossaryPrefs();
       requestAnimationFrame(() => { updateTabGlider(true); updateSideGlider(true); });
-    });
+    }
+
+    function toggleRuStatuses() {
+      state.ruStatuses = !state.ruStatuses;
+      if (ruStatBtn) ruStatBtn.classList.toggle("active", state.ruStatuses);
+      try { localStorage.setItem("mc_ru_statuses", state.ruStatuses ? "1" : "0"); } catch (_) {}
+      glossaryRendered = false;
+      render(false);
+      if (glossaryModal && glossaryModal.classList.contains("open")) openGlossaryModal();
+      else syncGlossaryPrefs();
+      showMiniToast(state.ruStatuses ? "Статусы в тексте: на русском" : "Статусы в тексте: как в игре (EN)");
+    }
+
+    sizeBtn.addEventListener("click", toggleLargeText);
+    if (ruStatBtn) ruStatBtn.addEventListener("click", toggleRuStatuses);
 
     // =========================================================================
     // Subtle Toast + Share Link (encodes custom build automatically!)
@@ -3554,7 +3735,7 @@
 
     document.addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse") return;
-      const target = e.target.closest(".hl-stat");
+      const target = e.target.closest(".hl-stat, .hl-studs");
       if (!target) {
         if (activeStatusKey !== null) {
           activeStatusKey = null;
@@ -3562,16 +3743,23 @@
         }
         return;
       }
-      const key = target.dataset.status;
+      const isStuds = target.classList.contains("hl-studs");
+      const key = isStuds ? ("studs:" + target.dataset.studs) : target.dataset.status;
       tipTx = Math.max(12, Math.min(window.innerWidth - 335, e.clientX + 14));
       tipTy = Math.max(12, Math.min(window.innerHeight - 140, e.clientY + 16));
 
       if (key !== activeStatusKey) {
-        const info = statusLookup[key];
-        if (!info) return;
         const wasHidden = activeStatusKey === null;
-        activeStatusKey = key;
-        tipEl.innerHTML = `<div class="st-head"><span>${info.name} (${info.ru})</span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${hl(info.desc)}</div>`;
+        if (isStuds) {
+          const st = describeStuds(target.dataset.studs);
+          activeStatusKey = key;
+          tipEl.innerHTML = `<div class="st-head"><span>${st.title} (${st.sub})</span><span class="st-type" style="color:#9ec5e8">Дистанция</span></div><div>${st.desc}</div>`;
+        } else {
+          const info = statusLookup[key];
+          if (!info) return;
+          activeStatusKey = key;
+          tipEl.innerHTML = `<div class="st-head"><span>${info.name} (${info.ru})</span><span class="st-type" style="color:${info.color}">${info.kind}</span></div><div>${hl(info.desc)}</div>`;
+        }
         if (wasHidden) {
           tipCx = tipTx;
           tipCy = tipTy + 6;
@@ -3674,13 +3862,34 @@
 
     attachSheetSwipe(statusSheet, closeStatusSheet);
 
-    // Capture click on .hl-stat BEFORE row onclick so tapping a status never toggles a talent!
+    function openStudsSheet(val) {
+      const st = describeStuds(val);
+      closeGlossaryModal();
+      activeStatusKey = null;
+      tipEl.classList.remove("show");
+      sheetTitle.textContent = st.title;
+      sheetSub.textContent = st.sub;
+      sheetKind.textContent = "Дистанция";
+      sheetKind.style.color = "#9ec5e8";
+      sheetKind.style.borderColor = "#9ec5e855";
+      sheetDesc.innerHTML = st.desc;
+      sheetOwners.innerHTML = "";
+
+      const panel = statusSheet.querySelector(".sheet-panel");
+      if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
+      statusSheet.style.opacity = "";
+      statusSheet.classList.add("open");
+      statusSheet.setAttribute("aria-hidden", "false");
+    }
+
+    // Capture click on .hl-stat / .hl-studs BEFORE row onclick so tapping never toggles a talent!
     document.addEventListener("click", e => {
-      const badge = e.target.closest(".hl-stat");
+      const badge = e.target.closest(".hl-stat, .hl-studs");
       if (!badge) return;
       e.stopPropagation();
       e.preventDefault();
-      openStatusSheet(badge.dataset.status);
+      if (badge.classList.contains("hl-studs")) openStudsSheet(badge.dataset.studs);
+      else openStatusSheet(badge.dataset.status);
     }, true);
 
     document.addEventListener("keydown", e => {
@@ -3688,23 +3897,52 @@
         closeStatusSheet();
         closeInstallModal();
         closeGlossaryModal();
-      } else if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("hl-stat")) {
-        e.preventDefault();
-        openStatusSheet(e.target.dataset.status);
+      } else if ((e.key === "Enter" || e.key === " ") && e.target.classList) {
+        if (e.target.classList.contains("hl-stat")) {
+          e.preventDefault();
+          openStatusSheet(e.target.dataset.status);
+        } else if (e.target.classList.contains("hl-studs")) {
+          e.preventDefault();
+          openStudsSheet(e.target.dataset.studs);
+        }
       }
     });
 
     // =========================================================================
-    // Match Basics & Glossary Modal (?)
+    // Match Basics, Glossary & Quick Display Preferences Modal (?)
     // =========================================================================
     const glossaryModal = document.getElementById("glossaryModal");
     const glossaryBody = document.getElementById("glossaryBody");
     let glossaryRendered = false;
 
+    function syncGlossaryPrefs() {
+      const bSize = document.getElementById("glossSizeBtn");
+      const bRu = document.getElementById("glossRuBtn");
+      const bSnow = document.getElementById("glossSnowBtn");
+      if (bSize) {
+        bSize.classList.toggle("active", state.largeText);
+        bSize.textContent = state.largeText ? "Шрифт: Крупный" : "Шрифт: Обычный";
+      }
+      if (bRu) {
+        bRu.classList.toggle("active", state.ruStatuses);
+        bRu.textContent = state.ruStatuses ? "Статусы: Русские" : "Статусы: Как в игре";
+      }
+      if (bSnow) {
+        bSnow.classList.toggle("active", typeof snowEnabled !== "undefined" ? snowEnabled : true);
+        bSnow.textContent = (typeof snowEnabled !== "undefined" && !snowEnabled) ? "❄ Снег: Выкл" : "❄ Снег: Вкл";
+      }
+    }
+
     function openGlossaryModal() {
       if (!glossaryRendered && D.glossary) {
         glossaryRendered = true;
         glossaryBody.innerHTML = `
+          <div class="gloss-sec">Настройки чтения</div>
+          <div class="gloss-prefs">
+            <button class="gloss-pref-btn" id="glossSizeBtn" type="button" onclick="toggleLargeText()"></button>
+            <button class="gloss-pref-btn" id="glossRuBtn" type="button" onclick="toggleRuStatuses()"></button>
+            <button class="gloss-pref-btn" id="glossSnowBtn" type="button" onclick="toggleSnowMode()"></button>
+          </div>
           <div class="gloss-sec">Цифры матча (патч 26.12)</div>
           <div class="gloss-nums">
             ${D.glossary.numbers.map(n => `
@@ -3719,6 +3957,7 @@
               <div class="gloss-term"><strong>${t.term}:</strong>${hl(t.desc)}</div>`).join("")}
           </div>`;
       }
+      syncGlossaryPrefs();
       const panel = glossaryModal.querySelector(".sheet-panel");
       if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
       glossaryModal.style.opacity = "";
@@ -4059,6 +4298,7 @@
     function toggleSnowMode() {
       snowEnabled = !snowEnabled;
       syncSnowUi();
+      syncGlossaryPrefs();
       try { localStorage.setItem("mc_ny_mode", snowEnabled ? "1" : "0"); } catch (_) {}
       showMiniToast(snowEnabled ? "❄ Новогодний режим включён" : "Новогодний режим выключен");
     }
