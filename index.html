@@ -37,7 +37,7 @@
       --border-hi: rgba(255, 255, 255, 0.17);
 
       --text: #e6e7eb;
-      --text-body: #c9ccd4;
+      --text-body: #d5d8e0;
       --muted: #8e939e;
 
       --good: #8fd1b4;
@@ -62,7 +62,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button, a, .t-row, .g-card, .hl-stat {
+    button, a, .t-row, .g-card, .hl-stat, .hl-tal, .hl-studs, .t-cat {
       touch-action: manipulation;
     }
 
@@ -911,10 +911,62 @@
       font-size: 12px;
       font-weight: 600;
       color: #eef0f4;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease);
     }
+    .qb-chip:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.24); color: #fff; }
+    .qb-chip:active { transform: scale(0.96); }
     .qb-chip em { font-style: normal; color: var(--muted); margin-right: 4px; font-weight: 500; }
     .qb-chip.chip-pop { animation: chipPop 0.30s var(--ease-spring) both; border-color: rgba(255, 255, 255, 0.24); }
     .qb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .qb-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+    .p-btn.build-only-btn.active {
+      background: rgba(143, 209, 180, 0.14);
+      border-color: rgba(143, 209, 180, 0.36);
+      color: var(--pos);
+    }
+    .p-btn.jump-tactics-btn {
+      color: #9ec5e8;
+      border-color: rgba(158, 197, 232, 0.24);
+      background: rgba(158, 197, 232, 0.06);
+    }
+    .p-btn.jump-tactics-btn:hover {
+      color: #cfe4f7;
+      border-color: rgba(158, 197, 232, 0.42);
+      background: rgba(158, 197, 232, 0.12);
+    }
+
+    /* Active Category Filter Bar (shown only when a category badge is tapped) */
+    .cat-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 13px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 12.6px;
+      color: var(--text-body);
+    }
+    .cat-filter-info { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .cat-filter-clear {
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-filter-clear:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--border-hi); }
 
     .view-toggle {
       display: inline-flex;
@@ -1094,9 +1146,41 @@
       transform: translateY(2px) scale(1.06);
     }
     .t-lv { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .t-slot-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10.8px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #dce0e8;
+      white-space: nowrap;
+    }
+    .t-slot-pill.sig { color: #e2c5ff; border-color: rgba(226, 197, 255, 0.26); background: rgba(226, 197, 255, 0.09); }
+    .slot-expand-btn {
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .slot-expand-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: var(--border-hi); }
+    .t-row.build-only-row { grid-template-columns: 52px 46px 215px minmax(0, 1fr); }
+    .t-row.cat-dim { opacity: 0.32; filter: saturate(0.6); }
+    .t-row.cat-hit { background-color: rgba(255, 255, 255, 0.045); }
     .t-name-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .t-name { font-size: 15.8px; font-weight: 700; color: #f3f4f6; line-height: 1.3; }
-    .t-ru { font-size: 12.6px; color: var(--muted); line-height: 1.28; font-weight: 450; }
+    .t-ru { font-size: 12.8px; color: #a4aab7; line-height: 1.3; font-weight: 450; }
     .t-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
     .t-cat {
       display: inline-flex;
@@ -1110,8 +1194,30 @@
       border-radius: 5px;
       font-weight: 550;
       line-height: 1.4;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s var(--ease);
+    }
+    .t-cat:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.22); }
+    .t-cat:active { transform: scale(0.95); }
+    .t-cat.cat-active {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--cat-c, rgba(255, 255, 255, 0.36));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
     .t-cat svg { width: 11px; height: 11px; flex-shrink: 0; opacity: 0.9; }
+    .t-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.4px;
+      font-weight: 650;
+      color: #ebd08c;
+      background: rgba(236, 208, 139, 0.09);
+      border: 1px solid rgba(236, 208, 139, 0.22);
+      padding: 1px 5px;
+      border-radius: 5px;
+      line-height: 1.4;
+    }
     .t-exh {
       font-size: 10.5px;
       color: #ecd08b;
@@ -1120,7 +1226,20 @@
       border-radius: 5px;
       font-weight: 600;
     }
-    .t-desc { color: var(--text-body); }
+    .t-desc { color: var(--text-body); max-width: 64ch; }
+    .t-caveat {
+      margin-top: 5px;
+      padding: 2px 0 2px 9px;
+      border-left: 2px solid rgba(216, 160, 190, 0.42);
+      color: #c8ccd6;
+      font-size: 0.945em;
+      line-height: 1.5;
+    }
+    .t-caveat-lbl {
+      color: var(--neg);
+      font-weight: 650;
+      margin-right: 3px;
+    }
 
     .hl-num { color: #ebedf2; font-weight: 600; }
     .hl-pos { color: var(--pos); font-weight: 600; }
@@ -1139,6 +1258,27 @@
     }
     .hl-stat:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .hl-stat:active { transform: scale(0.96); }
+    .hl-tal {
+      color: #f2f4f8;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-bottom: 1.5px solid color-mix(in srgb, var(--char-accent, #d4d4d8) 65%, transparent);
+      padding: 0 6px;
+      border-radius: 6px;
+      font-weight: 620;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .hl-tal:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+      border-bottom-color: var(--char-accent, #f3f4f6);
+      color: #fff;
+    }
+    .hl-tal:active { transform: scale(0.97); }
     .hl-studs {
       color: #ebedf2;
       font-weight: 600;
@@ -1217,12 +1357,12 @@
       background-image: linear-gradient(155deg, color-mix(in srgb, var(--char-accent, #e4e4e7) 14%, transparent) 0%, rgba(255, 255, 255, 0.035) 68%);
       border-color: color-mix(in srgb, var(--char-accent, #e4e4e7) 58%, transparent);
     }
-    .g-card.g-dim { opacity: 0.34; filter: saturate(0.6); }
-    .g-card.g-hit {
+    .g-card.g-dim, .g-card.cat-dim { opacity: 0.34; filter: saturate(0.6); }
+    .g-card.g-hit, .g-card.cat-hit {
       border-color: rgba(236, 208, 139, 0.45);
       background: rgba(236, 208, 139, 0.065);
     }
-    .g-card p { margin: 6px 0 0; font-size: 13px; color: var(--text-body); line-height: 1.5; }
+    .g-card .g-desc { margin: 6px 0 0; font-size: 13px; color: var(--text-body); line-height: 1.5; }
 
     /* Advice & Build Section */
     .advice-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 22px; }
@@ -1295,13 +1435,14 @@
     }
     .picked-chip em { font-style: normal; color: var(--muted); margin-right: 5px; font-weight: 500; }
 
-    .advice-body { margin: 0; color: var(--text-body); }
+    .advice-body { margin: 0; color: var(--text-body); max-width: 66ch; line-height: 1.7; }
     .alt-box {
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border-soft);
       font-size: 13.5px;
       color: var(--muted);
+      line-height: 1.66;
     }
     .alt-box strong { color: var(--text-body); }
     .upgrade-box {
@@ -1312,7 +1453,7 @@
       border: 1px solid var(--border-soft);
       font-size: 13px;
       color: var(--text-body);
-      line-height: 1.5;
+      line-height: 1.66;
     }
     .upgrade-box strong { color: #e6e7eb; }
 
@@ -1331,13 +1472,78 @@
     .t-sec-title.ok { color: var(--good); }
     .t-sec-title.no { color: var(--danger); }
     .t-sec-title.info { color: #9ec5e8; }
-    .t-sec-body { color: var(--text-body); font-size: 13.8px; }
+    .t-sec-body { color: var(--text-body); font-size: 13.8px; max-width: 66ch; line-height: 1.68; }
     .counter-box {
       padding: 10px 13px;
       border-radius: 10px;
       background: rgba(158, 197, 232, 0.055);
       border: 1px solid rgba(158, 197, 232, 0.18);
       border-left: 2.5px solid #9ec5e8;
+    }
+
+    /* Bottom Character Pager (Prev / Next) */
+    .char-pager {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .pager-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.036);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s var(--ease);
+    }
+    .pager-btn.next { justify-content: flex-end; text-align: right; }
+    .pager-btn:hover { background: rgba(255, 255, 255, 0.075); border-color: var(--border-hi); }
+    .pager-btn:active { transform: scale(0.98); }
+    .pager-arrow {
+      font-size: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease), color 0.18s ease;
+    }
+    .pager-btn:hover .pager-arrow { color: #fff; }
+    .pager-btn.prev:hover .pager-arrow { transform: translateX(-3px); }
+    .pager-btn.next:hover .pager-arrow { transform: translateX(3px); }
+    .pager-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+    .pager-meta { display: flex; flex-direction: column; min-width: 0; }
+    .pager-meta small { font-size: 11px; color: var(--muted); line-height: 1.2; text-transform: uppercase; letter-spacing: 0.45px; font-weight: 650; }
+    .pager-meta strong {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #f3f4f6;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pager-meta span.pager-ru {
+      font-size: 11.8px;
+      color: #a4aab7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .insights-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
@@ -2012,13 +2218,13 @@
       .slot-head { padding: 10px 13px; font-size: 13.8px; }
 
       /* Clean stacked mobile talent card rows */
-      .t-row {
-        grid-template-columns: 22px minmax(0, 1fr) auto;
+      .t-row, .t-row.build-only-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 4px 10px;
         padding: 12px 13px;
         align-items: start;
       }
-      .t-row .radio-mark { grid-column: 1; grid-row: 1; margin-top: 2px; transform: none; }
+      .t-row .radio-mark, .t-row .t-slot-pill { grid-column: 1; grid-row: 1; margin-top: 2px; transform: none; }
       .t-row.selected .radio-mark { transform: scale(1.06); }
       .t-row .t-name-col { grid-column: 2; grid-row: 1; }
       .t-row .t-lv {
@@ -2036,10 +2242,20 @@
         margin-top: 5px;
         font-size: 13.8px;
         line-height: 1.56;
+        max-width: none;
       }
 
       .advice-card { padding: 15px; }
       .advice-head h3 { font-size: 17.5px; }
+      .qb-sep { display: none; }
+      .qb-actions { gap: 4px; }
+      .qb-actions .p-btn { padding: 4px 8px; font-size: 11.6px; }
+      .char-pager { gap: 8px; margin-top: 16px; padding-top: 14px; }
+      .pager-btn { padding: 9px 10px; gap: 7px; }
+      .pager-img { width: 28px; height: 28px; border-radius: 7px; }
+      .pager-meta small { font-size: 10px; }
+      .pager-meta strong { font-size: 13.2px; }
+      .pager-meta span.pager-ru { font-size: 11px; }
       .se-grid { grid-template-columns: 1fr; }
       .patch-grid { grid-template-columns: 1fr; }
 
@@ -2305,7 +2521,7 @@
 
   <script src="data.js"></script>
   <script>
-    const APP_VERSION = "1.4.2";
+    const APP_VERSION = "1.4.3";
     const D = window.MURDERTHON_DATA;
 
     document.getElementById("meta-date").textContent = "Патч 26.12 · " + D.meta.updatedAt;
@@ -2326,6 +2542,8 @@
       showAllMasks: false,
       maskSpeedFilter: "all",
       viewMode: "table",
+      buildOnly: false,
+      catFilter: null,
       search: "",
       largeText: false,
       ruStatuses: false,
@@ -2380,6 +2598,7 @@
       try {
         state.largeText = localStorage.getItem("mc_large_text") === "1";
         state.ruStatuses = localStorage.getItem("mc_ru_statuses") === "1";
+        state.buildOnly = localStorage.getItem("mc_build_only") === "1";
 
         const savedView = localStorage.getItem("mc_view_mode");
         if (savedView === "table" || savedView === "grid") state.viewMode = savedView;
@@ -2820,13 +3039,78 @@
       return { warns, combos };
     }
 
+    // Precompute per-character regex to turn talent name mentions in advice/tactics into interactive chips
+    const charTalentMatchers = new Map();
+    const charTalentById = new Map();
+    allCharsMap.forEach((item, cid) => {
+      const nameToTalent = new Map();
+      item.talents.forEach(t => {
+        nameToTalent.set(t.name, t);
+        charTalentById.set(cid + ":" + t.id, { item, talent: t });
+      });
+      const sortedNames = item.talents.map(t => t.name).sort((a, b) => b.length - a.length);
+      const pattern = sortedNames.map(escapeRegExp).join("|");
+      const re = new RegExp(`(?<![A-Za-z0-9'])(${pattern})(?![A-Za-z0-9'])`, "g");
+      charTalentMatchers.set(cid, { re, nameToTalent });
+    });
+
+    function wrapTalentRefs(html, item) {
+      if (!item || !html) return html;
+      const matcher = charTalentMatchers.get(item.id);
+      if (!matcher) return html;
+      let skipDepth = 0;
+      return html.split(/(<[^>]+>)/g).map(seg => {
+        if (!seg) return seg;
+        if (seg.startsWith("<")) {
+          if (/^<span\b[^>]*class="[^"]*\bhl-(?:stat|studs|tal)\b/i.test(seg)) skipDepth++;
+          else if (skipDepth > 0 && /^<\/span>/i.test(seg)) skipDepth--;
+          return seg;
+        }
+        if (skipDepth > 0) return seg;
+        matcher.re.lastIndex = 0;
+        return seg.replace(matcher.re, m => {
+          const t = matcher.nameToTalent.get(m);
+          if (!t) return m;
+          return `<span class="hl-tal" data-char="${item.id}" data-tid="${t.id}" role="button" tabindex="0">${m}</span>`;
+        });
+      }).join("");
+    }
+
+    function hlForChar(text, item, query = "") {
+      if (text == null) return "";
+      const baseHtml = hl(text, "");
+      const linked = wrapTalentRefs(baseHtml, item);
+      return markQueryInHtml(linked, query);
+    }
+
+    function formatTalentDesc(desc, query = "") {
+      if (!desc) return "";
+      const m1 = desc.match(/^([\s\S]+?)(?:\.\s*Минус:\s*|\s*\(минус:\s*)([\s\S]+?)\)?\.?$/i);
+      if (m1) {
+        const main = m1[1].trim().replace(/\.$/, "") + ".";
+        let cav = m1[2].trim().replace(/\)\.?$/, "");
+        if (cav && !/[.!?]$/.test(cav)) cav += ".";
+        return `<div>${hl(main, query)}</div><div class="t-caveat"><span class="t-caveat-lbl">Минус:</span> ${hl(cav, query)}</div>`;
+      }
+      const m2 = desc.match(/^([\s\S]+?)(?:\.\s+Но\s+|,\s+но\s+)([\s\S]*\{-[\s\S]+)$/);
+      if (m2) {
+        const openP = (m2[1].match(/\(/g) || []).length - (m2[1].match(/\)/g) || []).length;
+        if (openP === 0) {
+          const main = m2[1].trim().replace(/[.,]$/, "") + ".";
+          const cav = m2[2].trim();
+          return `<div>${hl(main, query)}</div><div class="t-caveat"><span class="t-caveat-lbl">Но</span> ${hl(cav, query)}</div>`;
+        }
+      }
+      return hl(desc, query);
+    }
+
     function renderInsightsHtml(item, buildIds, animate = false) {
       const { warns, combos } = getBuildInsights(item, buildIds);
       if (!warns.length && !combos.length) return "";
       const cls = animate ? " view-fade" : "";
       return `<div class="insights-stack${cls}">
-        ${warns.map(w => `<div class="warn-banner">⚠️ ${hl(w)}</div>`).join("")}
-        ${combos.map(c => `<div class="combo-banner">✨ ${hl(c)}</div>`).join("")}
+        ${warns.map(w => `<div class="warn-banner">⚠️ ${hlForChar(w, item)}</div>`).join("")}
+        ${combos.map(c => `<div class="combo-banner">✨ ${hlForChar(c, item)}</div>`).join("")}
       </div>`;
     }
 
@@ -2838,17 +3122,16 @@
       const isStart = !isBest && !isAlt && isSameBuild(buildIds, startIds);
       const isCustom = !isBest && !isAlt && !isStart;
       const slots = ["Я1", "Я2", "Я3", "Особ."];
-      const activeNames = [1, 2, 3, 4].map(c => {
-        const f = item.talents.find(t => t.col === c && buildIds.includes(t.id));
-        return f ? f.name : "—";
-      });
+      const activeTalents = [1, 2, 3, 4].map(c => item.talents.find(t => t.col === c && buildIds.includes(t.id)));
       return `
         <div class="qb-chips">
           <span class="qb-label">Билд:</span>
-          ${activeNames.map((n, i) => {
+          ${activeTalents.map((t, i) => {
             const shouldPop = popCol === -1 || popCol === (i + 1);
             const delay = popCol === -1 ? ` style="animation-delay:${i * 35}ms"` : "";
-            return `<span class="qb-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${slots[i]}</em>${n}</span>`;
+            const name = t ? t.name : "—";
+            const clickAttr = t ? `onclick="jumpToTalent('${item.id}','${t.id}',false)"` : "";
+            return `<button class="qb-chip${shouldPop ? " chip-pop" : ""}" type="button" title="Перейти к таланту" ${clickAttr}${delay}><em>${slots[i]}</em>${name}</button>`;
           }).join("")}
         </div>
         <div class="qb-actions">
@@ -2856,6 +3139,9 @@
           <button class="p-btn ${isAlt ? "active" : ""}" type="button" onclick="applyPreset('${item.id}','alt')">Альт.</button>
           <button class="p-btn ${isStart ? "active" : ""}" type="button" title="Первые таланты Lv 1–4" onclick="applyPreset('${item.id}','start')">Старт</button>
           ${isCustom ? `<span class="p-btn custom-pill">Свой</span>` : ""}
+          <span class="qb-sep" aria-hidden="true"></span>
+          <button class="p-btn build-only-btn ${state.buildOnly ? "active" : ""}" type="button" title="Скрыть 8 невыбранных талантов — оставить только 4 активных" onclick="toggleBuildOnly()">Только 4</button>
+          <button class="p-btn jump-tactics-btn" type="button" title="Перейти к тактике и разбору" onclick="jumpToTactics('${item.id}')">Тактика ↓</button>
         </div>`;
     }
 
@@ -2901,9 +3187,9 @@
             return `<span class="picked-chip${shouldPop ? " chip-pop" : ""}"${delay}><em>${i === 3 ? "Особ." : "Я" + (i + 1)}</em>${n}</span>`;
           }).join("")}
         </div>
-        <p class="advice-body">${hl(mainBody)}</p>
-        ${!isStart && item.bestBuild.upgradePath ? `<div class="upgrade-box"><strong>Что качать первым:</strong> ${hl(item.bestBuild.upgradePath)}</div>` : ""}
-        ${!isAlt ? `<div class="alt-box"><strong>Альтернатива (${item.bestBuild.altTitle}):</strong> ${hl(item.bestBuild.altReason)}</div>` : ""}
+        <p class="advice-body">${hlForChar(mainBody, item)}</p>
+        ${!isStart && item.bestBuild.upgradePath ? `<div class="upgrade-box"><strong>Что качать первым:</strong> ${hlForChar(item.bestBuild.upgradePath, item)}</div>` : ""}
+        ${!isAlt ? `<div class="alt-box"><strong>Альтернатива (${item.bestBuild.altTitle}):</strong> ${hlForChar(item.bestBuild.altReason, item)}</div>` : ""}
       `;
     }
 
@@ -2958,15 +3244,20 @@
       if (!card) { render(false); return; }
       const buildSet = new Set(state.builds[charId]);
 
-      card.querySelectorAll("[data-tid]").forEach(el => {
-        const isSel = buildSet.has(el.dataset.tid);
-        el.classList.toggle("selected", isSel);
-        el.classList.remove("just-picked");
-        if (isSel && el.dataset.tid === changedTalentId) {
-          void el.offsetWidth;
-          el.classList.add("just-picked");
-        }
-      });
+      if (state.buildOnly && !state.search.trim()) {
+        const slot = card.querySelector(".js-talents-slot");
+        if (slot) slot.innerHTML = `<div class="view-fade">${renderTalents(item, "")}</div>`;
+      } else {
+        card.querySelectorAll("[data-tid]").forEach(el => {
+          const isSel = buildSet.has(el.dataset.tid);
+          el.classList.toggle("selected", isSel);
+          el.classList.remove("just-picked");
+          if (isSel && el.dataset.tid === changedTalentId) {
+            void el.offsetWidth;
+            el.classList.add("just-picked");
+          }
+        });
+      }
 
       const warnEl = card.querySelector(".js-warn-slot");
       warnEl.innerHTML = renderInsightsHtml(item, state.builds[charId], true);
@@ -2976,6 +3267,82 @@
 
       const qbEl = card.querySelector(".js-quick-build");
       if (qbEl) qbEl.innerHTML = quickBuildBarHtml(item, popCol);
+      requestAnimationFrame(updateReadProgress);
+    }
+
+    function refreshAllVisibleTalents() {
+      const q = state.search.trim().toLowerCase();
+      document.querySelectorAll(".char-card[data-char]").forEach(card => {
+        const item = allCharsMap.get(card.dataset.char);
+        if (!item) return;
+        const slot = card.querySelector(".js-talents-slot");
+        if (slot) slot.innerHTML = `<div class="view-fade">${renderTalents(item, q)}</div>`;
+        const qb = card.querySelector(".js-quick-build");
+        if (qb) qb.innerHTML = quickBuildBarHtml(item, 0);
+      });
+      requestAnimationFrame(updateReadProgress);
+    }
+
+    function toggleBuildOnly() {
+      state.buildOnly = !state.buildOnly;
+      if (state.buildOnly) state.catFilter = null;
+      try { localStorage.setItem("mc_build_only", state.buildOnly ? "1" : "0"); } catch (_) {}
+      refreshAllVisibleTalents();
+      showMiniToast(state.buildOnly ? "Показаны только 4 выбранных таланта" : "Показаны все 12 талантов");
+    }
+
+    function expandFromBuildOnly(charId, tid) {
+      state.buildOnly = false;
+      try { localStorage.setItem("mc_build_only", "0"); } catch (_) {}
+      refreshAllVisibleTalents();
+      requestAnimationFrame(() => jumpToTalent(charId, tid, false));
+    }
+
+    function toggleCatFilter(charId, tag) {
+      const next = (state.catFilter && state.catFilter.charId === charId && state.catFilter.tag === tag)
+        ? null
+        : { charId, tag };
+      state.catFilter = next;
+      if (next && state.buildOnly) {
+        state.buildOnly = false;
+        try { localStorage.setItem("mc_build_only", "0"); } catch (_) {}
+      }
+      refreshAllVisibleTalents();
+    }
+
+    function clearCatFilter() {
+      if (!state.catFilter) return;
+      state.catFilter = null;
+      refreshAllVisibleTalents();
+    }
+
+    function jumpToTalent(charId, tid, expandIfHidden = false) {
+      const card = document.querySelector(`.char-card[data-char="${charId}"]`);
+      if (!card) return;
+      let target = card.querySelector(`.t-row[data-tid="${tid}"], .g-card[data-tid="${tid}"]`);
+      if (!target && expandIfHidden && state.buildOnly) {
+        state.buildOnly = false;
+        try { localStorage.setItem("mc_build_only", "0"); } catch (_) {}
+        refreshAllVisibleTalents();
+        target = card.querySelector(`.t-row[data-tid="${tid}"], .g-card[data-tid="${tid}"]`);
+      }
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const topOffset = window.innerWidth <= 920 ? 74 : 112;
+      smoothScrollTo(Math.max(0, window.scrollY + rect.top - topOffset));
+      target.classList.remove("row-pulse");
+      void target.offsetWidth;
+      target.classList.add("row-pulse");
+      setTimeout(() => target.classList.remove("row-pulse"), 1800);
+    }
+
+    function jumpToTactics(charId) {
+      const card = document.querySelector(`.char-card[data-char="${charId}"]`);
+      const target = card && card.querySelector(".js-tactics-anchor");
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const topOffset = window.innerWidth <= 920 ? 20 : 96;
+      smoothScrollTo(Math.max(0, window.scrollY + rect.top - topOffset));
     }
 
     function toggleTalent(charId, talentId) {
@@ -3064,9 +3431,13 @@
       Utility:     { ru: "Поддержка",    c: "#b5bcc8", d: "M12 2 2 7l10 5 10-5-10-5Z M2 17l10 5 10-5 M2 12l10 5 10-5" }
     };
 
-    function catBadge(tag) {
+    function catBadge(tag, charId = "", activeTag = "") {
       const m = CAT_META[tag] || CAT_META.Utility;
-      return `<span class="t-cat" style="--cat-c:${m.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.d}"/></svg><span>${m.ru || tag}</span></span>`;
+      const isAct = activeTag && activeTag === tag;
+      const attrs = charId
+        ? ` data-cat="${tag}" data-char="${charId}" role="button" tabindex="0" title="${isAct ? "Сбросить фильтр по категории" : "Подсветить таланты категории «" + (m.ru || tag) + "»"}"`
+        : "";
+      return `<span class="t-cat${isAct ? " cat-active" : ""}" style="--cat-c:${m.c}"${attrs}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${m.d}"/></svg><span>${m.ru || tag}</span></span>`;
     }
 
     function talentMatches(t, q) {
@@ -3076,15 +3447,35 @@
 
     function renderTalents(item, query) {
       const buildIds = state.builds[item.id];
+      const bestSet = new Set(item.bestBuild.ids);
       const q = (query || "").trim().toLowerCase();
       const colNamesTable = ["Ядро 1", "Ядро 2", "Ядро 3", "Особый · Signature"];
       const colNamesGrid = ["Ядро 1", "Ядро 2", "Ядро 3", "Особый"];
+      const slotShort = ["Я1", "Я2", "Я3", "Особ."];
       const charNameHit = q && (item.name + " " + item.ru + " " + item.role).toLowerCase().includes(q);
       const filterByTalent = Boolean(q && !charNameHit);
+      const compactOnly = state.buildOnly && !q;
+      const activeCat = (!q && state.catFilter && state.catFilter.charId === item.id) ? state.catFilter.tag : "";
+
+      let catBarHtml = "";
+      if (activeCat) {
+        const meta = CAT_META[activeCat] || CAT_META.Utility;
+        const cnt = item.talents.filter(t => t.tag === activeCat).length;
+        catBarHtml = `
+          <div class="cat-filter-bar view-fade">
+            <div class="cat-filter-info">
+              <span>Фильтр категории:</span>
+              ${catBadge(activeCat, item.id, activeCat)}
+              <span style="color:var(--muted)">подсвечено ${cnt} из 12</span>
+            </div>
+            <button class="cat-filter-clear" type="button" onclick="clearCatFilter()">Сбросить ✕</button>
+          </div>`;
+      }
 
       if (state.viewMode === "grid") {
-        return `<div class="grid-4x3">` + [1, 2, 3, 4].map(c => {
-          const list = item.talents.filter(t => t.col === c);
+        return catBarHtml + `<div class="grid-4x3">` + [1, 2, 3, 4].map(c => {
+          let list = item.talents.filter(t => t.col === c);
+          if (compactOnly) list = list.filter(t => buildIds.includes(t.id));
           return `
             <div class="g-col ${c === 4 ? "sig-col" : ""}">
               <div class="g-head">${colNamesGrid[c - 1]}</div>
@@ -3092,23 +3483,57 @@
                 const sel = buildIds.includes(t.id);
                 const hit = filterByTalent && talentMatches(t, q);
                 const dim = filterByTalent && !hit;
+                const cHit = activeCat && t.tag === activeCat;
+                const cDim = activeCat && t.tag !== activeCat;
+                const top = bestSet.has(t.id) ? `<span class="t-top" title="Рекомендуется в лучшем билде">★ Топ</span>` : "";
                 const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">${state.ruStatuses ? "Усталость" : "Exh"}</span>` : "";
+                const onClick = compactOnly ? `expandFromBuildOnly('${item.id}','${t.id}')` : `toggleTalent('${item.id}','${t.id}')`;
                 return `
-                  <div class="g-card ${sel ? "selected" : ""} ${hit ? "g-hit" : ""} ${dim ? "g-dim" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
+                  <div class="g-card ${sel ? "selected" : ""} ${hit ? "g-hit" : ""} ${dim ? "g-dim" : ""} ${cHit ? "cat-hit" : ""} ${cDim ? "cat-dim" : ""}" data-tid="${t.id}" onclick="${onClick}">
                     <div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">
                       <span class="t-name" style="font-size:15px">${markPlain(t.name, q)}</span>
                       <span class="t-lv">Lv ${t.lv}</span>
                     </div>
                     ${t.ru ? `<div class="t-ru" style="margin-top:2px">${markPlain(t.ru, q)}</div>` : ""}
-                    <div class="t-badges" style="margin-top:5px">${catBadge(t.tag)}${exh}</div>
-                    <p>${hl(t.desc, q)}</p>
+                    <div class="t-badges" style="margin-top:5px">${catBadge(t.tag, item.id, activeCat)}${top}${exh}</div>
+                    <div class="g-desc">${formatTalentDesc(t.desc, q)}</div>
                   </div>`;
               }).join("")}
             </div>`;
         }).join("") + `</div>`;
       }
 
-      return `<div class="slot-groups">` + [1, 2, 3, 4].map(c => {
+      if (compactOnly) {
+        const picked = [1, 2, 3, 4]
+          .map(c => item.talents.find(t => t.col === c && buildIds.includes(t.id)))
+          .filter(Boolean);
+        return `
+          <div class="slot-groups">
+            <div class="slot-block">
+              <div class="slot-head">
+                <span>${secIcon("build", true, "var(--char-accent)")}Активный билд · 4 таланта</span>
+                <button class="slot-expand-btn" type="button" onclick="toggleBuildOnly()">Показать все 12</button>
+              </div>
+              ${picked.map(t => {
+                const top = bestSet.has(t.id) ? `<span class="t-top" title="Рекомендуется в лучшем билде">★ Топ</span>` : "";
+                const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">${state.ruStatuses ? "Усталость" : "Exhaustion"}</span>` : "";
+                return `
+                  <div class="t-row selected build-only-row" data-tid="${t.id}" title="Нажми, чтобы раскрыть все 12 и заменить талант" onclick="expandFromBuildOnly('${item.id}','${t.id}')">
+                    <span class="t-slot-pill ${t.col === 4 ? "sig" : ""}">${slotShort[t.col - 1]}</span>
+                    <span class="t-lv">Lv ${t.lv}</span>
+                    <div class="t-name-col">
+                      <span class="t-name">${markPlain(t.name, q)}</span>
+                      ${t.ru ? `<span class="t-ru">${markPlain(t.ru, q)}</span>` : ""}
+                      <div class="t-badges">${catBadge(t.tag, item.id, activeCat)}${top}${exh}</div>
+                    </div>
+                    <div class="t-desc">${formatTalentDesc(t.desc, q)}</div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }
+
+      return catBarHtml + `<div class="slot-groups">` + [1, 2, 3, 4].map(c => {
         let group = item.talents.filter(t => t.col === c);
         if (filterByTalent) {
           group = group.filter(t => talentMatches(t, q));
@@ -3122,24 +3547,58 @@
             </div>
             ${group.map(t => {
               const sel = buildIds.includes(t.id);
+              const cHit = activeCat && t.tag === activeCat;
+              const cDim = activeCat && t.tag !== activeCat;
+              const top = bestSet.has(t.id) ? `<span class="t-top" title="Рекомендуется в лучшем билде">★ Топ</span>` : "";
               const exh = (t.flags || []).includes("exhaustion") ? `<span class="t-exh">${state.ruStatuses ? "Усталость" : "Exhaustion"}</span>` : "";
               return `
-                <div class="t-row ${sel ? "selected" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
+                <div class="t-row ${sel ? "selected" : ""} ${cHit ? "cat-hit" : ""} ${cDim ? "cat-dim" : ""}" data-tid="${t.id}" onclick="toggleTalent('${item.id}','${t.id}')">
                   <span class="radio-mark">✓</span>
                   <span class="t-lv">Lv ${t.lv}</span>
                   <div class="t-name-col">
                     <span class="t-name">${markPlain(t.name, q)}</span>
                     ${t.ru ? `<span class="t-ru">${markPlain(t.ru, q)}</span>` : ""}
-                    <div class="t-badges">${catBadge(t.tag)}${exh}</div>
+                    <div class="t-badges">${catBadge(t.tag, item.id, activeCat)}${top}${exh}</div>
                   </div>
-                  <div class="t-desc">${hl(t.desc, q)}</div>
+                  <div class="t-desc">${formatTalentDesc(t.desc, q)}</div>
                 </div>`;
             }).join("")}
           </div>`;
       }).join("") + `</div>`;
     }
 
-    function renderCharacterCard(item, isMask, query, animate, dir = 0) {
+    function renderCharPager(item, isMask) {
+      const list = getOrderedList(isMask).all;
+      if (list.length < 2) return "";
+      const idx = list.findIndex(c => c.id === item.id);
+      if (idx === -1) return "";
+      const prev = list[(idx - 1 + list.length) % list.length];
+      const next = list[(idx + 1) % list.length];
+      const cleanName = c => c.name.replace("Mask of ", "");
+      return `
+        <nav class="char-pager" aria-label="Переход между персонажами">
+          <button class="pager-btn prev" type="button" onclick="stepCharacter(-1)">
+            <span class="pager-arrow" aria-hidden="true">←</span>
+            <img class="pager-img" src="stickers/${prev.id}.webp?v=4" alt="" width="34" height="34" decoding="async" />
+            <span class="pager-meta">
+              <small>Предыдущий</small>
+              <strong>${cleanName(prev)}</strong>
+              <span class="pager-ru">${prev.ru}</span>
+            </span>
+          </button>
+          <button class="pager-btn next" type="button" onclick="stepCharacter(1)">
+            <span class="pager-meta">
+              <small>Следующий</small>
+              <strong>${cleanName(next)}</strong>
+              <span class="pager-ru">${next.ru}</span>
+            </span>
+            <img class="pager-img" src="stickers/${next.id}.webp?v=4" alt="" width="34" height="34" decoding="async" />
+            <span class="pager-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>`;
+    }
+
+    function renderCharacterCard(item, isMask, query, animate, dir = 0, showPager = false) {
       const insightsHtml = renderInsightsHtml(item, state.builds[item.id], false);
       const fav = isFav(isMask, item.id);
       const animClass = animate
@@ -3179,12 +3638,12 @@
       const extraTacticHtml = isMask && item.analysis.counterplay
         ? `<div class="counter-box">
              <div class="t-sec-title info">${secIcon("counter", true)}Как играть против (за Выжившего)</div>
-             <div class="t-sec-body">${hl(item.analysis.counterplay, query)}</div>
+             <div class="t-sec-body">${hlForChar(item.analysis.counterplay, item, query)}</div>
            </div>`
         : (!isMask && item.analysis.synergy
             ? `<div>
                  <div class="t-sec-title info">${secIcon("synergy", true)}Лучшие напарники</div>
-                 <div class="t-sec-body">${hl(item.analysis.synergy, query)}</div>
+                 <div class="t-sec-body">${hlForChar(item.analysis.synergy, item, query)}</div>
                </div>`
             : "");
 
@@ -3225,7 +3684,7 @@
 
           <div class="js-warn-slot">${insightsHtml}</div>
 
-          <div class="advice-wrap">
+          <div class="advice-wrap js-tactics-anchor">
             <div class="advice-card js-build-slot">${buildSummaryHtml(item)}</div>
 
             <div class="advice-card">
@@ -3233,20 +3692,22 @@
               <div class="tactic-stack">
                 <div>
                   <div class="t-sec-title ok">${secIcon("play", true)}Как играть</div>
-                  <div class="t-sec-body">${hl(item.analysis.playstyle, query)}</div>
+                  <div class="t-sec-body">${hlForChar(item.analysis.playstyle, item, query)}</div>
                 </div>
                 ${extraTacticHtml}
                 <div>
                   <div class="t-sec-title">${secIcon("matchup", true)}Матчапы и контрпики</div>
-                  <div class="t-sec-body">${hl(item.analysis.matchups, query)}</div>
+                  <div class="t-sec-body">${hlForChar(item.analysis.matchups, item, query)}</div>
                 </div>
                 <div>
                   <div class="t-sec-title no">${secIcon("warn", true)}Главная ошибка</div>
-                  <div class="t-sec-body">${hl(item.analysis.mistake, query)}</div>
+                  <div class="t-sec-body">${hlForChar(item.analysis.mistake, item, query)}</div>
                 </div>
               </div>
             </div>
           </div>
+
+          ${showPager ? renderCharPager(item, isMask) : ""}
         </article>`;
     }
 
@@ -3369,6 +3830,7 @@
 
       if (isMasks) { state.showAllMasks = false; state.selectedMask = id; }
       else { state.showAllSurvivors = false; state.selectedSurvivor = id; }
+      state.catFilter = null;
 
       const hadSearch = Boolean(state.search);
       if (state.search) {
@@ -3399,8 +3861,9 @@
       centerActiveMobilePill(false);
 
       const item = allCharsMap.get(id);
-      contentEl.innerHTML = renderCharacterCard(item, isMasks, "", true, dir);
+      contentEl.innerHTML = renderCharacterCard(item, isMasks, "", true, dir, true);
       if (window.scrollY > 4) smoothScrollTo(0);
+      requestAnimationFrame(updateReadProgress);
     }
 
     function jumpToCharStatus(isMask, charId, statusKey) {
@@ -3546,9 +4009,10 @@
       }
 
       const isMulti = visible.length > 1;
+      const showPager = !isMulti && !showAll && !q;
       const hitsBar = renderSearchHitsBar(q);
       const content = visible.length
-        ? visible.map(c => renderCharacterCard(c, isMasks, q, animate && !isMulti)).join("")
+        ? visible.map(c => renderCharacterCard(c, isMasks, q, animate && !isMulti, 0, showPager)).join("")
         : `<div class="char-card glass-surface">В разделе «${isMasks ? "Маски" : "Выжившие"}» по запросу «${escapeHtml(state.search.trim())}» совпадений нет — переключись на вкладку с цифрой выше.</div>`;
 
       return `
@@ -3664,6 +4128,7 @@
         smoothScrollTo(0);
         return;
       }
+      state.catFilter = null;
       state.tab = nextTab;
       syncActiveTabs();
       updateTabGlider(false);
@@ -3742,6 +4207,7 @@
       searchWrap.classList.toggle("has-value", val.length > 0);
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
+        state.catFilter = null;
         state.search = val;
         render(false);
       }, 90);
@@ -3930,7 +4396,7 @@
 
     document.addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse") return;
-      const target = e.target.closest(".hl-stat, .hl-studs");
+      const target = e.target.closest(".hl-stat, .hl-studs, .hl-tal");
       if (!target) {
         if (activeStatusKey !== null) {
           activeStatusKey = null;
@@ -3939,9 +4405,14 @@
         return;
       }
       const isStuds = target.classList.contains("hl-studs");
-      const key = isStuds ? ("studs:" + target.dataset.studs) : target.dataset.status;
+      const isTal = target.classList.contains("hl-tal");
+      const key = isStuds
+        ? ("studs:" + target.dataset.studs)
+        : isTal
+          ? ("tal:" + target.dataset.char + ":" + target.dataset.tid)
+          : target.dataset.status;
       tipTx = Math.max(12, Math.min(window.innerWidth - 335, e.clientX + 14));
-      tipTy = Math.max(12, Math.min(window.innerHeight - 140, e.clientY + 16));
+      tipTy = Math.max(12, Math.min(window.innerHeight - 150, e.clientY + 16));
 
       if (key !== activeStatusKey) {
         const wasHidden = activeStatusKey === null;
@@ -3949,6 +4420,14 @@
           const st = describeStuds(target.dataset.studs);
           activeStatusKey = key;
           tipEl.innerHTML = `<div class="st-head"><span>${st.title} (${st.sub})</span><span class="st-type" style="color:#9ec5e8">Дистанция</span></div><div>${st.desc}</div>`;
+        } else if (isTal) {
+          const entry = charTalentById.get(target.dataset.char + ":" + target.dataset.tid);
+          if (!entry) return;
+          const { item, talent: t } = entry;
+          const slotLabel = t.col === 4 ? "Особый" : ("Ядро " + t.col);
+          const inBuild = (state.builds[item.id] || []).includes(t.id);
+          activeStatusKey = key;
+          tipEl.innerHTML = `<div class="st-head"><span>${t.name}${t.ru ? " · " + t.ru : ""}</span><span class="st-type" style="color:${inBuild ? "#8fd1b4" : item.accent}">${inBuild ? "✓ В билде" : slotLabel + " · Lv " + t.lv}</span></div><div>${formatTalentDesc(t.desc)}</div>`;
         } else {
           const info = statusLookup[key];
           if (!info) return;
@@ -3965,13 +4444,21 @@
       if (!tipRaf) tipRaf = requestAnimationFrame(tickTip);
     }, { passive: true });
 
-    // Bottom Sheet for tap/click on any status badge
+    // Bottom Sheet for tap/click on any status badge, distance, or talent reference
     const statusSheet = document.getElementById("statusSheet");
     const sheetTitle = document.getElementById("sheetTitle");
     const sheetSub = document.getElementById("sheetSub");
     const sheetKind = document.getElementById("sheetKind");
     const sheetDesc = document.getElementById("sheetDesc");
     const sheetOwners = document.getElementById("sheetOwners");
+    const sheetSecondaryBtn = document.getElementById("sheetAllStatusesBtn");
+    let sheetSecondaryAction = () => { closeStatusSheet(); switchTab("statuses"); };
+
+    function setSheetSecondary(label, fn) {
+      if (!sheetSecondaryBtn) return;
+      sheetSecondaryBtn.textContent = label;
+      sheetSecondaryAction = fn;
+    }
 
     function openStatusSheet(key) {
       const info = statusLookup[key];
@@ -3990,12 +4477,56 @@
       sheetOwners.innerHTML = chips
         ? `<div class="sheet-owners-title">Встречается у персонажей</div><div class="sheet-owners-list">${chips}</div>`
         : "";
+      setSheetSecondary("Все статусы", () => { closeStatusSheet(); switchTab("statuses"); });
 
       const panel = statusSheet.querySelector(".sheet-panel");
       if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
       statusSheet.style.opacity = "";
       statusSheet.classList.add("open");
       statusSheet.setAttribute("aria-hidden", "false");
+    }
+
+    function openTalentSheet(charId, tid) {
+      const entry = charTalentById.get(charId + ":" + tid);
+      if (!entry) return;
+      const { item, talent: t } = entry;
+      const slotLabel = t.col === 4 ? "Особый" : ("Ядро " + t.col);
+      const inBuild = (state.builds[item.id] || []).includes(t.id);
+      const isTop = item.bestBuild.ids.includes(t.id);
+      closeGlossaryModal();
+      activeStatusKey = null;
+      tipEl.classList.remove("show");
+      sheetTitle.innerHTML = `<span>${escapeHtml(t.name)}</span>`;
+      sheetSub.textContent = (t.ru ? t.ru + " · " : "") + `${item.name.replace("Mask of ", "")} · Lv ${t.lv}`;
+      sheetKind.textContent = slotLabel;
+      sheetKind.style.color = t.col === 4 ? "#e2c5ff" : item.accent;
+      sheetKind.style.borderColor = (t.col === 4 ? "#e2c5ff" : item.accent) + "55";
+      sheetDesc.innerHTML = formatTalentDesc(t.desc);
+
+      const badgeRow = `${catBadge(t.tag)}${isTop ? `<span class="t-top">★ В лучшем билде</span>` : ""}`;
+      const actionHtml = inBuild
+        ? `<span style="font-size:12.5px;color:var(--pos);font-weight:600">✓ Уже выбран в текущем билде</span>`
+        : `<button class="owner-chip" type="button" style="--oc:${item.accent};color:#f3f4f6;border-color:${item.accent}66" onclick="pickTalentFromSheet('${item.id}','${t.id}')"><span class="owner-dot"></span><span>Выбрать в билд (${slotLabel})</span></button>`;
+      sheetOwners.innerHTML = `<div class="sheet-owners-list" style="align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;flex-wrap:wrap;gap:5px">${badgeRow}</div>${actionHtml}</div>`;
+
+      setSheetSecondary("К таланту", () => {
+        closeStatusSheet();
+        jumpToTalent(item.id, t.id, true);
+      });
+
+      const panel = statusSheet.querySelector(".sheet-panel");
+      if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
+      statusSheet.style.opacity = "";
+      statusSheet.classList.add("open");
+      statusSheet.setAttribute("aria-hidden", "false");
+    }
+
+    function pickTalentFromSheet(charId, tid) {
+      const entry = charTalentById.get(charId + ":" + tid);
+      if (!entry) return;
+      toggleTalent(charId, tid);
+      openTalentSheet(charId, tid);
+      showMiniToast("Выбран талант: " + entry.talent.name);
     }
 
     function closeStatusSheet() {
@@ -4069,6 +4600,7 @@
       sheetKind.style.borderColor = "#9ec5e855";
       sheetDesc.innerHTML = st.desc;
       sheetOwners.innerHTML = "";
+      setSheetSecondary("Основы матча", () => { closeStatusSheet(); openGlossaryModal(); });
 
       const panel = statusSheet.querySelector(".sheet-panel");
       if (panel) { panel.style.transform = ""; panel.scrollTop = 0; }
@@ -4077,13 +4609,21 @@
       statusSheet.setAttribute("aria-hidden", "false");
     }
 
-    // Capture click on .hl-stat / .hl-studs BEFORE row onclick so tapping never toggles a talent!
+    // Capture click on .hl-stat / .hl-studs / .hl-tal / .t-cat BEFORE row onclick so tapping never toggles a talent!
     document.addEventListener("click", e => {
-      const badge = e.target.closest(".hl-stat, .hl-studs");
+      const cat = e.target.closest(".t-cat[data-cat][data-char]");
+      if (cat) {
+        e.stopPropagation();
+        e.preventDefault();
+        toggleCatFilter(cat.dataset.char, cat.dataset.cat);
+        return;
+      }
+      const badge = e.target.closest(".hl-stat, .hl-studs, .hl-tal");
       if (!badge) return;
       e.stopPropagation();
       e.preventDefault();
       if (badge.classList.contains("hl-studs")) openStudsSheet(badge.dataset.studs);
+      else if (badge.classList.contains("hl-tal")) openTalentSheet(badge.dataset.char, badge.dataset.tid);
       else openStatusSheet(badge.dataset.status);
     }, true);
 
@@ -4099,6 +4639,12 @@
         } else if (e.target.classList.contains("hl-studs")) {
           e.preventDefault();
           openStudsSheet(e.target.dataset.studs);
+        } else if (e.target.classList.contains("hl-tal")) {
+          e.preventDefault();
+          openTalentSheet(e.target.dataset.char, e.target.dataset.tid);
+        } else if (e.target.classList.contains("t-cat") && e.target.dataset.cat && e.target.dataset.char) {
+          e.preventDefault();
+          toggleCatFilter(e.target.dataset.char, e.target.dataset.cat);
         }
       }
     });
@@ -4178,8 +4724,7 @@
 
     document.getElementById("sheetCloseBtn").addEventListener("click", closeStatusSheet);
     document.getElementById("sheetAllStatusesBtn").addEventListener("click", () => {
-      closeStatusSheet();
-      switchTab("statuses");
+      if (typeof sheetSecondaryAction === "function") sheetSecondaryAction();
     });
     statusSheet.addEventListener("click", e => {
       if (e.target === statusSheet) closeStatusSheet();
